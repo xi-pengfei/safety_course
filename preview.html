@@ -7,59 +7,50 @@
 <title>样页 · 操作演示</title>
 <style>
 :root{
-  --violet:#5B2BC9; --violet2:#7232DF; --deep:#211058; --teal:#58C1CB;
-  --paper:#F7F6FB; --ink:#1B1630; --sub:#4a4560; --mute:#9C97AE; --ok:#2BB673;
-  --strip:linear-gradient(90deg,#58C1CB,#5B53D9 30%,#7232DF 60%,#3A1D96);
-  --dark:linear-gradient(135deg,#3A1D96 0%,#2a1570 50%,#211058 100%);
+  --violet:#5B2BC9; --ink:#1B1630; --sub:#55506a; --mute:#9C97AE; --line:#e7e3f2;
   --zh:"PingFang SC","Microsoft YaHei","Heiti SC",sans-serif;
   --en:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#0d0820;overflow:hidden;font-family:var(--zh)}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%);transform-origin:50% 50%}
-section{position:absolute;inset:0;display:none;flex-direction:column;justify-content:flex-start;padding:88px 130px 150px;background:var(--paper);color:var(--ink);overflow:hidden}
+html,body{margin:0;height:100%;background:#ccc;overflow:hidden;font-family:var(--zh)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%);transform-origin:50% 50%;background:#fff}
+section{position:absolute;inset:0;display:none;flex-direction:column;justify-content:flex-start;padding:80px 120px 150px;background:#fff;color:var(--ink);overflow:hidden}
 section.active{display:flex}
-section::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:var(--strip);z-index:5}
-section.dark{background:var(--dark);color:#fff;justify-content:center}
-.eyebrow{font-family:var(--en);font-size:24px;font-weight:700;color:var(--violet);margin:0 0 14px}
-.dark .eyebrow{color:var(--teal)}
-h1{margin:0 0 22px;font-size:80px;line-height:1.2;font-weight:800}
-h2{margin:0 0 12px;font-size:56px;line-height:1.2;font-weight:800}
-.say{margin:0 0 28px;font-size:32px;line-height:1.55;color:var(--sub)}
-.dark .say{color:rgba(255,255,255,.85)}
-.hl{color:var(--violet);font-weight:700}.dark .hl{color:var(--teal)}
-.pageno{position:absolute;right:130px;bottom:52px;font-family:var(--en);font-size:20px;color:var(--mute);z-index:5}
-.dark .pageno{color:rgba(255,255,255,.5)}
+.eyebrow{font-family:var(--en);font-size:24px;font-weight:700;color:var(--violet);margin:0 0 16px}
+h1{margin:0 0 20px;font-size:76px;line-height:1.18;font-weight:800}
+h2{margin:0 0 22px;font-size:58px;line-height:1.18;font-weight:800}
+.say{margin:0 0 24px;font-size:30px;line-height:1.5;color:var(--sub)}
+.hl{color:var(--violet);font-weight:700}
 .r{opacity:0}
-section.active .r{animation:rise .45s ease both}
-@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.d1{animation-delay:.08s}.d2{animation-delay:.2s}.d3{animation-delay:.32s}.d4{animation-delay:.44s}
+section.active .r{animation:rise .4s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.d1{animation-delay:.07s}.d2{animation-delay:.17s}.d3{animation-delay:.27s}.d4{animation-delay:.37s}
 
-/* cover syllabus */
-.list{margin-top:30px;display:flex;flex-direction:column;gap:14px}
-.list .row{display:flex;align-items:center;gap:22px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:20px 28px}
-.list .row .no{font-family:var(--en);font-size:24px;font-weight:800;color:var(--teal);width:42px}
-.list .row .cmd{font-family:var(--en);font-size:30px;font-weight:700;color:#fff;width:230px}
-.list .row .d{font-size:26px;color:rgba(255,255,255,.82)}
+/* cover contents */
+.list{margin-top:26px;display:flex;flex-direction:column;gap:16px}
+.list .row{display:flex;align-items:center;gap:26px;border-bottom:2px solid var(--line);padding:22px 4px}
+.list .row .no{font-family:var(--en);font-size:30px;font-weight:800;color:var(--violet);width:40px}
+.list .row .cmd{font-family:var(--en);font-size:38px;font-weight:700;width:260px}
+.list .row .d{font-size:30px;color:var(--sub)}
 
 /* steps */
-.op{display:flex;flex-direction:column;gap:16px;flex:1;min-height:0}
-.step{display:flex;align-items:flex-start;gap:20px}
+.op{display:flex;flex-direction:column;gap:20px;flex:1;min-height:0}
+.step{display:flex;align-items:flex-start;gap:22px}
 .step .num{flex:none;width:50px;height:50px;border-radius:50%;background:var(--violet);color:#fff;font-family:var(--en);font-size:27px;font-weight:800;display:flex;align-items:center;justify-content:center}
 .step .bd{flex:1;min-width:0}
-.step .lbl{font-size:32px;font-weight:800;margin:4px 0 12px}
-.where{display:flex;gap:16px;flex-wrap:wrap}
-.where .os{background:#fff;border:1px solid rgba(90,60,200,.14);border-radius:12px;padding:14px 22px;font-size:26px}
+.step .lbl{font-size:34px;font-weight:800;margin:3px 0 14px}
+.where{display:flex;gap:18px;flex-wrap:wrap}
+.where .os{border:2px solid var(--line);border-radius:12px;padding:14px 22px;font-size:28px}
 .where .os b{color:var(--violet);font-family:var(--en)}
-.cmdbig{display:inline-block;background:#1b1138;border-radius:12px;padding:16px 28px;font-family:var(--en);font-size:40px;color:#fff;font-weight:700}
+.cmdbig{display:inline-block;background:#1b1138;border-radius:12px;padding:16px 30px;font-family:var(--en);font-size:42px;color:#fff;font-weight:700}
 
 /* terminal */
-.term{border-radius:14px;overflow:hidden;box-shadow:0 20px 56px rgba(60,40,140,.25);background:#120e26}
+.term{border-radius:12px;overflow:hidden;border:1px solid #d7d2e6}
 .term .hd{display:flex;align-items:center;gap:10px;padding:13px 20px;background:#241b47}
 .term .hd i{width:14px;height:14px;border-radius:50%}
 .term .hd i:nth-child(1){background:#ff5f57}.term .hd i:nth-child(2){background:#febc2e}.term .hd i:nth-child(3){background:#28c840}
 .term .hd span{margin-left:12px;font-family:var(--en);font-size:20px;color:#9b93c9}
-.term .body{padding:22px 28px;font-family:var(--en);font-size:28px;line-height:1.6;color:#d7ffe9;min-height:300px}
+.term .body{padding:22px 28px;background:#120e26;font-family:var(--en);font-size:28px;line-height:1.6;color:#d7ffe9;min-height:290px}
 .term .ps{color:#8fe3ff}
 .term .cmd{color:#fff;font-weight:700}
 .term .cur{display:inline-block;width:14px;height:30px;background:#58C1CB;vertical-align:-5px;margin-left:2px;animation:blink 1s steps(1) infinite}
@@ -68,35 +59,30 @@ section.active .r{animation:rise .45s ease both}
 .term .out{margin-top:10px;white-space:pre-wrap;color:#cfe9d8}
 .term .out .ln{opacity:0}
 .term .out .ln.show{opacity:1;transition:opacity .16s}
-.term mark{background:#F4C46B;color:#3a2a06;border-radius:5px;padding:1px 7px;font-weight:700}
-.term mark.t2{background:#58C1CB;color:#0a3a3d}
-.term mark.t3{background:#ff8fa3;color:#4a0a1a}
+.term mark{background:#ffe066;color:#3a2a06;border-radius:4px;padding:1px 7px;font-weight:700}
 
-.look{display:flex;gap:16px;margin-top:2px}
-.look div{flex:1;border-radius:12px;padding:16px 22px;font-size:26px;line-height:1.45;opacity:0}
-.look div.a{background:#fff6e6;border-left:6px solid #F4C46B}
-.look div.b{background:#e7f8f5;border-left:6px solid var(--teal)}
-.look div.c{background:#ffeef1;border-left:6px solid #ff8fa3}
+.look{display:flex;gap:18px;margin-top:2px}
+.look div{flex:1;border:2px solid var(--line);border-left:6px solid var(--violet);border-radius:10px;padding:16px 22px;font-size:28px;line-height:1.4;opacity:0}
 .look b{font-family:var(--en)}
-.look.show div{animation:rise .35s both}
-.look.show div:nth-child(2){animation-delay:.12s}
-.look.show div:nth-child(3){animation-delay:.24s}
+.look.show div{animation:rise .3s both}
+.look.show div:nth-child(2){animation-delay:.1s}
+.look.show div:nth-child(3){animation-delay:.2s}
 
 .runbar{display:flex;gap:14px;align-items:center}
-.runbar button{border:0;border-radius:11px;padding:13px 28px;font-size:26px;font-weight:700;cursor:pointer;background:var(--violet);color:#fff}
-.runbar button.ghost{background:#eae4fb;color:var(--violet)}
-.runbar button:hover{filter:brightness(1.08)}
+.runbar button{border:0;border-radius:10px;padding:13px 30px;font-size:27px;font-weight:700;cursor:pointer;background:var(--violet);color:#fff}
+.runbar button.ghost{background:#efecf8;color:var(--violet)}
+.runbar button:hover{filter:brightness(1.07)}
 
-#bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:14px;padding:13px 24px;background:rgba(14,8,32,.92);color:#fff;font-size:18px}
-#bar button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:9px;padding:9px 16px;font-size:18px;cursor:pointer}
-#bar button:hover{background:rgba(255,255,255,.28)}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:14px;padding:12px 24px;background:#1b1138;color:#fff;font-size:18px}
+#bar button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:9px;padding:9px 16px;font-size:18px;cursor:pointer}
+#bar button:hover{background:rgba(255,255,255,.3)}
 #bar .ttl{margin-right:auto;font-weight:700}
 #bar .pg{font-family:var(--en);min-width:64px;text-align:center}
-#prog{position:fixed;left:0;top:0;height:4px;background:var(--teal);z-index:41;transition:width .3s}
-#notes{position:fixed;left:0;right:0;bottom:60px;z-index:39;max-height:42vh;overflow:auto;background:rgba(14,8,32,.96);color:#e7e2ff;padding:24px 32px;font-size:24px;line-height:1.7;display:none}
+#prog{position:fixed;left:0;top:0;height:4px;background:var(--violet);z-index:41;transition:width .3s}
+#notes{position:fixed;left:0;right:0;bottom:58px;z-index:39;max-height:42vh;overflow:auto;background:#1b1138;color:#efecf8;padding:24px 32px;font-size:24px;line-height:1.7;display:none}
 body.shownotes #notes{display:block}
-#notes b{color:#F4C46B}
-#hint{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:#23134d;color:#fff;padding:16px 26px;border-radius:12px;font-size:20px;z-index:50;display:none}
+#notes b{color:#ffe066}
+#hint{position:fixed;left:50%;bottom:118px;transform:translateX(-50%);background:#1b1138;color:#fff;padding:16px 26px;border-radius:12px;font-size:20px;z-index:50;display:none}
 </style>
 </head>
 <body>
@@ -104,29 +90,27 @@ body.shownotes #notes{display:block}
 <div id="stage">
 
 <!-- 0 cover -->
-<section id="cover" class="dark" data-notes="开场就说：咱们这节课不背定义。我在上面敲一条命令，你在自己电脑上跟着敲一条，边敲边看屏幕出什么。先让大家把命令行打开——Windows 开 PowerShell，Mac 开 终端，下一页我教在哪儿找。然后从第一条 ping 开始。">
-  <div class="eyebrow r">网络安全课 · 第一讲</div>
-  <h1 class="r d1">网络是怎么回事，<br>敲几条命令就懂了</h1>
-  <p class="say r d2">这节课不背定义。我敲一条，你跟一条，边敲边看结果。</p>
+<section id="cover" data-notes="让大家先把命令行打开：Windows 开 PowerShell，Mac 开终端。从第一条 ping 开始。">
+  <div class="eyebrow r">网络安全课</div>
+  <h1 class="r d1">这节课做什么</h1>
   <div class="list">
-    <div class="row r d1"><span class="no">1</span><span class="cmd">ping</span><span class="d">电脑能不能连上 github</span></div>
-    <div class="row r d2"><span class="no">2</span><span class="cmd">nslookup</span><span class="d">github 的地址是多少</span></div>
-    <div class="row r d3"><span class="no">3</span><span class="cmd">curl</span><span class="d">网站回了我一句什么</span></div>
-    <div class="row r d4"><span class="no">4</span><span class="cmd">查端口</span><span class="d">我这台电脑开着哪些端口</span></div>
+    <div class="row r d1"><span class="no">1</span><span class="cmd">ping</span><span class="d">看能不能连上 github</span></div>
+    <div class="row r d2"><span class="no">2</span><span class="cmd">nslookup</span><span class="d">查 github 的地址</span></div>
+    <div class="row r d3"><span class="no">3</span><span class="cmd">curl</span><span class="d">看网站回了什么</span></div>
+    <div class="row r d4"><span class="no">4</span><span class="cmd">netstat</span><span class="d">看本机开着哪些端口</span></div>
   </div>
 </section>
 
 <!-- 1 ping -->
 <section id="ping"
-  data-notes="先说一句：咱们先看电脑能不能连上 GitHub，跟打电话一个意思，先看对方接不接得通。① 教打开窗口：Windows 点开始菜单输 powershell 回车，Mac 按 Command 加空格输 终端 回车，等大家都开好。② 说：跟我敲，p-i-n-g 空格 github.com，回车。我这边点运行，命令会自己敲出来。③ 结果出来了，指着念：看这儿，每行 time=38ms，就是一个来回用了 38 毫秒，越小越快；最下面 丢失=0，一个都没丢，连得挺好。要是写 请求超时，就是这次没连上——有的网站也故意不回 ping，连不上不一定是坏事。"
+  data-notes="打开命令行：Windows 开 PowerShell，Mac 开终端。敲 ping github.com，回车。结果出来，指着念：time=38ms 是一个来回的毫秒数，越小越快；丢失=0 表示没丢包，连得上；写 请求超时 就是这次没连上，有的网站也故意不回 ping。"
   data-run="t1">
-  <div class="eyebrow r">第 1 条 · ping</div>
-  <h2 class="r">先看能不能连上 github</h2>
-  <p class="say r d1">跟打电话一样，先看对方接不接得通。</p>
+  <div class="eyebrow r">1 · ping</div>
+  <h2 class="r">看能不能连上 github</h2>
   <div class="op">
     <div class="step r d1">
       <div class="num">1</div>
-      <div class="bd"><div class="lbl">先把命令行打开</div>
+      <div class="bd"><div class="lbl">打开命令行</div>
         <div class="where">
           <div class="os">Windows：开始菜单搜 <b>powershell</b>，回车</div>
           <div class="os">Mac：⌘ + 空格 搜 <b>终端</b>，回车</div>
@@ -141,17 +125,17 @@ body.shownotes #notes{display:block}
     </div>
     <div class="step r d3">
       <div class="num">3</div>
-      <div class="bd"><div class="lbl">回车之后，出来这些</div>
+      <div class="bd"><div class="lbl">看结果</div>
         <div class="term" id="t1" data-cmd="ping github.com" data-ps="PS C:\&gt; "
-          data-out='["正在 Ping github.com [140.82.112.3] 具有 32 字节的数据：","来自 140.82.112.3 的回复: 字节=32 <mark class=\"t2\">时间=38ms</mark> TTL=52","来自 140.82.112.3 的回复: 字节=32 <mark class=\"t2\">时间=37ms</mark> TTL=52","来自 140.82.112.3 的回复: 字节=32 <mark class=\"t2\">时间=39ms</mark> TTL=52","","140.82.112.3 的 Ping 统计信息：","    数据包: 已发送 = 3，已接收 = 3，<mark>丢失 = 0</mark> (0% 丢失)"]'>
+          data-out='["正在 Ping github.com [140.82.112.3] 具有 32 字节的数据：","来自 140.82.112.3 的回复: 字节=32 <mark>时间=38ms</mark> TTL=52","来自 140.82.112.3 的回复: 字节=32 <mark>时间=37ms</mark> TTL=52","来自 140.82.112.3 的回复: 字节=32 <mark>时间=39ms</mark> TTL=52","","140.82.112.3 的 Ping 统计信息：","    数据包: 已发送 = 3，已接收 = 3，<mark>丢失 = 0</mark> (0% 丢失)"]'>
           <div class="hd"><i></i><i></i><i></i><span>Windows PowerShell</span></div>
           <div class="body"><span class="ps"></span><span class="cmd"></span><span class="cur"></span><div class="out"></div></div>
         </div>
         <div class="runbar"><button class="run">▶ 运行</button><button class="ghost replay">重放</button></div>
         <div class="look">
-          <div class="a"><b>丢失 = 0</b>，一个都没丢，连得上。</div>
-          <div class="b"><b>时间=38ms</b>，一个来回 38 毫秒，越小越快。</div>
-          <div class="c">要是写 <b>请求超时</b>，这次没连上。</div>
+          <div><b>丢失 = 0</b>，没丢包，连得上</div>
+          <div><b>时间=38ms</b>，一个来回 38 毫秒，越小越快</div>
+          <div>写 <b>请求超时</b>，这次没连上</div>
         </div>
       </div>
     </div>
@@ -160,30 +144,31 @@ body.shownotes #notes{display:block}
 
 <!-- 2 nslookup -->
 <section id="dns"
-  data-notes="先说：你刚才打的是 github.com 这个名字，可电脑之间送数据用的是一串数字地址。名字怎么变成地址的？靠一本通讯录，叫 DNS。① 还是刚才那个窗口，不用新开。② 跟我敲：nslookup 空格 github.com，回车。③ 结果出来指着念：Name 这一行是你问的名字，下面 Address 就是查到的数字地址，你电脑真正去的就是这儿。上面那个 服务器 是帮你查的那台，先不管。补一句：每人查到的地址可能不一样，就近给你最快的一台，正常。">
-  <div class="eyebrow r">第 2 条 · nslookup</div>
-  <h2 class="r">github 的地址是多少</h2>
-  <p class="say r d1">你打的是 github.com 这个名字，可电脑送数据用的是一串数字。名字换数字，靠 <span class="hl">DNS</span>。</p>
+  data-notes="还在刚才的窗口。敲 nslookup github.com，回车。指着念：名称 是你问的名字，Address 是查到的数字地址，电脑去的就是这儿；上面的 服务器 是帮你查的那台，不用管。每人查到的地址可能不一样，正常。"
+  data-run="t2">
+  <div class="eyebrow r">2 · nslookup</div>
+  <h2 class="r">查 github 的地址</h2>
+  <p class="say r d1">github.com 是名字，电脑送数据用的是数字地址。<span class="hl">nslookup</span> 把名字换成地址。</p>
   <div class="op">
     <div class="step r d1">
       <div class="num">1</div>
-      <div class="bd"><div class="lbl">还是刚才那个窗口，敲这条，回车</div>
+      <div class="bd"><div class="lbl">敲这条，回车</div>
         <div class="cmdbig">nslookup github.com</div>
       </div>
     </div>
     <div class="step r d2">
       <div class="num">2</div>
-      <div class="bd"><div class="lbl">回车之后，出来这些</div>
+      <div class="bd"><div class="lbl">看结果</div>
         <div class="term" id="t2" data-cmd="nslookup github.com" data-ps="PS C:\&gt; "
-          data-out='["服务器:  dns.google","Address:  8.8.8.8","","非权威应答：","<mark class=\"t3\">名称:    github.com</mark>","<mark>Address:  140.82.112.3</mark>"]'>
+          data-out='["服务器:  dns.google","Address:  8.8.8.8","","非权威应答：","<mark>名称:    github.com</mark>","<mark>Address:  140.82.112.3</mark>"]'>
           <div class="hd"><i></i><i></i><i></i><span>Windows PowerShell</span></div>
           <div class="body"><span class="ps"></span><span class="cmd"></span><span class="cur"></span><div class="out"></div></div>
         </div>
         <div class="runbar"><button class="run">▶ 运行</button><button class="ghost replay">重放</button></div>
         <div class="look">
-          <div class="c"><b>名称: github.com</b>，你问的名字。</div>
-          <div class="a"><b>Address: 140.82.112.3</b>，查到的地址，电脑去的就是这儿。</div>
-          <div class="b">每人查到的地址可能不一样，正常。</div>
+          <div><b>名称 github.com</b>，你问的名字</div>
+          <div><b>Address 140.82.112.3</b>，查到的地址，电脑去这儿</div>
+          <div>每人地址可能不一样，正常</div>
         </div>
       </div>
     </div>
