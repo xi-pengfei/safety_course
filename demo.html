@@ -245,6 +245,7 @@ body.shownotes #notes{display:block}
       <div class="runbar"><button class="run">▶ 运行</button><button class="ghost replay">重放</button></div>
       <div class="look col">
         <div><b>来自 … 的回复</b>　对方应答了，出现这行就说明通了（time 是一个来回的毫秒数，越小越快）</div>
+        <div><b>TTL=52</b>　这个包还能经过多少道转发的计数，看到就行，不用深究</div>
         <div><b>丢失 = 0</b>　发出去的都回来了，一个没丢；丢得多就是网络不稳</div>
         <div>若写 <b>请求超时</b>　这次没应答：没连上，或对方故意不回 ping</div>
       </div>
@@ -268,8 +269,8 @@ body.shownotes #notes{display:block}
       <div class="runbar"><button class="run">▶ 运行</button><button class="ghost replay">重放</button></div>
       <div class="look col">
         <div><b>本地地址 …:135 / …:5432</b>　冒号后面的数字就是端口；<b>127.0.0.1</b> 只有本机能连，<b>0.0.0.0</b> 别人也能连上</div>
-        <div><b>LISTENING</b>　有个程序守着这个端口等人连（监听）；<b>ESTABLISHED</b> 是已经连上的一条</div>
-        <div><b>PID</b>　守着它的那个程序的编号，拿它能在任务管理器查出是哪个软件（别急着结束陌生进程）</div>
+        <div><b>LISTENING</b>　有程序守着这端口等人来连（监听）；<b>ESTABLISHED</b>　这条已经连上、正在通信</div>
+        <div><b>PID</b>　进程号——守着这端口的那个程序的编号，拿它能在任务管理器查出是哪个软件（别急着结束陌生进程）</div>
         <div>一句话：<b>每个 LISTENING 的端口后面，都是一个在跑的程序</b>——讲安全全靠这句</div>
       </div>
     </div></div>
