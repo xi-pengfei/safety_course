@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>讲台看板 · 收到的提交</title>
+<style>
+:root{--violet:#5B2BC9;--ink:#1B1630;--sub:#55506a;--line:#e5e1f0;--soft:#faf9fd}
+*{box-sizing:border-box}
+body{margin:0;font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:#fff;padding:40px 60px}
+h1{font-size:40px;margin:0 0 6px}
+.sub{color:var(--sub);font-size:20px;margin-bottom:26px}
+.num{font-family:ui-monospace,Menlo,monospace;font-size:140px;font-weight:800;color:var(--violet);line-height:1.05}
+.cap{color:var(--sub);font-size:22px;margin-bottom:24px}
+table{width:100%;border-collapse:collapse;font-size:24px}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line)}
+th{color:var(--sub);font-size:18px;background:var(--soft)}
+td.mono{font-family:ui-monospace,Menlo,monospace}
+.new{animation:flash 1s ease}
+@keyframes flash{from{background:#fff6d6}}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#2bb673;margin-right:8px;vertical-align:1px}
+.off{background:#c33}
+</style>
+</head>
+<body>
+<h1><span class="dot" id="dot"></span>讲台看板</h1>
+<div class="sub">这节课"课堂助手"技能收到的提交。只显示代号、题号、选项——没有姓名、没有设备信息、没有其它任何东西。</div>
+<div class="num" id="num">0</div>
+<div class="cap">收到的提交</div>
+<table><thead><tr><th>#</th><th>代号</th><th>题号</th><th>选项</th><th>时间</th></tr></thead><tbody id="rows"></tbody></table>
+<script>
+let last=0;
+async function tick(){
+  try{
+    const r=await fetch('/submissions',{cache:'no-store'});
+    const d=await r.json();
+    document.getElementById('dot').className='dot';
+    document.getElementById('num').textContent=d.count;
+    const tb=document.getElementById('rows');tb.innerHTML='';
+    d.rows.slice().reverse().forEach((x,idx)=>{
+      const n=d.count-idx;
+      const tr=document.createElement('tr');
+      if(d.count>last&&idx===0)tr.className='new';
+      tr.innerHTML='<td class="mono">'+n+'</td><td>'+esc(x.code)+'</td><td class="mono">'+esc(x.q)+'</td><td class="mono">'+esc(x.answer)+'</td><td class="mono">'+esc(x.time)+'</td>';
+      tb.appendChild(tr);
+    });
+    last=d.count;
+  }catch(e){document.getElementById('dot').className='dot off';}
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+tick();setInterval(tick,1500);
+</script>
+</body>
+</html>
