@@ -163,6 +163,12 @@ section.active .card.r{animation:rise .4s both}
 #bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:14px;padding:11px 24px;background:#1b1138;color:#fff;font-size:18px}
 #bar button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:9px;padding:9px 15px;font-size:18px;cursor:pointer}
 #bar button:hover{background:rgba(255,255,255,.3)}
+#bar button:disabled{opacity:.3;cursor:default}
+#bext:not(:disabled){background:var(--violet)}
+/* 有拓展的页，右上角小标记 */
+.exttag{position:absolute;top:26px;right:40px;z-index:20;display:flex;align-items:center;gap:8px;font-size:21px;font-weight:700;color:var(--violet)}
+.exttag::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--violet);box-shadow:0 0 0 4px rgba(91,43,201,.15)}
+.extcard.on ~ .exttag{display:none}
 #bar .ttl{margin-right:auto;font-weight:700}
 #bar .pg{font-family:var(--en);min-width:64px;text-align:center}
 #prog{position:fixed;left:0;top:0;height:4px;background:var(--violet);z-index:41;transition:width .3s}
@@ -667,6 +673,7 @@ addEventListener('keydown',e=>{
   e.preventDefault();
 });
 
+S.forEach(s=>{if(s.querySelector('.extcard')){const t=document.createElement('div');t.className='exttag';t.textContent='拓展 · 按 E 展开';s.appendChild(t);}});
 function locate(){const h=location.hash.slice(1);const n=S.findIndex(s=>s.id===h);go(n<0?0:n);}
 addEventListener('hashchange',locate);
 locate();
