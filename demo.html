@@ -35,6 +35,14 @@ section.active .r{animation:rise .4s ease both}
 .hands{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:25px}
 .hands b{background:#f1eefb;border-radius:12px;padding:12px 20px;font-weight:700}
 .hands i{color:var(--mute);font-style:normal;font-size:28px}
+/* 拓展卡（按 E 弹出，不占正常版面） */
+.extcard{position:absolute;inset:64px 110px 116px;background:#fff;border:2px solid var(--violet);border-radius:18px;padding:34px 46px;z-index:30;display:none;flex-direction:column;overflow:auto;box-shadow:0 24px 70px rgba(27,22,48,.2)}
+.extcard.on{display:flex}
+.extcard h4{font-size:31px;margin:0 0 20px;color:var(--violet);font-weight:800}
+.extcard .row{font-size:26px;line-height:1.52;margin:0 0 15px;color:var(--sub)}
+.extcard .row:last-child{margin:0}
+.extcard .row b{color:var(--ink)}
+.extcard .k{display:inline-block;min-width:120px;font-weight:800;color:var(--violet)}
 
 /* cover contents */
 .part{font-family:var(--en);font-size:21px;font-weight:700;color:var(--mute);margin:18px 0 4px}
@@ -64,6 +72,7 @@ section.active .r{animation:rise .4s ease both}
 .where .os b{color:var(--violet);font-family:var(--en)}
 .cmdbig{display:inline-block;background:#1b1138;border-radius:12px;padding:13px 26px;font-family:var(--en);font-size:38px;color:#fff;font-weight:700}
 .cmdbig+.cmdbig{margin-top:10px;font-size:30px}
+.step .sub{font-size:22px;color:var(--sub);margin-top:9px;line-height:1.4}
 
 /* terminal */
 .term{border-radius:12px;overflow:hidden;border:1px solid #d7d2e6}
@@ -220,12 +229,13 @@ body.shownotes #notes{display:block}
       <div class="runbar"><button class="run">▶ 运行</button><button class="ghost replay">重放</button></div>
       <div class="look col">
         <div><b>Server / Address …#53</b>　帮你查的那台 DNS 服务器；#53 是 DNS 服务用的端口号，先不管它是谁</div>
-        <div><b>Non-authoritative answer</b>　非权威应答：不是 github 官方 DNS 直接给的，是中间服务器查到（可能用了缓存，即存过的旧副本）转给你——正常，不是报错</div>
+        <div><b>Non-authoritative answer</b>　非权威应答：不是 github 官方 DNS 直接给的，是中间服务器查到（可能用了缓存）转给你——正常，不是报错</div>
         <div><b>Name: github.com</b>　你问的名字</div>
         <div><b>Address: 20.205.243.166</b>　查到的地址，电脑真正去这儿。每人可能不同（就近分配），你跟同桌不一样也对</div>
       </div>
     </div></div>
   </div>
+<div class="extcard"><h4>拓展 · DNS 是怎么来的</h4><div class="row"><span class="k">以前</span>全网共用一个 HOSTS.TXT 文件，机器名和地址都手写在里面，每台机下载同一份。</div><div class="row"><span class="k">出问题</span>网络一大就不行了：名字会重名、更新要等、维护那台机一挂全网找不着路。</div><div class="row"><span class="k">怎么来的</span>1983 年发明 DNS，改成一层层分工、就近查询，没有单一中心。</div><div class="row"><span class="k">相关</span>你电脑里现在还留着一个 hosts 文件，能手动把某个名字指到某地址——改它就能本地改写一个域名的去向，这既是调试手段也是攻击手法。</div></div>
 </section>
 
 <!-- 4 connect / ping -->
@@ -251,6 +261,7 @@ body.shownotes #notes{display:block}
       </div>
     </div></div>
   </div>
+<div class="extcard"><h4>拓展 · TCP 和它的兄弟 UDP</h4><div class="row"><span class="k">为什么有</span>1974 年先有 TCP，想让数据可靠送到；后来发现有些场景用不上这份"可靠"的开销，1980 年从里面拆出了 UDP。</div><div class="row"><span class="k">TCP</span>先握手、按顺序、丢了重发——网页、下载、邮件用它，错一个字节都不行。</div><div class="row"><span class="k">UDP</span>发了就不管、不握手、可能丢可能乱序，但快、省——视频通话、直播、网游、连 DNS 查询都用它，丢一帧无所谓，卡一下才难受。</div><div class="row"><span class="k">一句话</span>要"稳"用 TCP，要"快"用 UDP；这是同一个需求的两种取舍。</div></div>
 </section>
 
 <!-- 5 port / netstat -->
@@ -275,6 +286,7 @@ body.shownotes #notes{display:block}
       </div>
     </div></div>
   </div>
+<div class="extcard"><h4>拓展 · 端口是怎么来的</h4><div class="row"><span class="k">以前</span>早期一台机器基本只对外跑一个服务，不用区分给谁。</div><div class="row"><span class="k">为什么有</span>一台机要同时跑网站、邮件、数据库，得有办法分清数据交给哪个程序——于是有了 0–65535 的端口号。</div><div class="row"><span class="k">约定</span>0–1023 是"知名端口"，全球统一分配：80 网页、443 加密网页、22 远程登录、25 邮件、3306 数据库。</div><div class="row"><span class="k">所以</span>扫端口≈看这台机对外开了哪些服务，后面讲安全就从这儿入手。</div></div>
 </section>
 
 <!-- 6 http / curl -->
@@ -284,7 +296,7 @@ body.shownotes #notes{display:block}
   <h2 class="r">两边按同一套规矩说话</h2>
   <div class="why r d1"><p><span class="q">协议 / HTTP 是什么</span>两边约好的"问答格式"。HTTP 就是网页用的那套：你发请求，它回响应，第一行状态码告诉你成没成。</p><p><span class="no">没有它</span>各说各话，浏览器根本不知道对方回的是网页、是错误、还是成功。</p></div>
   <div class="op">
-    <div class="step r d2"><div class="num">1</div><div class="bd"><div class="lbl">敲这条，回车</div><div class="cmdbig">curl -I https://github.com</div></div></div>
+    <div class="step r d2"><div class="num">1</div><div class="bd"><div class="lbl">敲这条，回车</div><div class="cmdbig">curl -I https://github.com</div><div class="sub">curl＝不开浏览器，直接发一次网页请求、把回应抓回来；-I 只看响应头，不下载整页</div></div></div>
     <div class="step r d3"><div class="num">2</div><div class="bd"><div class="lbl">看结果</div>
       <div class="term" id="t_curl" data-cmd="curl -I https://github.com" data-ps="PS C:\&gt; "
         data-out='["<mark>HTTP/2 200</mark>","server: GitHub.com","content-type: text/html; charset=utf-8","date: Sun, 21 Dec 2026 02:14:30 GMT"]'>
@@ -299,6 +311,7 @@ body.shownotes #notes{display:block}
       </div>
     </div></div>
   </div>
+<div class="extcard"><h4>拓展 · curl 跟前面几条命令有什么不一样</h4><div class="row"><span class="k">前面几条</span>nslookup 查地址、ping 测通不通、netstat 看自己开了哪些门——都是"探路、看状态"，没真正跟网站说话。</div><div class="row"><span class="k">curl 不同</span>curl 是真·发一次请求：不开浏览器，直接按 HTTP 的规矩问网站要东西，再把它的回应原样抓回来。</div><div class="row"><span class="k">场景</span>测一个接口通不通、看响应头和状态码、不开浏览器下载文件、调试 API、写脚本自动请求——都用它。</div><div class="row"><span class="k">延伸</span>浏览器其实也是在替你发这种请求，只是帮你把结果画成了页面；curl 让你看见没被美化的原始回应。</div></div>
 </section>
 
 <!-- 7 https encryption -->
@@ -312,6 +325,7 @@ body.shownotes #notes{display:block}
     <div class="lane seq"><div class="tag">HTTPS（加密）<small>端口 443，地址栏有小锁</small></div><div class="tok code">密码 = 123456</div><div class="arrowto">→</div><div class="tok ok">aX9$k2… 一串乱码</div></div>
   </div>
   <div class="look"><div>看地址栏的 <b>小锁</b> 就是 HTTPS</div><div>Network 里端口 <b>443</b> 也是 HTTPS</div><div>加密保护路上，<b>收件网站仍能看到</b>你给它的内容</div></div>
+<div class="extcard"><h4>拓展 · HTTPS 为什么会出现</h4><div class="row"><span class="k">以前</span>HTTP 全程明文，密码、信用卡在网上"裸奔"，同一个 WiFi 下谁都能抓、能改。</div><div class="row"><span class="k">怎么来的</span>1994 年网景做网上购物需要安全，发明了 SSL；后来演进成今天的 TLS。HTTPS 就是 HTTP 外面套一层 TLS。</div><div class="row"><span class="k">现在</span>几乎全站 HTTPS；2015 年起证书能免费申请，普及才真正铺开。</div></div>
 </section>
 
 <!-- 8 chrome 综合 -->
@@ -320,7 +334,7 @@ body.shownotes #notes{display:block}
   <div class="eyebrow r">综合 · 在浏览器里看一遍</div>
   <h2 class="r">刚才五站，在 Chrome 里拼在一起</h2>
   <div class="op">
-    <div class="step r d1"><div class="num">1</div><div class="bd"><div class="lbl">打开 github.com，按 F12（打开开发者工具）→ 点 Network → 刷新 → 点第一行</div></div></div>
+    <div class="step r d1"><div class="num">1</div><div class="bd"><div class="lbl">打开 github.com，按 F12 → 点 Network → 刷新 → 点第一行</div></div></div>
     <div class="step r d2"><div class="num">2</div><div class="bd"><div class="lbl">看结果</div>
       <div class="dt">
         <div class="addr"><span>←&nbsp;→</span><span class="u">🔒 https://github.com</span><span>⟳</span></div>
@@ -348,7 +362,7 @@ body.shownotes #notes{display:block}
   data-notes="【节奏】不用动手，让大家合上键盘、看投影和动画，听你讲。 过渡开始。记得第 3 站那句——每扇开着的门后面都是一个程序。把它说全：那个程序是一个软件(服务)，软件有版本号，就像 App 有版本。为什么版本要紧？软件是人写的，会有 bug。有的 bug 没事，有的 bug 能被人从网上利用。软件公司发现后发新版本修掉，所以你装的是哪个版本，决定了你有没有那个坑。没有'版本'这个概念，你永远不知道自己该不该更新。下一步：怎么一眼看出一台机器开着什么服务、什么版本。">
   <div class="eyebrow r">过渡 · 门后面是什么</div>
   <h2 class="r">每扇开着的门后面，是一个有版本的软件</h2>
-  <div class="why r d1"><p><span class="q">服务是什么</span>门后面那个一直开着、等人来连的软件，比如网站服务、数据库服务。它有版本号，像 App 有版本。</p><p><span class="q">为什么版本要紧</span>软件是人写的，会有 bug（程序里的错儿）。有的 bug 能被人从网上利用；公司发现后出新版修掉。所以你装的是哪个版本，决定了你有没有那个坑。</p></div>
+  <div class="why r d1"><p><span class="q">服务是什么</span>门后面那个一直开着、等人来连的软件，比如网站服务、数据库服务。它有版本号，像 App 有版本。</p><p><span class="q">为什么版本要紧</span>软件是人写的，会有 bug。有的 bug 能被人从网上利用；公司发现后出新版修掉。所以你装的是哪个版本，决定了你有没有那个坑。</p></div>
   <div class="flow">
     <div class="st seq"><div class="t">开着的端口</div><div class="s">443</div></div>
     <div class="ar">→</div>
@@ -358,6 +372,7 @@ body.shownotes #notes{display:block}
     <div class="ar">→</div>
     <div class="st seq"><div class="t">版本可能有坑</div><div class="s">已知漏洞</div></div>
   </div>
+<div class="extcard"><h4>拓展 · 版本号为什么这么要紧</h4><div class="row"><span class="k">版本怎么读</span>常写成 大.中.小（如 1.18.0）：大改动、加功能、修 bug，各占一位。</div><div class="row"><span class="k">认版本</span>漏洞是"认版本"的：同一个软件 1.18.0 有坑、1.18.1 修好了，差一个小号天差地别。</div><div class="row"><span class="k">所以</span>打补丁＝升到修好的版本；查版本＝先搞清楚自己到底跑的哪个。</div></div>
 </section>
 
 <!-- 10 nmap scan -->
@@ -392,10 +407,11 @@ body.shownotes #notes{display:block}
   <div class="why r d1"><p><span class="q">漏洞是什么</span>软件里能被人利用的 bug。每个公开漏洞有个全球统一编号叫 <b class="hl">CVE</b>，配一个 0–10 的严重分。</p><p><span class="q">为什么公开</span>藏着不说，坏人照样会发现，好人却来不及修。业界做法：先私下通知厂商修好，再公开让大家打补丁——叫负责任披露。</p></div>
   <div class="lanes">
     <div class="lane static"><div class="tag">编号</div><div class="tok code">CVE-2026-142748</div></div>
-    <div class="lane static"><div class="tag">影响</div><div class="tok">微软 .NET（做网站的一套软件）· 可被远程利用</div></div>
+    <div class="lane static"><div class="tag">影响</div><div class="tok">微软 .NET · 可被远程利用</div></div>
     <div class="lane static"><div class="tag">严重程度</div><div class="tok bad">9.8 / 10</div></div>
     <div class="lane static"><div class="tag">怎么防</div><div class="tok ok">查自己版本 → 打补丁</div></div>
   </div>
+<div class="extcard"><h4>拓展 · CVE 是怎么来的</h4><div class="row"><span class="k">以前</span>同一个漏洞，各家厂商各起各的名，沟通对不上号，修补一团乱。</div><div class="row"><span class="k">怎么来的</span>1999 年 MITRE 牵头，给每个公开漏洞一个全球唯一编号（CVE-年份-序号），从此大家说的是同一件事。</div><div class="row"><span class="k">配套</span>CVSS 把严重程度打成 0–10 分；9 分以上通常意味着"能被人从网上直接利用"，要尽快修。</div></div>
 </section>
 
 <!-- 12 vuln 原理 1：正常 -->
@@ -432,6 +448,7 @@ body.shownotes #notes{display:block}
     <div><b>第三步</b>　本该只被显示的文字，被服务器<b>当成命令执行</b>了——这就叫"注入"</div>
     <div>记住：错不在你发了什么，错在<b>程序没分清两摞</b></div>
   </div>
+<div class="extcard"><h4>拓展 · 注入：最老也最常见的一类</h4><div class="row"><span class="k">本质</span>把"用户填的数据"错当成"要执行的代码/命令"。</div><div class="row"><span class="k">老资格</span>SQL 注入 1998 年前后就被公开讨论，二十多年过去，至今常年排在 Web 漏洞榜前列。</div><div class="row"><span class="k">一家子</span>SQL 注入、命令注入、还有你现在用 AI 会碰到的"提示词注入"，根子是同一个——两摞没分开。</div><div class="row"><span class="k">防</span>别拿用户输入去拼命令，从机制上把数据和指令彻底隔开。</div></div>
 </section>
 
 <!-- 14 vuln 原理 3：RCE -->
@@ -450,6 +467,7 @@ body.shownotes #notes{display:block}
     <div><b>划清界限</b>　跑的是那台服务器上的程序，跟正在听课的你的电脑没关系</div>
     <div><b>防法只有一条</b>　打补丁，把程序"分不清两摞"的毛病修好</div>
   </div>
+<div class="extcard"><h4>拓展 · RCE 为什么算"天塌了"</h4><div class="row"><span class="k">有多重</span>它意味着对方能在你的服务器上跑任意代码，基本等于拿到了控制权。</div><div class="row"><span class="k">真事</span>2017 年 Equifax 因一个 RCE 泄露近一半美国人的信息；2021 年 Log4Shell 让全球无数服务器一夜之间暴露。</div><div class="row"><span class="k">为什么顶格</span>从"只能看点数据"直接跳到"想干什么干什么"，中间没有台阶，所以评分顶到最高一档。</div></div>
 </section>
 
 <!-- 15 vuln 微软具体 + 影响判断 -->
@@ -457,7 +475,7 @@ body.shownotes #notes{display:block}
   data-notes="【节奏】不用动手，让大家合上键盘、看投影和动画，听你讲。 落到微软这个真实案例。它发生在 IIS(微软的网站服务器)加 .NET 的环境里：某些老式页面第一次被访问时，服务器要现生成一段程序代码再编译运行；如果处理外部输入时没分清资料和指令，外部的文字就能混进生成的代码里被执行——正好就是前三页讲的注入到 RCE。最后给大家一个判断练习：下面三条线索，哪条能单独证明'这台被入侵了'？答案是都不能——443 有回应只说明能连上，版本在名单里只说明该打补丁，发现陌生进程只说明值得查。要把时间线对齐、三条合起来才有结论。这教的是不恐慌、讲证据。">
   <div class="eyebrow r">落地 · 微软这个案例</div>
   <h2 class="r">它就发生在"现生成代码"这一步</h2>
-  <div class="why r d1"><p><span class="q">具体场景</span>微软 IIS + .NET（IIS 是微软跑网站的服务器、.NET 是用来做网站的一套工具）：某些老式页面首次访问时，服务器要现生成一段代码再运行。处理外部输入没分清两摞，文字就混进了生成的代码里被执行——正是前三页的注入到 RCE。</p></div>
+  <div class="why r d1"><p><span class="q">具体场景</span>微软 IIS + .NET：某些老式页面首次访问时，服务器要现生成一段代码再运行。处理外部输入没分清两摞，文字就混进了生成的代码里被执行——正是前三页的注入到 RCE。</p></div>
   <div class="say r d2" style="margin-top:4px"><b>判断练习：</b>下面哪条能<b>单独</b>证明"这台被入侵了"？</div>
   <div class="cards">
     <div class="card r d2"><div class="t">443 有回应</div><div class="d">只说明<b class="hl">能连上</b>，连上不等于被控制</div></div>
@@ -544,6 +562,7 @@ body.shownotes #notes{display:block}
 <div id="bar">
   <span class="ttl">网络安全实操课</span>
   <button id="bnotes">讲稿 N</button>
+  <button id="bext">拓展 E</button>
   <button id="bprev">← 上一页</button>
   <span class="pg" id="bpg">1 / 20</span>
   <button id="bnext">下一页 →</button>
@@ -614,6 +633,8 @@ function go(n){
   document.getElementById('bpg').textContent=(i+1)+' / '+S.length;
   document.getElementById('prog').style.width=100*(i+1)/S.length+'%';
   document.getElementById('bprev').disabled=!i;document.getElementById('bnext').disabled=i===S.length-1;
+  S.forEach(s=>{const c=s.querySelector('.extcard');if(c)c.classList.remove('on');});
+  document.getElementById('bext').disabled=!S[i].querySelector('.extcard');
   document.getElementById('notes').textContent=S[i].dataset.notes||'';
   history.replaceState(null,'','#'+S[i].id);
   onEnter();
@@ -629,6 +650,8 @@ document.getElementById('bprev').onclick=()=>go(i-1);
 document.getElementById('bnext').onclick=()=>go(i+1);
 document.getElementById('bfull').onclick=fs;
 document.getElementById('bnotes').onclick=()=>body.classList.toggle('shownotes');
+function toggleExt(){const ex=S[i].querySelector('.extcard');if(ex)ex.classList.toggle('on');}
+document.getElementById('bext').onclick=toggleExt;
 
 addEventListener('keydown',e=>{
   if(e.target.tagName==='BUTTON'&&['Enter',' '].includes(e.key))return;
@@ -637,6 +660,8 @@ addEventListener('keydown',e=>{
   else if(k==='arrowleft'||k==='pageup')go(i-1);
   else if(k==='home')go(0);else if(k==='end')go(S.length-1);
   else if(k==='f')fs();else if(k==='n')body.classList.toggle('shownotes');
+  else if(k==='e')toggleExt();
+  else if(k==='escape'){S.forEach(s=>{const c=s.querySelector('.extcard');if(c)c.classList.remove('on');});}
   else if(k==='r'){const t=currentTerm();if(t)runTerm(t);else if(S[i].hasAttribute('data-seq'))playSeq(S[i]);}
   else return;
   e.preventDefault();
