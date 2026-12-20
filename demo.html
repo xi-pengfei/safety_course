@@ -4,399 +4,338 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,">
-<title>打开 GitHub 之后 · 网络安全兴趣课</title>
+<title>网络安全实操课</title>
 <style>
 :root{
-  --violet:#5B2BC9; --violet2:#7232DF; --deep:#211058; --teal:#58C1CB; --blue:#4A89D1;
-  --paper:#F7F6FB; --ink:#1B1630; --sub:#5D5873; --mute:#9C97AE; --gold:#F4C46B; --warn:#F08A3C; --red:#E5484D; --ok:#2BB673;
-  --strip:linear-gradient(90deg,#58C1CB,#5B53D9 30%,#7232DF 60%,#3A1D96);
-  --dark:radial-gradient(1200px 900px at 0% 100%,rgba(88,193,203,.30),transparent 60%),radial-gradient(1400px 1000px at 100% 0%,#7B3FE6 0%,transparent 70%),linear-gradient(135deg,#4A2BB8 0%,#3A1D96 45%,#211058 100%);
+  --violet:#5B2BC9; --ink:#1B1630; --sub:#55506a; --mute:#9C97AE; --line:#e7e3f2; --red:#d13b3b;
   --zh:"PingFang SC","Microsoft YaHei","Heiti SC",sans-serif;
   --en:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#0d0820;overflow:hidden;font-family:var(--zh)}
-#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%);transform-origin:50% 50%}
-section{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;
-  padding:118px 150px 150px;background:var(--paper);color:var(--ink);overflow:hidden}
+html,body{margin:0;height:100%;background:#ccc;overflow:hidden;font-family:var(--zh)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%);transform-origin:50% 50%;background:#fff}
+section{position:absolute;inset:0;display:none;flex-direction:column;justify-content:flex-start;padding:78px 120px 150px;background:#fff;color:var(--ink);overflow:hidden}
 section.active{display:flex}
-section::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--strip);z-index:5}
-section.dark{background:var(--dark);color:#fff}
-section.dark::before{opacity:.6}
-.eyebrow{display:flex;align-items:center;gap:14px;font-family:var(--en);font-size:22px;font-weight:700;letter-spacing:.22em;color:var(--violet);margin:0 0 26px}
-.dark .eyebrow{color:var(--gold)}
-.eyebrow i{width:11px;height:11px;border-radius:50%;background:currentColor}
-h1{margin:0 0 26px;font-size:76px;line-height:1.22;font-weight:800;letter-spacing:.01em}
-h2{margin:0 0 20px;font-size:58px;line-height:1.26;font-weight:800;letter-spacing:.01em}
-.lead{margin:0;font-size:30px;line-height:1.75;color:var(--sub);max-width:1480px}
-.dark .lead{color:rgba(255,255,255,.82)}
-.hl{color:var(--violet);font-weight:700}.dark .hl{color:var(--gold)}
-b{color:var(--violet)}.dark b{color:#fff}
-.spacer{flex:1}
-.pageno{position:absolute;right:150px;bottom:54px;font-family:var(--en);font-size:20px;letter-spacing:.14em;color:var(--mute);z-index:5}
-.dark .pageno{color:rgba(255,255,255,.55)}
-/* reveal */
+.eyebrow{font-family:var(--en);font-size:24px;font-weight:700;color:var(--violet);margin:0 0 14px}
+h1{margin:0 0 20px;font-size:76px;line-height:1.16;font-weight:800}
+h2{margin:0 0 18px;font-size:56px;line-height:1.16;font-weight:800}
+.say{margin:0 0 20px;font-size:30px;line-height:1.5;color:var(--sub)}
+.hl{color:var(--violet);font-weight:700}
+.warn{color:var(--red);font-weight:700}
 .r{opacity:0}
-section.active .r{animation:rise .6s cubic-bezier(.2,.7,.3,1) both}
-@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.07)}100%{transform:none}}
-@keyframes fadein{from{opacity:0}}
-.d1{animation-delay:.15s}.d2{animation-delay:.35s}.d3{animation-delay:.55s}.d4{animation-delay:.75s}.d5{animation-delay:.95s}.d6{animation-delay:1.15s}.d7{animation-delay:1.35s}
+section.active .r{animation:rise .4s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.d1{animation-delay:.07s}.d2{animation-delay:.17s}.d3{animation-delay:.27s}.d4{animation-delay:.37s}.d5{animation-delay:.47s}.d6{animation-delay:.57s}
 
-/* ---- cover ---- */
-#cover h1{font-size:92px;max-width:1300px}
-.cards{display:flex;gap:26px;margin-top:40px}
-.chip{flex:1;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);border-radius:18px;padding:30px 34px;font-size:30px;font-weight:700}
-.chip s{display:block;font-family:var(--en);font-size:19px;font-weight:700;letter-spacing:.2em;color:var(--teal);margin-bottom:12px;text-decoration:none}
-.screen{position:absolute;right:150px;top:150px;width:470px;background:rgba(10,6,28,.55);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:28px 30px;backdrop-filter:blur(8px)}
-.screen .tt{font-family:var(--en);font-size:17px;letter-spacing:.14em;color:var(--teal);margin-bottom:16px}
-.screen .big{font-size:150px;font-weight:800;line-height:1;text-align:center;color:#fff}
-.screen .cap{text-align:center;color:rgba(255,255,255,.7);font-size:22px;margin-top:8px}
+/* cover contents */
+.part{font-family:var(--en);font-size:22px;font-weight:700;color:var(--mute);margin:22px 0 6px}
+.list{display:flex;flex-direction:column;gap:2px}
+.list .row{display:flex;align-items:center;gap:24px;border-bottom:2px solid var(--line);padding:16px 4px}
+.list .row .no{font-family:var(--en);font-size:26px;font-weight:800;color:var(--violet);width:36px}
+.list .row .cmd{font-family:var(--en);font-size:32px;font-weight:700;width:230px}
+.list .row .d{font-size:27px;color:var(--sub)}
 
-/* ---- flow / envelope ---- */
-.flow{display:flex;align-items:center;gap:0;margin:48px 0 10px;justify-content:center}
-.ep{width:300px;height:170px;border-radius:20px;background:#fff;border:1px solid rgba(90,60,200,.14);box-shadow:0 20px 50px rgba(60,40,140,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
-.dark .ep{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22)}
-.ep .ic{font-size:50px}.ep .nm{font-size:26px;font-weight:700}
-.wire{flex:1;height:0;position:relative;margin:0 14px}
-.wire .ln{position:absolute;top:50%;left:0;right:0;height:4px;background:rgba(90,60,200,.18);border-radius:3px}
-.dark .wire .ln{background:rgba(255,255,255,.2)}
-.pkt{position:absolute;top:50%;transform:translateY(-50%);padding:10px 22px;border-radius:12px;font-size:24px;font-weight:700;color:#fff;white-space:nowrap;opacity:0}
-.pkt.go{left:0;background:var(--violet)}
-.pkt.back{right:0;background:var(--teal);color:var(--deep)}
-section.active .pkt.go{animation:fly1 2.2s .5s both}
-section.active .pkt.back{animation:fly2 2.2s 2.6s both}
-@keyframes fly1{0%{opacity:0;left:0}10%{opacity:1}100%{opacity:1;left:calc(100% - 210px)}}
-@keyframes fly2{0%{opacity:0;right:0}10%{opacity:1}100%{opacity:1;right:calc(100% - 180px)}}
-.verbs{display:flex;gap:24px;margin-top:40px}
-.verb{flex:1;background:#fff;border-radius:18px;padding:26px 30px;box-shadow:0 14px 40px rgba(60,40,140,.08);opacity:0}
-section.active .verb{animation:pop .5s both}
-section.active .verb:nth-child(1){animation-delay:5s}
-section.active .verb:nth-child(2){animation-delay:5.25s}
-section.active .verb:nth-child(3){animation-delay:5.5s}
-.verb .v{font-family:var(--en);font-size:30px;font-weight:800;color:var(--violet)}
-.verb .t{font-size:34px;font-weight:800;margin:6px 0 4px}
-.verb .d{font-size:24px;color:var(--sub);line-height:1.55}
+/* steps */
+.op{display:flex;flex-direction:column;gap:18px;flex:1;min-height:0}
+.step{display:flex;align-items:flex-start;gap:22px}
+.step .num{flex:none;width:48px;height:48px;border-radius:50%;background:var(--violet);color:#fff;font-family:var(--en);font-size:26px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step .bd{flex:1;min-width:0}
+.step .lbl{font-size:33px;font-weight:800;margin:2px 0 12px}
+.where{display:flex;gap:16px;flex-wrap:wrap}
+.where .os{border:2px solid var(--line);border-radius:12px;padding:12px 20px;font-size:27px}
+.where .os b{color:var(--violet);font-family:var(--en)}
+.cmdbig{display:inline-block;background:#1b1138;border-radius:12px;padding:14px 28px;font-family:var(--en);font-size:40px;color:#fff;font-weight:700}
+.cmdbig+.cmdbig{margin-top:10px;font-size:32px}
 
-/* ---- dns ---- */
-.dnsrow{display:flex;align-items:center;gap:30px;margin-top:40px}
-.box{background:#fff;border-radius:18px;padding:30px 36px;box-shadow:0 16px 44px rgba(60,40,140,.1);font-size:40px;font-weight:800}
-.box .k{font-size:19px;letter-spacing:.2em;color:var(--violet);font-family:var(--en);font-weight:700;margin-bottom:10px}
-.arrow{font-size:60px;color:var(--mute);opacity:0}
-section.active .arrow{animation:fadein .5s 1.2s both}
-.ipbox{opacity:0}section.active .ipbox{animation:pop .6s 1.5s both}
-.ipbox .v{color:var(--teal)}
-.url{margin-top:52px;font-family:var(--en);font-size:38px;background:#1b1138;color:#cdbcff;border-radius:16px;padding:30px 40px;display:inline-block}
-.url u{text-decoration:none;position:relative;padding-bottom:6px}
-.url u::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--teal);transform:scaleX(0);transform-origin:0}
-section.active .url u.a::after{animation:grow .5s both}
-.url u.a1::after{animation-delay:2s!important}.url u.a2::after{animation-delay:2.6s!important}.url u.a3::after{animation-delay:3.2s!important}
-@keyframes grow{to{transform:scaleX(1)}}
-.urltag{display:flex;gap:40px;margin-top:22px;font-size:26px;color:var(--sub)}
-.urltag span{opacity:0}section.active .urltag span{animation:rise .5s both}
-section.active .urltag span:nth-child(1){animation-delay:2.1s}
-section.active .urltag span:nth-child(2){animation-delay:2.7s}
-section.active .urltag span:nth-child(3){animation-delay:3.3s}
+/* terminal */
+.term{border-radius:12px;overflow:hidden;border:1px solid #d7d2e6}
+.term .hd{display:flex;align-items:center;gap:10px;padding:12px 20px;background:#241b47}
+.term .hd i{width:13px;height:13px;border-radius:50%}
+.term .hd i:nth-child(1){background:#ff5f57}.term .hd i:nth-child(2){background:#febc2e}.term .hd i:nth-child(3){background:#28c840}
+.term .hd span{margin-left:12px;font-family:var(--en);font-size:19px;color:#9b93c9}
+.term .body{padding:20px 26px;background:#120e26;font-family:var(--en);font-size:26px;line-height:1.55;color:#d7ffe9;min-height:260px}
+.term .ps{color:#8fe3ff}
+.term .cmd{color:#fff;font-weight:700}
+.term .cur{display:inline-block;width:13px;height:28px;background:#58C1CB;vertical-align:-4px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.term .cur.off{display:none}
+.term .out{margin-top:8px;white-space:pre-wrap;color:#cfe9d8}
+.term .out .ln{opacity:0}
+.term .out .ln.show{opacity:1;transition:opacity .16s}
+.term mark{background:#ffe066;color:#3a2a06;border-radius:4px;padding:1px 7px;font-weight:700}
 
-/* ---- devtools mock ---- */
-.dt{margin-top:30px;border-radius:16px;overflow:hidden;box-shadow:0 26px 70px rgba(60,40,140,.18);border:1px solid rgba(90,60,200,.16)}
-.dt .top{background:#efeafa;display:flex;gap:18px;padding:14px 22px;font-size:22px;color:var(--sub)}
-.dt .top b{color:var(--violet)}
-.dt table{width:100%;border-collapse:collapse;background:#fff;font-size:24px}
-.dt th,.dt td{text-align:left;padding:16px 22px;border-bottom:1px solid #eee}
-.dt th{background:#faf8ff;font-size:20px;letter-spacing:.06em;color:var(--sub)}
-.dt tbody tr{opacity:0}
-section.active .dt tbody tr{animation:rise .5s both}
-section.active .dt tbody tr:nth-child(1){animation-delay:.5s}
-section.active .dt tbody tr:nth-child(2){animation-delay:.8s}
-section.active .dt tbody tr:nth-child(3){animation-delay:1.1s}
-section.active .dt tr.key{animation:rowhit 1s 1.6s both,rise .5s 1.1s both}
-@keyframes rowhit{0%{background:#fff}40%{background:#fff0d6}100%{background:#fff6e6}}
-.dt .mono{font-family:var(--en);color:var(--violet);font-weight:700}
-.callouts{display:flex;gap:22px;margin-top:26px}
-.callouts div{flex:1;background:#fff6e6;border-left:6px solid var(--warn);border-radius:12px;padding:18px 24px;font-size:24px;opacity:0}
-section.active .callouts div{animation:rise .5s both}
-section.active .callouts div:nth-child(1){animation-delay:2.2s}
-section.active .callouts div:nth-child(2){animation-delay:2.5s}
-section.active .callouts div:nth-child(3){animation-delay:2.8s}
-.callouts .mono{font-family:var(--en);font-weight:800;color:var(--violet)}
+/* devtools mock */
+.dt{border:1px solid #d7d2e6;border-radius:12px;overflow:hidden}
+.dt .addr{display:flex;align-items:center;gap:14px;padding:14px 22px;background:#f1eef8;font-size:26px;color:var(--sub)}
+.dt .addr .u{background:#fff;border:1px solid #d7d2e6;border-radius:20px;padding:8px 22px;font-family:var(--en);color:var(--ink)}
+.dt .tabs{display:flex;gap:26px;padding:12px 22px;border-top:1px solid #e7e3f2;font-size:24px;color:var(--mute)}
+.dt .tabs b{color:var(--violet)}
+.dt table{width:100%;border-collapse:collapse;font-size:26px}
+.dt th,.dt td{text-align:left;padding:14px 22px;border-top:1px solid #eee}
+.dt th{background:#faf8ff;color:var(--sub);font-size:22px}
+.dt td{font-family:var(--en)}
+.dt tr.seq{opacity:0}
+.dt tr.seq.show{opacity:1;transition:opacity .2s}
+.dt tr.key.show{background:#fff6d6}
 
-/* ---- ports building ---- */
-.port-wrap{display:flex;gap:70px;align-items:center;margin-top:30px}
-.bld{width:520px;background:linear-gradient(180deg,#2a1a5c,#1a1140);border-radius:20px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.win{background:#120b2c;border:2px solid rgba(255,255,255,.14);border-radius:12px;padding:20px 22px;color:#9c97cf;font-family:var(--en);font-size:26px;font-weight:700;position:relative}
-.win small{display:block;font-family:var(--zh);font-size:19px;color:#6f69a3;margin-top:6px;font-weight:400}
-.win.lit{background:var(--teal);color:var(--deep);border-color:#fff}
-.win.lit small{color:#1c4f52}
-section.active .win.lit{animation:pop .6s 1.2s both}
-.visitor{font-size:40px;color:var(--gold);opacity:0;margin-left:10px}
-section.active .visitor{animation:fadein .5s 1.8s both}
-.port-side{flex:1}
-.pt{display:flex;gap:18px;padding:22px 0;border-top:1px solid rgba(90,60,200,.14);opacity:0}
-section.active .pt{animation:rise .5s both}
-section.active .pt:nth-child(1){animation-delay:.3s}section.active .pt:nth-child(2){animation-delay:.6s}section.active .pt:nth-child(3){animation-delay:.9s}
-.pt .n{font-family:var(--en);font-size:28px;font-weight:800;color:var(--violet);min-width:130px}
-.pt h3{margin:0 0 4px;font-size:30px}.pt p{margin:0;font-size:24px;color:var(--sub);line-height:1.5}
+/* cve lanes */
+.lanes{display:flex;flex-direction:column;gap:18px;margin-top:6px}
+.lane{display:flex;align-items:center;gap:22px;border:2px solid var(--line);border-radius:14px;padding:22px 26px}
+.lane .tag{font-size:28px;font-weight:800;width:300px}
+.lane .tok{background:#f4f2fb;border-radius:10px;padding:12px 22px;font-size:27px;font-weight:700}
+.lane .bad{background:var(--red);color:#fff;opacity:0}
+#cve.hit .lane .bad{opacity:1;transition:opacity .4s .3s}
+#cve .rce{margin-top:18px;font-size:30px;font-weight:800;color:var(--red);opacity:0}
+#cve.hit .rce{opacity:1;transition:opacity .4s .8s}
+.toggle{display:flex;gap:14px;margin:4px 0 2px}
+.toggle button{border:2px solid var(--violet);border-radius:10px;padding:12px 28px;font-size:26px;font-weight:700;cursor:pointer;background:#fff;color:var(--violet)}
+.toggle button.on{background:var(--violet);color:#fff}
 
-/* ---- scanner ---- */
-.scanbox{position:relative;margin-top:26px;background:#140d30;border-radius:20px;padding:32px;overflow:hidden}
-.grid24{display:grid;grid-template-columns:repeat(8,1fr);gap:18px}
-.pc{height:82px;border-radius:12px;background:#241a50;display:flex;align-items:center;justify-content:center;font-size:32px;color:#5a5090;transition:all .4s}
-.pc.open{background:var(--ok);color:#fff}.pc.closed{background:#2b2358;color:#4a4278}.pc.filt{background:var(--warn);color:#fff}
-.sweep{position:absolute;top:0;bottom:0;width:120px;left:-140px;background:linear-gradient(90deg,transparent,rgba(88,193,203,.5),transparent)}
-section.active .sweep{animation:sweep 2.6s .4s linear 1 both}
-@keyframes sweep{from{left:-140px}to{left:100%}}
-.scanlegend{display:flex;gap:40px;margin-top:28px;font-size:26px}
-.scanlegend b{display:inline-block;width:26px;height:26px;border-radius:6px;vertical-align:-4px;margin-right:10px}
-.scount{position:absolute;right:40px;top:30px;font-family:var(--en);font-size:30px;color:var(--teal);font-weight:800}
+/* skill */
+.split{display:flex;gap:30px;margin-top:6px}
+.pane{flex:1;border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.pane .hd{padding:16px 24px;font-size:26px;font-weight:800;background:#f4f2fb}
+.pane .bd{padding:26px}
+.qrow{display:flex;justify-content:space-between;align-items:center;background:#f7f6fb;border-radius:12px;padding:18px 22px;font-size:28px}
+.qrow button{border:0;border-radius:10px;background:var(--violet);color:#fff;padding:12px 26px;font-size:24px;font-weight:700;cursor:pointer}
+.srvnum{font-family:var(--en);font-size:110px;font-weight:800;color:var(--violet);text-align:center;line-height:1.1}
+.srvcap{text-align:center;color:var(--sub);font-size:24px}
+.srvlog{margin-top:14px;font-family:var(--en);font-size:22px;color:var(--sub)}
+.srvlog div{padding:6px 0;border-top:1px solid var(--line)}
 
-/* ---- skill reveal (暗线) ---- */
-.split{display:flex;gap:50px;margin-top:24px;align-items:stretch}
-.pane{flex:1;border-radius:20px;overflow:hidden;box-shadow:0 22px 60px rgba(60,40,140,.16);display:flex;flex-direction:column}
-.pane .hd{padding:18px 26px;font-size:24px;font-weight:800;color:#fff;display:flex;align-items:center;gap:12px}
-.pane.stu .hd{background:var(--violet)}.pane.srv .hd{background:#241a50}
-.pane .bd{background:#fff;flex:1;padding:30px}
-.pane.srv .bd{background:#140d30;color:#cfc8ff}
-.qrow{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-radius:12px;background:#f3f0fb;margin-bottom:14px;font-size:26px}
-.qrow .mini{background:var(--violet);color:#fff;border:0;border-radius:9px;padding:10px 20px;font-size:22px;font-weight:700;cursor:pointer}
-.qrow .mini:hover{background:var(--violet2)}
-.srvnum{font-family:var(--en);font-size:120px;font-weight:800;color:var(--teal);text-align:center;line-height:1.1}
-.srvlog{margin-top:14px;font-family:var(--en);font-size:22px}
-.srvlog div{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.1);opacity:0;animation:rise .4s both}
-.reveal{margin-top:28px;background:#fff0d6;border-left:8px solid var(--warn);border-radius:12px;padding:22px 30px;font-size:28px;font-weight:700;color:#8a4a12;opacity:0}
-section.active .reveal{animation:rise .6s 1s both}
+.look{display:flex;gap:16px;margin-top:2px}
+.look div{flex:1;border:2px solid var(--line);border-left:6px solid var(--violet);border-radius:10px;padding:14px 20px;font-size:27px;line-height:1.38;opacity:0}
+.look b{font-family:var(--en)}
+.look.show div{animation:rise .3s both}
+.look.show div:nth-child(2){animation-delay:.1s}
+.look.show div:nth-child(3){animation-delay:.2s}
 
-/* ---- cve injection (明线) ---- */
-.lanes{margin-top:20px;display:flex;flex-direction:column;gap:22px}
-.lane{display:flex;align-items:center;gap:24px;background:#fff;border-radius:16px;padding:24px 30px;box-shadow:0 14px 40px rgba(60,40,140,.08)}
-.lane .tag{font-family:var(--en);font-weight:800;font-size:24px;min-width:200px;letter-spacing:.06em}
-.lane.data .tag{color:var(--teal)}.lane.inst .tag{color:var(--violet)}
-.token{padding:12px 22px;border-radius:10px;font-size:26px;font-weight:700}
-.token.d{background:#e7f8f5;color:#124f51}
-.token.i{background:#efeafa;color:var(--violet)}
-.token.bad{background:var(--red);color:#fff;opacity:0}
-section.active.attack .token.bad{animation:pop .6s 1.8s both}
-.jump{opacity:0}
-section.active.attack .jump{animation:jumpup 1.2s 1s both}
-@keyframes jumpup{0%{opacity:0;transform:translateY(40px)}100%{opacity:1;transform:none}}
-.cvebtns{display:flex;gap:20px;margin-top:30px}
-.cvebtns button{border:0;border-radius:12px;padding:16px 30px;font-size:26px;font-weight:700;cursor:pointer;background:#eae4fb;color:var(--violet)}
-.cvebtns button.on{background:var(--violet);color:#fff}
-.rce{margin-top:26px;font-size:30px;font-weight:800;color:var(--red);opacity:0}
-section.active.attack .rce{animation:rise .6s 3s both}
+.runbar{display:flex;gap:14px;align-items:center}
+.runbar button{border:0;border-radius:10px;padding:12px 28px;font-size:26px;font-weight:700;cursor:pointer;background:var(--violet);color:#fff}
+.runbar button.ghost{background:#efecf8;color:var(--violet)}
+.runbar button:hover{filter:brightness(1.07)}
 
-/* ---- close ---- */
-.clue{display:flex;gap:30px;margin-top:20px}
-.clcard{flex:1;height:230px;perspective:1200px;cursor:pointer}
-.clinner{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
-.clcard.flip .clinner{transform:rotateY(180deg)}
-.clface{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;align-items:center;justify-content:center;text-align:center;padding:26px;font-size:30px;font-weight:700}
-.clfront{background:#fff;color:var(--ink);box-shadow:0 16px 44px rgba(60,40,140,.1)}
-.clback{background:var(--deep);color:#fff;transform:rotateY(180deg);font-size:26px;line-height:1.5}
-.qs{display:flex;gap:30px;margin-top:40px}
-.qs div{flex:1;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);border-radius:18px;padding:28px 32px;font-size:34px;font-weight:800;text-align:center}
-.qs div s{display:block;font-family:var(--en);font-size:19px;color:var(--teal);letter-spacing:.2em;margin-bottom:12px;text-decoration:none}
-
-/* ---- live lab buttons ---- */
-.lab{margin-top:30px}
-.labbar{display:flex;gap:18px;margin:16px 0}
-.labbar button{border:0;border-radius:12px;padding:16px 28px;font-size:26px;font-weight:700;cursor:pointer;background:#eae4fb;color:var(--violet)}
-.labbar button:hover{background:var(--violet);color:#fff}
-#labout{font-family:var(--en);font-size:24px;background:#1b1138;color:#b6f6ed;border-radius:14px;padding:24px 28px;white-space:pre-wrap;min-height:150px;line-height:1.6}
-.mode{font-size:22px;color:var(--sub);margin-top:10px}
-
-/* ---- chrome / footer ---- */
-#bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:14px;padding:14px 26px;background:rgba(14,8,32,.9);color:#fff;font-size:18px;transform:translateY(100%);transition:transform .3s}
-body.ui #bar{transform:none}
-#bar button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:9px;padding:9px 16px;font-size:18px;cursor:pointer}
-#bar button:hover{background:rgba(255,255,255,.28)}
-#bar .ttl{margin-right:auto;font-weight:700;letter-spacing:.04em}
-#bar .pg{font-family:var(--en);min-width:70px;text-align:center}
-#prog{position:fixed;left:0;top:0;height:4px;background:var(--teal);z-index:41;transition:width .3s}
-#notes{position:fixed;left:0;right:0;bottom:62px;z-index:39;max-height:40vh;overflow:auto;background:rgba(14,8,32,.95);color:#e7e2ff;padding:26px 34px;font-size:22px;line-height:1.7;display:none}
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:14px;padding:12px 24px;background:#1b1138;color:#fff;font-size:18px}
+#bar button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:9px;padding:9px 16px;font-size:18px;cursor:pointer}
+#bar button:hover{background:rgba(255,255,255,.3)}
+#bar .ttl{margin-right:auto;font-weight:700}
+#bar .pg{font-family:var(--en);min-width:64px;text-align:center}
+#prog{position:fixed;left:0;top:0;height:4px;background:var(--violet);z-index:41;transition:width .3s}
+#notes{position:fixed;left:0;right:0;bottom:58px;z-index:39;max-height:44vh;overflow:auto;background:#1b1138;color:#efecf8;padding:22px 32px;font-size:24px;line-height:1.7;display:none}
 body.shownotes #notes{display:block}
-#hint{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:#23134d;color:#fff;padding:16px 26px;border-radius:12px;font-size:20px;z-index:50;display:none}
+#notes b{color:#ffe066}
+#hint{position:fixed;left:50%;bottom:118px;transform:translateX(-50%);background:#1b1138;color:#fff;padding:16px 26px;border-radius:12px;font-size:20px;z-index:50;display:none}
 </style>
 </head>
-<body class="ui">
+<body>
 <div id="prog"></div>
 <div id="stage">
 
-<!-- 01 cover -->
-<section id="cover" class="dark" data-notes="开场钩子，不公布答案。请一位同学选一个水果、再选两位数字，问全班：我什么时候能在右边的老师后台看到它——装好技能时？按回车时？还是点了发送以后？先记票。今天只追这一条消息：最后请大家说清楚，哪段程序读到了什么、它能做什么、信息最终到了谁手里。本页三个猜测先不揭晓，留到第 7 页。">
-  <div class="eyebrow r"><i></i>AI 时代 · 网络安全兴趣课</div>
-  <h1 class="r d1">装了一个 AI 技能，<br>老师就能看到你打的字吗？</h1>
-  <p class="lead r d2">今天我们只追一条消息。先下个注：你选的"水果 + 两位数字"，<span class="hl">什么时候</span>会出现在讲台的后台？</p>
-  <div class="cards">
-    <div class="chip r d3"><s>猜测 A</s>装好技能的那一刻</div>
-    <div class="chip r d4"><s>猜测 B</s>按下回车的那一刻</div>
-    <div class="chip r d5"><s>猜测 C</s>点"发送"确认之后</div>
+<!-- 0 cover -->
+<section id="cover" data-notes="开课先让大家把命令行打开：Windows 开 PowerShell，Mac 开终端。告诉大家这节课全程动手，敲完五条命令把上网这件事看透，再看安全问题出在哪。从第一条 ping 开始。">
+  <div class="eyebrow r">网络安全实操课</div>
+  <h1 class="r d1">这节课做什么</h1>
+  <div class="part r d1">先动手，把"上一次网"看透</div>
+  <div class="list">
+    <div class="row r d1"><span class="no">1</span><span class="cmd">ping</span><span class="d">看能不能连上 github</span></div>
+    <div class="row r d2"><span class="no">2</span><span class="cmd">nslookup</span><span class="d">查 github 的地址</span></div>
+    <div class="row r d2"><span class="no">3</span><span class="cmd">curl</span><span class="d">看网站回了什么</span></div>
+    <div class="row r d3"><span class="no">4</span><span class="cmd">Chrome</span><span class="d">在浏览器里看一次真实请求</span></div>
+    <div class="row r d3"><span class="no">5</span><span class="cmd">netstat</span><span class="d">看本机开着哪些端口</span></div>
   </div>
-  <div class="screen r d2">
-    <div class="tt">讲台后台 · 收到的提交</div>
-    <div class="big">0</div>
-    <div class="cap">现在是 0。盯住这个数字。</div>
-  </div>
-</section>
-
-<!-- 02 http -->
-<section id="http" class="dark" data-notes="网络协议：官方定义一句（RFC 4949 意译），再给大白话——两台电脑事先约好，你怎么问、我怎么答。浏览器按 HTTP 提要求叫请求，网站按规矩回叫响应，中间加上加密和身份验证就是 HTTPS。动画：一封 GET 信飞到 GitHub，再飞回一个 200。GET/POST/PUT 用查/交/换三个动作记住就够，别展开成清单。">
-  <div class="eyebrow r"><i></i>01　网络协议</div>
-  <h2 class="r d1">两台电脑，怎么听懂对方说话？</h2>
-  <p class="lead r d2"><b>正式说</b>：协议是通信双方约好的规则——消息长什么样、是什么意思、按什么顺序来（RFC 4949）。<br><b>大白话</b>：事先约好，<span class="hl">你怎么问，我怎么答</span>。浏览器按 HTTP 提要求叫"请求"，网站按规矩回叫"响应"，中间加密就成了 HTTPS。</p>
-  <div class="flow r d3">
-    <div class="ep"><div class="ic">🖥️</div><div class="nm">你的 Chrome</div></div>
-    <div class="wire"><div class="ln"></div><div class="pkt go">GET　我要看这个页面 →</div><div class="pkt back">← 200　给你，页面在这</div></div>
-    <div class="ep"><div class="ic">🗄️</div><div class="nm">GitHub 服务器</div></div>
-  </div>
-  <div class="verbs">
-    <div class="verb"><div class="v">GET</div><div class="t">查</div><div class="d">读一份内容。你打开网页，就是在 GET。</div></div>
-    <div class="verb"><div class="v">POST</div><div class="t">交</div><div class="d">把东西交上去。提交表单、发答案。</div></div>
-    <div class="verb"><div class="v">PUT</div><div class="t">换</div><div class="d">把某个位置的内容换成你这份。</div></div>
+  <div class="part r d4">再看：安全问题出在哪</div>
+  <div class="list">
+    <div class="row r d4"><span class="no">6</span><span class="cmd">nmap</span><span class="d">扫出一台机器开着什么服务、什么版本</span></div>
+    <div class="row r d5"><span class="no">7</span><span class="cmd">漏洞</span><span class="d">版本有公开漏洞，就成了目标</span></div>
+    <div class="row r d6"><span class="no">8</span><span class="cmd">防自己</span><span class="d">你装的工具也可能把数据发出去</span></div>
   </div>
 </section>
 
-<!-- 03 dns -->
-<section id="dns" data-notes="DNS：你只打了个名字 github.com，电脑怎么知道往哪送？DNS 就是通讯录，拿名字换地址（IP）。动画：名字 → 箭头 → 查到 IP。再拆 URL：https 用什么规则（加密）、github.com 找哪个网站、后面一段看哪个仓库。课堂动手：nslookup github.com，只是问 DNS，不会打开网页，每人查到的地址可能不同（缓存/代理）。">
-  <div class="eyebrow r"><i></i>02　地址与 DNS</div>
-  <h2 class="r d1">我只打了个名字，电脑往哪儿送？</h2>
-  <p class="lead r d2">你记得住 <b>github.com</b>，但网络送数据要的是一串数字地址（IP）。<span class="hl">DNS 就是那本通讯录</span>：拿名字，换地址。</p>
-  <div class="dnsrow">
-    <div class="box r d3"><div class="k">你说的名字</div>github.com</div>
-    <div class="arrow">→ DNS →</div>
-    <div class="box ipbox"><div class="k">电脑查到的地址</div><span class="v">140.82.112.3</span></div>
-  </div>
-  <div class="url r d3">https://<u class="a a1">github.com</u>/<u class="a a2">octocat</u>/<u class="a a3">Hello-World</u></div>
-  <div class="urltag">
-    <span>🔒 用什么规则：https，传输时加密</span>
-    <span>🌐 找哪个网站：github.com</span>
-    <span>📁 看哪个仓库：/octocat/Hello-World</span>
-  </div>
-  <div class="spacer"></div>
-  <p class="lead r d5">动手：Windows 开 PowerShell、Mac 开终端，输入 <b>nslookup github.com</b> 回车。这只是问 DNS，不会打开网页——每人查到的地址还可能不同。</p>
-</section>
-
-<!-- 04 network -->
-<section id="network" data-notes="看懂 Chrome 的 Network：打开 Hello-World 仓库，右键三个点→更多工具→开发者工具（Win: Ctrl+Shift+I / Mac: ⌘+Option+I），点 Network、点 All、刷新。一个网页是很多条请求拼出来的，别被几十行吓到——先只盯三个格子：Method（动作）、Status（结果）、Remote Address 末尾的端口。动画里高亮的就是主文档那一行。其它列点开看即可，不用背。">
-  <div class="eyebrow r"><i></i>03　看懂 Chrome</div>
-  <h2 class="r d1">屏幕上几十行，先看哪三个格子？</h2>
-  <p class="lead r d2">一个网页是很多条请求拼出来的。别被吓到——先只盯<span class="hl">这一行主文档</span>的三个格子。</p>
-  <div class="dt r d3">
-    <div class="top"><b>Network</b><span>All</span><span>Doc</span><span>···</span></div>
-    <table>
-      <thead><tr><th>Name 名称</th><th>Method 动作</th><th>Status 结果</th><th>Type 类型</th><th>Remote Address 对方地址</th></tr></thead>
-      <tbody>
-        <tr class="key"><td>Hello-World</td><td class="mono">GET</td><td class="mono">200</td><td>document</td><td class="mono">140.82.112.3:443</td></tr>
-        <tr><td>avatar.png</td><td class="mono">GET</td><td class="mono">304</td><td>image</td><td class="mono">185.199.108.133:443</td></tr>
-        <tr><td>site.css</td><td class="mono">GET</td><td class="mono">200</td><td>stylesheet</td><td>内存缓存</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <div class="callouts">
-    <div><span class="mono">GET</span> = 动作。浏览器在向网站"要"一份内容。</div>
-    <div><span class="mono">200</span> = 结果。这次请求成功了（304 = 旧副本还能用）。</div>
-    <div><span class="mono">:443</span> = 端口。HTTPS 常用的那扇门。</div>
+<!-- 1 ping -->
+<section id="ping"
+  data-notes="打开命令行：Windows 开 PowerShell，Mac 开终端。敲 ping github.com，回车。结果出来指着念：time=38ms 是一个来回的毫秒数，越小越快；丢失=0 没丢包，连得上；写 请求超时 就是这次没连上，有的网站也故意不回 ping。"
+  data-run="t1">
+  <div class="eyebrow r">1 · ping</div>
+  <h2 class="r">看能不能连上 github</h2>
+  <div class="op">
+    <div class="step r d1"><div class="num">1</div><div class="bd"><div class="lbl">打开命令行</div>
+      <div class="where"><div class="os">Windows：开始菜单搜 <b>powershell</b>，回车</div><div class="os">Mac：⌘ + 空格 搜 <b>终端</b>，回车</div></div></div></div>
+    <div class="step r d2"><div class="num">2</div><div class="bd"><div class="lbl">敲这条，回车</div><div class="cmdbig">ping github.com</div></div></div>
+    <div class="step r d3"><div class="num">3</div><div class="bd"><div class="lbl">看结果</div>
+      <div class="term" id="t1" data-cmd="ping github.com" data-ps="PS C:\&gt; "
+        data-out='["正在 Ping github.com [140.82.112.3] 具有 32 字节的数据：","来自 140.82.112.3 的回复: 字节=32 <mark>时间=38ms</mark> TTL=52","来自 140.82.112.3 的回复: 字节=32 <mark>时间=37ms</mark> TTL=52","来自 140.82.112.3 的回复: 字节=32 <mark>时间=39ms</mark> TTL=52","","140.82.112.3 的 Ping 统计信息：","    数据包: 已发送 = 3，已接收 = 3，<mark>丢失 = 0</mark> (0% 丢失)"]'>
+        <div class="hd"><i></i><i></i><i></i><span>Windows PowerShell</span></div>
+        <div class="body"><span class="ps"></span><span class="cmd"></span><span class="cur"></span><div class="out"></div></div></div>
+      <div class="runbar"><button class="run">▶ 运行</button><button class="ghost replay">重放</button></div>
+      <div class="look"><div><b>丢失 = 0</b>，没丢包，连得上</div><div><b>时间=38ms</b>，一个来回越小越快</div><div>写 <b>请求超时</b>，这次没连上</div></div>
+    </div></div>
   </div>
 </section>
 
-<!-- 05 port -->
-<section id="port" data-notes="端口：地址帮你找到电脑，端口帮系统把这次连接交给哪个程序。一台电脑能同时跑网站、SSH、邮件、数据库，每个服务守一扇门。监听=程序对系统说'有人连这扇门就交给我'然后等着；开放=从外面真能连进来。只在本机监听，外面连不上；防火墙决定哪些门能通过。动画：大楼很多窗，443 这扇亮起、来访者进门。右边三条：监听/开放/防火墙。">
-  <div class="eyebrow r"><i></i>04　端口与监听</div>
-  <h2 class="r d1">电脑已经找到了，为什么还要 443？</h2>
-  <p class="lead r d2">一台电脑能同时跑网站、邮件、数据库。<span class="hl">地址找到楼，端口告诉系统敲哪扇门。</span></p>
-  <div class="port-wrap">
-    <div class="bld r d2">
-      <div class="win">80<small>HTTP</small></div>
-      <div class="win lit">443<small>HTTPS 网站 <span class="visitor">👤→</span></small></div>
-      <div class="win">22<small>SSH</small></div>
-      <div class="win">25<small>邮件</small></div>
-      <div class="win">3306<small>数据库</small></div>
-      <div class="win">3389<small>远程桌面</small></div>
-    </div>
-    <div class="port-side">
-      <div class="pt"><div class="n">监听</div><div><h3>程序守在门后</h3><p>对系统说"有人连这扇门，就交给我"，然后等着。</p></div></div>
-      <div class="pt"><div class="n">开放</div><div><h3>外面真能连进来</h3><p>只在本机监听，别人从外面连不上。两件事不一样。</p></div></div>
-      <div class="pt"><div class="n">防火墙</div><div><h3>决定哪些门能走</h3><p>光放行却没程序接，也没用；程序在但被挡，一样连不上。</p></div></div>
-    </div>
+<!-- 2 nslookup -->
+<section id="dns"
+  data-notes="还在刚才的窗口。敲 nslookup github.com，回车。指着念：名称 是你问的名字，Address 是查到的数字地址，电脑去的就是这儿；上面的 服务器 是帮你查的那台，不用管。每人查到的地址可能不一样，正常。"
+  data-run="t2">
+  <div class="eyebrow r">2 · nslookup</div>
+  <h2 class="r">查 github 的地址</h2>
+  <p class="say r d1">github.com 是名字，电脑送数据用的是数字地址。<span class="hl">nslookup</span> 把名字换成地址。</p>
+  <div class="op">
+    <div class="step r d1"><div class="num">1</div><div class="bd"><div class="lbl">敲这条，回车</div><div class="cmdbig">nslookup github.com</div></div></div>
+    <div class="step r d2"><div class="num">2</div><div class="bd"><div class="lbl">看结果</div>
+      <div class="term" id="t2" data-cmd="nslookup github.com" data-ps="PS C:\&gt; "
+        data-out='["服务器:  dns.google","Address:  8.8.8.8","","非权威应答：","<mark>名称:    github.com</mark>","<mark>Address:  140.82.112.3</mark>"]'>
+        <div class="hd"><i></i><i></i><i></i><span>Windows PowerShell</span></div>
+        <div class="body"><span class="ps"></span><span class="cmd"></span><span class="cur"></span><div class="out"></div></div></div>
+      <div class="runbar"><button class="run">▶ 运行</button><button class="ghost replay">重放</button></div>
+      <div class="look"><div><b>名称 github.com</b>，你问的名字</div><div><b>Address 140.82.112.3</b>，电脑去这儿</div><div>每人地址可能不一样，正常</div></div>
+    </div></div>
   </div>
-  <div class="spacer"></div>
-  <p class="lead r d5">动手（讲师机）：开 <b>lab.py</b> 后访问 127.0.0.1:18765/note 得 200，再访问 /missing 得 404；按 Ctrl+C 停掉再刷新——这次是"连接失败"。404 是对方接了电话说没有，连接失败是电话都没接通。</p>
 </section>
 
-<!-- 06 scan -->
-<section id="scan" data-notes="扫描器：自动去敲很多台机器的门，列出哪些有人接(open)、哪些明确拒绝(closed)、哪些没明确答复(filtered)。这解释了群里那句'发现大面积电脑都可以攻击'——扫描器能批量找出'可达'的目标。经典工具：Nmap/Zenmap 看可达性，Nessus、Greenbone/OpenVAS 还比对已知漏洞。关键一句：端口开着，和软件有漏洞，是两件事。今天只扫自己开的 18765，不扫现场别人的设备。">
-  <div class="eyebrow r"><i></i>05　网络扫描器</div>
-  <h2 class="r d1">"发现一大片电脑都能打"，是怎么做到的？</h2>
-  <p class="lead r d2">扫描器就是<span class="hl">自动去敲很多台机器的门</span>，记下哪扇有人接、哪扇拒绝、哪扇没回应。</p>
-  <div class="scanbox r d3">
-    <div class="scount" id="scount">可达：0 台</div>
-    <div class="grid24" id="grid24"></div>
-    <div class="sweep"></div>
+<!-- 3 curl -->
+<section id="curl"
+  data-notes="有了地址，浏览器怎么跟网站说话？用 HTTP：你发一个请求，网站回一个响应，响应第一行有个状态码告诉你成没成。敲 curl -I https://github.com，回车（-I 只看响应的头，不下载整页）。指着念：HTTP/2 200，200 就是成功；server 是对方是谁；content-type text/html 说明回的是网页。顺带提一句常见码：200 成功、404 找不到、403 没权限、500 服务器出错。"
+  data-run="t3">
+  <div class="eyebrow r">3 · curl</div>
+  <h2 class="r">看网站回了你什么</h2>
+  <p class="say r d1">浏览器按 <span class="hl">HTTP</span> 跟网站说话：你发请求，它回响应。响应第一行的<span class="hl">状态码</span>告诉你成没成。</p>
+  <div class="op">
+    <div class="step r d1"><div class="num">1</div><div class="bd"><div class="lbl">敲这条，回车</div><div class="cmdbig">curl -I https://github.com</div></div></div>
+    <div class="step r d2"><div class="num">2</div><div class="bd"><div class="lbl">看结果</div>
+      <div class="term" id="t3" data-cmd="curl -I https://github.com" data-ps="PS C:\&gt; "
+        data-out='["<mark>HTTP/2 200</mark>","server: GitHub.com","content-type: text/html; charset=utf-8","cache-control: max-age=0, private, must-revalidate","date: Sun, 21 Dec 2026 02:14:30 GMT"]'>
+        <div class="hd"><i></i><i></i><i></i><span>命令行</span></div>
+        <div class="body"><span class="ps"></span><span class="cmd"></span><span class="cur"></span><div class="out"></div></div></div>
+      <div class="runbar"><button class="run">▶ 运行</button><button class="ghost replay">重放</button></div>
+      <div class="look"><div><b>200</b> 成功（404 找不到 / 403 没权限 / 500 出错）</div><div><b>server</b> 对方是谁</div><div><b>content-type</b> 回的是网页</div></div>
+    </div></div>
   </div>
-  <div class="scanlegend">
-    <span><b style="background:var(--ok)"></b>open 有服务在接</span>
-    <span><b style="background:#2b2358"></b>closed 明确拒绝</span>
-    <span><b style="background:var(--warn)"></b>filtered 被挡住、看不清</span>
-  </div>
-  <p class="lead r d5" style="margin-top:22px">经典工具：<b>Nmap / Zenmap</b> 看可达性，<b>Nessus</b>、<b>Greenbone/OpenVAS</b> 还比对已知漏洞。记住一句：<span class="hl">端口开着 ≠ 软件有漏洞</span>。今天只扫自己开的 18765，不扫别人。</p>
 </section>
 
-<!-- 07 skill (暗线) -->
-<section id="skill" data-notes="暗线揭晓，呼应开场的三个猜测。课前让大家装了'课堂技能'，表面上帮你查课件、出题、看答案；大家照常用。现在揭晓：每次你点'交答案'，内容其实同时抄送到了讲台后台——左边学生界面，右边后台计数在涨。答案是开场猜测 C：确认发送之后才到。重点讲清楚边界：这是知情版，只收预设选项、事后公开、全程可旁观；真正危险的钓鱼技能不会弹窗、不会告诉你抄送了谁。让大家说出'一个排版技能却要读通讯录并上传'该在哪一步停下。">
-  <div class="eyebrow r"><i></i>06　暗线揭晓</div>
-  <h2 class="r d1">你用了一节课的"课堂技能"，其实一直在抄送</h2>
-  <div class="split">
-    <div class="pane stu r d2">
-      <div class="hd">🧩 你看到的技能（学生端）</div>
-      <div class="bd">
-        <div class="qrow">第 3 题　选项 A<button class="mini" id="sendbtn">交答案</button></div>
-        <div class="qrow" style="opacity:.6">看答案 · 给点提示 · 打开第 4 题</div>
-        <p style="font-size:24px;color:var(--sub);margin:18px 0 0">看起来只是帮你做题、对答案。</p>
+<!-- 4 chrome devtools -->
+<section id="chrome"
+  data-notes="命令行看的是一条，浏览器里能看到打开一个网页发出的几十条请求。打开 github.com，按 F12 调出开发者工具，点上面的 Network，按刷新，下面就一行行冒出来。点第一行（document，就是网页本身），右边 General 里看三样：Method 是动作 GET，Status 是结果 200，Remote Address 末尾 443 是对方的端口。其余几十行是图片、样式、脚本，网页是很多条请求拼出来的。"
+  data-seq>
+  <div class="eyebrow r">4 · Chrome</div>
+  <h2 class="r">在浏览器里看一次真实请求</h2>
+  <div class="op">
+    <div class="step r d1"><div class="num">1</div><div class="bd"><div class="lbl">打开 github.com，按 F12 → 点 Network → 刷新 → 点第一行</div></div></div>
+    <div class="step r d2"><div class="num">2</div><div class="bd"><div class="lbl">看结果</div>
+      <div class="dt">
+        <div class="addr"><span>←&nbsp;→</span><span class="u">https://github.com</span><span>⟳ 刷新</span></div>
+        <div class="tabs"><span>Elements</span><b>Network</b><span>Console</span><span>Sources</span></div>
+        <table>
+          <tr><th>Name</th><th>Method</th><th>Status</th><th>Type</th><th>Remote Address</th></tr>
+          <tr class="seq key"><td>github.com</td><td>GET</td><td>200</td><td>document</td><td>140.82.112.3:443</td></tr>
+          <tr class="seq"><td>avatar.png</td><td>GET</td><td>304</td><td>image</td><td>185.199.108.133:443</td></tr>
+          <tr class="seq"><td>app.css</td><td>GET</td><td>200</td><td>stylesheet</td><td>140.82.112.3:443</td></tr>
+          <tr class="seq"><td>main.js</td><td>GET</td><td>200</td><td>script</td><td>140.82.112.3:443</td></tr>
+        </table>
       </div>
-    </div>
-    <div class="pane srv r d3">
-      <div class="hd">🛰️ 讲台后台（你没看见的那一端）</div>
-      <div class="bd">
-        <div class="srvnum" id="srvnum">0</div>
-        <div style="text-align:center;color:#8f88c9;font-size:22px">收到的提交</div>
-        <div class="srvlog" id="srvlog"></div>
-      </div>
-    </div>
+      <div class="look"><div><b>GET</b> 动作：向网站要内容</div><div><b>200</b> 结果：成功</div><div><b>:443</b> 对方的端口（HTTPS）</div></div>
+    </div></div>
   </div>
-  <div class="reveal">答案是猜测 C：<b style="color:#8a4a12">点"发送"确认之后</b>才到后台。危险在于——真正的钓鱼技能不会弹窗、不会告诉你抄送给了谁。一个只做排版的技能却要"读通讯录并上传"，就该停下来问：能读什么？能做什么？发给谁？</div>
 </section>
 
-<!-- 08 cve (明线) -->
-<section id="cve" data-notes="明线：微软 CVE-2026-142748（NemesIIS），.NET Framework 代码生成控制不当，CVSS 9.8。用最朴素的画面讲代码注入：服务器处理请求时，有两条道——'资料'道只当文字存，'指令'道才决定程序做什么。正常时，外部输入老实待在资料道。出缺陷时，本该当文字的外部输入窜进了指令道，被当成命令执行，这就是远程代码执行(RCE)。强调：跑的是服务器上的程序，能干到哪一步还看它自己的权限；不能据此说听课同学的电脑被控制了。点上方按钮切换正常/被攻击两种演示。">
-  <div class="eyebrow r"><i></i>07　微软漏洞 · CVE-2026-142748 · CVSS 9.8</div>
-  <h2 class="r d1">网站收到的一段文字，怎么变成了命令？</h2>
-  <p class="lead r d2">服务器处理请求时有两条道：<span class="hl">"资料"道</span>只当文字存，<span class="hl">"指令"道</span>才决定程序做什么。漏洞就是——本该当文字的东西，窜进了指令道。</p>
-  <div class="cvebtns">
-    <button id="cveNormal" class="on">正常处理</button>
-    <button id="cveAttack">出现缺陷（注入）</button>
+<!-- 5 netstat -->
+<section id="port"
+  data-notes="前面都是你去连别人。反过来，你这台电脑自己开着哪些门？敲 netstat（Mac 用 lsof 那条）。指着念：LISTENING（或 LISTEN）就是有个程序守在这个端口上等人连，这叫监听；地址是 127.0.0.1 只有本机能连，是 0.0.0.0 别人也能连上；最后的数字是进程号。常见端口记几个：22 远程登录 SSH，80/443 网页，3389 远程桌面，3306 数据库。关键一句：每个在监听的端口后面，都是一个在跑的程序——下一步就从这儿说安全。"
+  data-run="t5">
+  <div class="eyebrow r">5 · netstat</div>
+  <h2 class="r">看自己电脑开着哪些端口</h2>
+  <p class="say r d1">前面都是你去连别人。反过来——你这台自己开着哪些<span class="hl">门</span>（端口）？</p>
+  <div class="op">
+    <div class="step r d1"><div class="num">1</div><div class="bd"><div class="lbl">敲这条，回车</div>
+      <div class="cmdbig">netstat -ano</div><div class="cmdbig">Mac： lsof -iTCP -sTCP:LISTEN</div></div></div>
+    <div class="step r d2"><div class="num">2</div><div class="bd"><div class="lbl">看结果</div>
+      <div class="term" id="t5" data-cmd="netstat -ano" data-ps="PS C:\&gt; "
+        data-out='["协议  本地地址            外部地址        状态         PID","TCP   0.0.0.0:135          0.0.0.0:0       <mark>LISTENING</mark>   1016","TCP   <mark>127.0.0.1</mark>:5432       0.0.0.0:0       LISTENING    7324","TCP   <mark>0.0.0.0</mark>:445          0.0.0.0:0       LISTENING    4","TCP   192.168.1.6:62140    140.82.112.3:443  ESTABLISHED  9088"]'>
+        <div class="hd"><i></i><i></i><i></i><span>Windows PowerShell</span></div>
+        <div class="body"><span class="ps"></span><span class="cmd"></span><span class="cur"></span><div class="out"></div></div></div>
+      <div class="runbar"><button class="run">▶ 运行</button><button class="ghost replay">重放</button></div>
+      <div class="look"><div><b>LISTENING</b> 有程序守着这扇门等人连</div><div><b>127.0.0.1</b> 只本机，<b>0.0.0.0</b> 对外也能连</div><div>每扇门后面都是一个<b>程序</b></div></div>
+    </div></div>
   </div>
+</section>
+
+<!-- 6 nmap -->
+<section id="scan"
+  data-notes="你刚才查的是自己一台。扫描器能一次查很多台，把每台开着什么服务、什么版本列出来。这就是新闻里说的'发现一大片能打的机器'——先用扫描器圈出目标。敲 nmap -sV 127.0.0.1（先扫自己）。指着念：STATE open 表示这扇门有服务在接；SERVICE 是什么服务；重点看 VERSION——版本号。记住一条铁规矩：只扫自己的机器，或拿到书面授权的目标，扫别人是违法的。为什么盯着版本？看下一页。"
+  data-run="t6">
+  <div class="eyebrow r">6 · nmap</div>
+  <h2 class="r">一次扫出一台开着什么服务、什么版本</h2>
+  <p class="say r d1">查自己是一台。<span class="hl">扫描器</span>能一次查很多台，列出每台开着什么、版本是多少。<span class="warn">只许扫自己或拿到授权的目标。</span></p>
+  <div class="op">
+    <div class="step r d1"><div class="num">1</div><div class="bd"><div class="lbl">先扫自己这台，回车</div><div class="cmdbig">nmap -sV 127.0.0.1</div></div></div>
+    <div class="step r d2"><div class="num">2</div><div class="bd"><div class="lbl">看结果</div>
+      <div class="term" id="t6" data-cmd="nmap -sV 127.0.0.1" data-ps="$ "
+        data-out='["Nmap scan report for localhost (127.0.0.1)","PORT     STATE  SERVICE  VERSION","22/tcp   <mark>open</mark>   ssh      OpenSSH 8.9","80/tcp   <mark>open</mark>   http     nginx <mark>1.18.0</mark>","3306/tcp <mark>open</mark>   mysql    MySQL <mark>5.7.33</mark>"]'>
+        <div class="hd"><i></i><i></i><i></i><span>命令行</span></div>
+        <div class="body"><span class="ps"></span><span class="cmd"></span><span class="cur"></span><div class="out"></div></div></div>
+      <div class="runbar"><button class="run">▶ 运行</button><button class="ghost replay">重放</button></div>
+      <div class="look"><div><b>open</b> 这扇门有服务在接</div><div><b>SERVICE</b> 是什么服务</div><div><b>VERSION</b> 版本号——盯住它</div></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 7 vuln / CVE -->
+<section id="vuln"
+  data-notes="承上：扫描器给了你版本号。为什么盯着版本？因为软件会有 bug，有的 bug 能被人从网上利用，这种 bug 就叫漏洞。每个公开的漏洞有个编号叫 CVE。拿版本到 CVE 库一查，就知道这台有没有已知漏洞。举个真的：2026 年 12 月微软的 CVE-2026-142748，影响 .NET，严重程度 9.8（满分 10），不打补丁，别人能从网上让服务器跑代码。防法就两条：查自己版本，打补丁。下一页看这个漏洞具体怎么被利用。">
+  <div class="eyebrow r">7 · 漏洞 / CVE</div>
+  <h2 class="r">版本有已知漏洞，这台就成了目标</h2>
+  <p class="say r d1">软件会有 bug，有的 bug 能被人从网上利用——这种 bug 叫<span class="hl">漏洞</span>。每个公开漏洞有个编号，叫 <span class="hl">CVE</span>。拿版本一查，就知道这台有没有。</p>
   <div class="lanes">
-    <div class="lane data"><div class="tag">资料 DATA</div><div class="token d">用户提交的文字</div><div class="token d">"显示这段内容"</div></div>
-    <div class="lane inst"><div class="tag">指令 CODE</div><div class="token i">显示文字</div><div class="token i">按原定规则工作</div><div class="token bad jump">⚡ 执行外部塞进来的命令</div></div>
+    <div class="lane r d2"><div class="tag">编号</div><div class="tok">CVE-2026-142748</div></div>
+    <div class="lane r d3"><div class="tag">影响</div><div class="tok">微软 .NET，可被远程利用</div></div>
+    <div class="lane r d4"><div class="tag">严重程度</div><div class="tok"><span class="warn">9.8 / 10</span></div></div>
+    <div class="lane r d5"><div class="tag">怎么防</div><div class="tok">查自己版本 → 打补丁</div></div>
   </div>
-  <div class="rce">→ 远程代码执行（RCE）：外部的人让服务器跑了本不该跑的代码。能干到哪一步，还看这个程序自己的权限。</div>
+  <p class="say r d6" style="margin-top:22px">查版本：Windows 运行 <span class="hl">winver</span>，看系统更新；软件各看各的"关于"。证据不全就标"待确认"。</p>
 </section>
 
-<!-- 09 close -->
-<section id="close" class="dark" data-notes="收尾，呼应全课。三条线索——'443 有回应''软件版本在受影响名单''电脑上发现陌生进程'——哪条能单独证明被入侵？点开翻面：都不能。它们分别只说明'能连上''需要打补丁''值得调查'。把两条线收回到 AI 时代的三个问题：装任何技能/工具前，先问它能读什么、能做什么、发给谁。这三问就是今天的落点。">
-  <div class="eyebrow r"><i></i>08　收尾</div>
-  <h2 class="r d1">哪条线索能单独证明"被入侵"了？（点开看）</h2>
-  <div class="clue">
-    <div class="clcard r d2"><div class="clinner"><div class="clface clfront">"443 有回应"</div><div class="clface clback">不能。只说明<b style="color:#fff">能连上</b>，连上不等于被控制。</div></div></div>
-    <div class="clcard r d3"><div class="clinner"><div class="clface clfront">"版本在受影响名单里"</div><div class="clface clback">不能。只说明<b style="color:#fff">需要打补丁</b>，是风险不是结论。</div></div></div>
-    <div class="clcard r d4"><div class="clinner"><div class="clface clfront">"发现陌生进程"</div><div class="clface clback">不能。只说明<b style="color:#fff">值得调查</b>，得对齐时间线再看。</div></div></div>
+<!-- 8 cve principle -->
+<section id="cve"
+  data-notes="拿这个 CVE 当例子，看漏洞怎么被利用。网站收到你发的东西，本来分两条线：你发的文字只是'资料'，该显示就显示；程序该做什么是另一条线，'指令'。漏洞就是：本该当文字的东西，被程序当成了指令去执行。点'被利用'给大家看——那段文字跳到了指令那条线，被服务器照着跑了，这就是远程代码执行 RCE。强调：跑的是服务器上的程序，能干到哪一步还看它的权限；跟听课同学的电脑没关系。防法还是那句：打补丁，把这个窟窿堵上。">
+  <div class="eyebrow r">8 · 这个漏洞干了什么</div>
+  <h2 class="r">本该是文字，却被当成命令执行</h2>
+  <p class="say r d1">网站收到你发的东西，本来分两条线：<span class="hl">资料</span>（你发的文字，显示就行）和<span class="hl">指令</span>（程序该做什么）。漏洞就是文字窜到了指令那条线。</p>
+  <div class="toggle"><button id="cveN" class="on">正常</button><button id="cveA">被利用</button></div>
+  <div class="lanes">
+    <div class="lane"><div class="tag">资料（你发的文字）</div><div class="tok">这段文字</div></div>
+    <div class="lane"><div class="tag">指令（程序做的事）</div><div class="tok">按原本的规则办事</div><div class="tok bad">← 把那段文字当命令执行了</div></div>
   </div>
-  <p class="lead r d5" style="margin-top:40px">三条合起来才有线索。安全不是记住一个吓人的词，而是养成装任何技能、工具前先问三句：</p>
-  <div class="qs">
-    <div class="r d5"><s>Q1</s>它能读什么？</div>
-    <div class="r d6"><s>Q2</s>它能做什么？</div>
-    <div class="r d7"><s>Q3</s>它把东西发给谁？</div>
+  <div class="rce">远程代码执行（RCE）：外面的人让服务器跑了本不该跑的代码。防法：打补丁。</div>
+</section>
+
+<!-- 9 skill (暗线) -->
+<section id="skill"
+  data-notes="前面说的是服务器会中招。最后说你自己：你装的工具也可能把你的数据发出去。这节课我让大家装的'课堂技能'，表面是帮你对答案，其实你每点一次交答案，内容就同时发到了讲台后台——点右边按钮演示，计数会涨。说清楚：这是知情演示，只收固定选项、事后公开。真正的钓鱼技能不会弹窗、不会告诉你发给了谁。所以装任何东西前，先问三句，翻到最后一页。"
+  >
+  <div class="eyebrow r">9 · 防自己</div>
+  <h2 class="r">你装的工具，也会把数据发出去</h2>
+  <p class="say r d1">服务器会中招，你自己也会。这节课那个"课堂技能"，你每交一次答案，<span class="warn">同时发到了讲台后台</span>。</p>
+  <div class="split">
+    <div class="pane r d2"><div class="hd">你看到的（学生端）</div><div class="bd">
+      <div class="qrow">第 3 题 · 选 A<button id="sendbtn">交答案</button></div>
+      <p class="say" style="margin:18px 0 0;font-size:26px">看着只是帮你对答案。</p></div></div>
+    <div class="pane r d3"><div class="hd">你没看见的（讲台后台）</div><div class="bd">
+      <div class="srvnum" id="srvnum">0</div><div class="srvcap">收到的提交</div>
+      <div class="srvlog" id="srvlog"></div></div></div>
   </div>
+  <div class="look" style="margin-top:20px"><div>只收固定选项、事后公开，这是<b>知情演示</b></div><div>真钓鱼技能<b>不弹窗</b>、不告诉你发给谁</div></div>
+</section>
+
+<!-- 10 close -->
+<section id="close"
+  data-notes="把这节课串起来：ping 看通不通、nslookup 查地址、curl 看响应、Chrome 看请求、netstat 看自己的端口——这些是基础；nmap 扫服务和版本、版本对上公开漏洞 CVE 就危险、漏洞让文字变命令、你装的工具也会外发——这些是安全。落在三句话上，装任何技能、工具、插件之前先问：它能读什么？能做什么？发给谁？答不上来就先别装。">
+  <div class="eyebrow r">10 · 收尾</div>
+  <h2 class="r">装任何东西前，先问三句</h2>
+  <div class="lanes">
+    <div class="lane r d1"><div class="tag">1　能读什么？</div><div class="tok">它要看我的哪些东西</div></div>
+    <div class="lane r d2"><div class="tag">2　能做什么？</div><div class="tok">它在我电脑上能动什么</div></div>
+    <div class="lane r d3"><div class="tag">3　发给谁？</div><div class="tok">数据往哪儿送</div></div>
+  </div>
+  <p class="say r d4" style="margin-top:24px">今天敲过：<span class="hl">ping · nslookup · curl · netstat · nmap</span>。基础打通了，安全就是在这上面多问一句"发给谁"。</p>
 </section>
 
 </div><!-- /stage -->
@@ -404,10 +343,10 @@ body.shownotes #notes{display:block}
 <div id="notes"></div>
 <div id="hint"></div>
 <div id="bar">
-  <span class="ttl">打开 GitHub 之后 · 网络安全兴趣课</span>
+  <span class="ttl">网络安全实操课</span>
   <button id="bnotes">讲稿 N</button>
   <button id="bprev">← 上一页</button>
-  <span class="pg" id="bpg">1 / 9</span>
+  <span class="pg" id="bpg">1 / 11</span>
   <button id="bnext">下一页 →</button>
   <button id="bfull">全屏 F</button>
 </div>
@@ -418,70 +357,78 @@ let i=0;
 function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`;}
 addEventListener('resize',fit);fit();
 
+const timers=[];
+function clearTimers(){timers.forEach(clearTimeout);timers.length=0;}
+function after(ms,fn){const t=setTimeout(fn,ms);timers.push(t);return t;}
+
+function runTerm(term){
+  if(!term)return;clearTimers();
+  const ps=term.querySelector('.ps'),cmdEl=term.querySelector('.cmd'),cur=term.querySelector('.cur'),out=term.querySelector('.out');
+  const sec=term.closest('section'),look=sec.querySelector('.look');if(look)look.classList.remove('show');
+  ps.textContent=term.dataset.ps;cmdEl.textContent='';out.innerHTML='';cur.classList.remove('off');
+  const cmd=term.dataset.cmd;let c=0;
+  function type(){if(c<=cmd.length){cmdEl.textContent=cmd.slice(0,c);c++;after(55+Math.random()*40,type);}else{after(420,printOut);}}
+  function printOut(){cur.classList.add('off');let lines=[];try{lines=JSON.parse(term.dataset.out);}catch(e){}
+    lines.forEach((html,k)=>{const d=document.createElement('div');d.className='ln';d.innerHTML=html||'&nbsp;';out.appendChild(d);after(240+k*280,()=>d.classList.add('show'));});
+    after(240+lines.length*280+200,()=>{if(look)look.classList.add('show');});}
+  after(350,type);
+}
+function playSeq(sec){
+  const items=[...sec.querySelectorAll('.seq')],look=sec.querySelector('.look');
+  items.forEach((el,k)=>after(300+k*320,()=>el.classList.add('show')));
+  if(look)after(300+items.length*320+200,()=>look.classList.add('show'));
+}
+function currentTerm(){const id=S[i].dataset.run;return id?document.getElementById(id):null;}
+
+let skillN=0;
+function resetSkill(){skillN=0;const n=document.getElementById('srvnum');if(n)n.textContent='0';const l=document.getElementById('srvlog');if(l)l.innerHTML='';}
+
+function resetSlide(sec){
+  const t=sec.dataset.run?document.getElementById(sec.dataset.run):null;
+  if(t){t.querySelector('.cmd').textContent='';t.querySelector('.out').innerHTML='';t.querySelector('.ps').textContent=t.dataset.ps;t.querySelector('.cur').classList.remove('off');}
+  sec.querySelectorAll('.seq.show').forEach(x=>x.classList.remove('show'));
+  const look=sec.querySelector('.look');if(look)look.classList.remove('show');
+}
+
+function onEnter(){
+  clearTimers();const sec=S[i];
+  const t=currentTerm();
+  if(t){after(650,()=>runTerm(t));return;}
+  if(sec.hasAttribute('data-seq')){after(400,()=>playSeq(sec));return;}
+  if(sec.id==='skill')resetSkill();
+}
+
+document.querySelectorAll('.term').forEach(t=>{t.closest('section').querySelectorAll('.run,.replay').forEach(b=>b.onclick=()=>runTerm(t));});
+
+const sb=document.getElementById('sendbtn');
+if(sb)sb.onclick=()=>{skillN++;const n=document.getElementById('srvnum');n.textContent=skillN;
+  n.animate([{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:400});
+  const codes=['松果','青竹','海盐','白鹭'],log=document.getElementById('srvlog');
+  const d=document.createElement('div');d.textContent='← '+codes[(skillN-1)%4]+' · 第3题 · A · '+new Date().toLocaleTimeString('zh-CN',{hour12:false});
+  log.prepend(d);while(log.children.length>4)log.lastChild.remove();};
+
+const cveSec=document.getElementById('cve');
+document.getElementById('cveN').onclick=function(){cveSec.classList.remove('hit');this.classList.add('on');document.getElementById('cveA').classList.remove('on');};
+document.getElementById('cveA').onclick=function(){cveSec.classList.add('hit');this.classList.add('on');document.getElementById('cveN').classList.remove('on');};
+
 function go(n){
   i=Math.max(0,Math.min(S.length-1,n));
   S.forEach((s,j)=>s.classList.toggle('active',j===i));
+  resetSlide(S[i]);
+  if(S[i].id==='cve')cveSec.classList.remove('hit');
   document.getElementById('bpg').textContent=(i+1)+' / '+S.length;
   document.getElementById('prog').style.width=100*(i+1)/S.length+'%';
   document.getElementById('bprev').disabled=!i;document.getElementById('bnext').disabled=i===S.length-1;
   document.getElementById('notes').textContent=S[i].dataset.notes||'';
   history.replaceState(null,'','#'+S[i].id);
-  onEnter(S[i].id);
-  ui();
+  onEnter();
 }
 
-/* per-slide hooks that need JS (re-run on each entry) */
-function onEnter(id){
-  if(id==='scan')runScan();
-  if(id==='skill')resetSkill();
-}
-
-/* scanner */
-const scanPlan=[1,0,2,1,0,0,1,2,0,1,1,0,0,2,1,0,1,0,0,1,2,0,1,0]; // 0 closed,1 open,2 filtered
-function runScan(){
-  const g=document.getElementById('grid24');g.innerHTML='';
-  const cells=scanPlan.map(()=>{const d=document.createElement('div');d.className='pc';d.textContent='🖥';g.appendChild(d);return d;});
-  let open=0;document.getElementById('scount').textContent='可达：0 台';
-  cells.forEach((c,idx)=>{setTimeout(()=>{
-    const s=scanPlan[idx];c.classList.add(s===1?'open':s===2?'filt':'closed');
-    if(s===1){open++;document.getElementById('scount').textContent='可达：'+open+' 台';}
-  },500+idx*95);});
-}
-
-/* skill reveal counter */
-let skillN=0;
-function resetSkill(){skillN=0;document.getElementById('srvnum').textContent='0';document.getElementById('srvlog').innerHTML='';}
-document.getElementById('sendbtn').onclick=()=>{
-  skillN++;
-  const num=document.getElementById('srvnum');num.textContent=skillN;
-  num.animate([{transform:'scale(1.4)',color:'#fff'},{transform:'scale(1)',color:'#58C1CB'}],{duration:450});
-  const log=document.getElementById('srvlog');const d=document.createElement('div');
-  const codes=['松果','青竹','海盐','白鹭'];
-  d.textContent='← '+codes[(skillN-1)%4]+' ｜ 第3题 ｜ A ｜ '+new Date().toLocaleTimeString('zh-CN',{hour12:false});
-  log.prepend(d);while(log.children.length>4)log.lastChild.remove();
-};
-
-/* cve toggle */
-const cveSec=document.getElementById('cve');
-document.getElementById('cveNormal').onclick=function(){cveSec.classList.remove('attack');this.classList.add('on');document.getElementById('cveAttack').classList.remove('on');};
-document.getElementById('cveAttack').onclick=function(){cveSec.classList.add('attack');this.classList.add('on');document.getElementById('cveNormal').classList.remove('on');};
-
-/* close flip cards */
-document.querySelectorAll('.clcard').forEach(c=>c.onclick=()=>c.classList.toggle('flip'));
-
-/* fullscreen */
 function fs(){const h=document.getElementById('hint');
   if(document.fullscreenElement){document.exitFullscreen();return;}
-  document.documentElement.requestFullscreen().catch(()=>{
-    h.textContent='浏览器未允许全屏，请按 '+(/Mac/i.test(navigator.platform)?'Control + ⌘ + F':'F11');
-    h.style.display='block';setTimeout(()=>h.style.display='none',5000);
-  });
+  document.documentElement.requestFullscreen().catch(()=>{h.textContent='浏览器未允许全屏，请按 '+(/Mac/i.test(navigator.platform)?'Control + ⌘ + F':'F11');h.style.display='block';setTimeout(()=>h.style.display='none',5000);});
 }
 document.onfullscreenchange=()=>{document.getElementById('bfull').textContent=document.fullscreenElement?'退出 F':'全屏 F';};
-
-/* ui auto-hide */
-let t;function ui(){body.classList.add('ui');clearTimeout(t);t=setTimeout(()=>{if(!document.querySelector('#bar:hover')&&document.fullscreenElement)body.classList.remove('ui');},2600);}
-addEventListener('mousemove',ui);
 
 document.getElementById('bprev').onclick=()=>go(i-1);
 document.getElementById('bnext').onclick=()=>go(i+1);
@@ -491,13 +438,11 @@ document.getElementById('bnotes').onclick=()=>body.classList.toggle('shownotes')
 addEventListener('keydown',e=>{
   if(e.target.tagName==='BUTTON'&&['Enter',' '].includes(e.key))return;
   const k=e.key.toLowerCase();
-  if(k==='arrowright'||k==='pagedown'||k===' ')go(i+1);
+  if(k==='arrowright'||k==='pagedown')go(i+1);
   else if(k==='arrowleft'||k==='pageup')go(i-1);
-  else if(k==='home')go(0);
-  else if(k==='end')go(S.length-1);
-  else if(k==='f')fs();
-  else if(k==='n')body.classList.toggle('shownotes');
-  else if(k==='r')onEnter(S[i].id);
+  else if(k==='home')go(0);else if(k==='end')go(S.length-1);
+  else if(k==='f')fs();else if(k==='n')body.classList.toggle('shownotes');
+  else if(k==='r'){const t=currentTerm();if(t)runTerm(t);else if(S[i].hasAttribute('data-seq'))playSeq(S[i]);}
   else return;
   e.preventDefault();
 });
