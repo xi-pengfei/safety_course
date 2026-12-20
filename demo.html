@@ -32,6 +32,9 @@ section.active .r{animation:rise .4s ease both}
 .why p{margin:0 0 8px}.why p:last-child{margin:0}
 .why .q{font-weight:800;color:var(--violet);margin-right:10px}
 .why .no{font-weight:800;color:var(--red);margin-right:10px}
+.hands{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:25px}
+.hands b{background:#f1eefb;border-radius:12px;padding:12px 20px;font-weight:700}
+.hands i{color:var(--mute);font-style:normal;font-size:28px}
 
 /* cover contents */
 .part{font-family:var(--en);font-size:21px;font-weight:700;color:var(--mute);margin:18px 0 4px}
@@ -184,7 +187,7 @@ body.shownotes #notes{display:block}
 
 <!-- 2 overview flow -->
 <section id="map" data-seq
-  data-notes="别急着敲。先让大家有张地图：在浏览器输入 github.com 按回车，到看见网页，电脑其实悄悄干了五件事——先查地址，再确认连得上，找到对方机器上该由哪个程序接，按 HTTP 的规矩问答，最后用 HTTPS 把内容加密。接下来一站一站拆，每站都问两个问题：为什么要它？没有它会怎样？">
+  data-notes="【节奏】不用动手，让大家合上键盘、看投影和动画，听你讲。 别急着敲。先让大家有张地图：在浏览器输入 github.com 按回车，到看见网页，电脑其实悄悄干了五件事——先查地址，再确认连得上，找到对方机器上该由哪个程序接，按 HTTP 的规矩问答，最后用 HTTPS 把内容加密。接下来一站一站拆，每站都问两个问题：为什么要它？没有它会怎样？">
   <div class="eyebrow r">地图 · 一次请求走了几站</div>
   <h2 class="r">输入 github.com 回车，电脑悄悄做了这五件事</h2>
   <div class="flow">
@@ -203,10 +206,10 @@ body.shownotes #notes{display:block}
 
 <!-- 3 dns -->
 <section id="dns" data-run="t_dns"
-  data-notes="第一站：查地址。为什么要 DNS？你记得住 github.com，但网络送数据认的是一串数字(IP)。没有 DNS，每个网站你都得背数字，网站换了地址你就彻底找不到。DNS 就是会自动更新的通讯录，帮你把名字换成当前地址。动手：nslookup github.com，回车。结果一行行念：第一、二行 Server/Address…#53，是帮你查的那台 DNS 服务器，#53 是 DNS 用的端口号，先不用管它是谁。第三行 Non-authoritative answer 非权威应答——不是 github 官方 DNS 直接给的，是中间服务器查到(可能用了缓存)转给你的，正常、不是报错。Name 就是你问的名字。最后 Address 才是查到的地址，你电脑真正要去的地方。强调：每人查到的地址可能不一样，就近给最快的一台，很正常，别担心跟同桌不同。">
+  data-notes="【节奏】跟着敲——等全班窗口都敲完、都看到结果，再翻下一页。 第一站：查地址。为什么要 DNS？你记得住 github.com，但网络送数据认的是一串数字(IP)。没有 DNS，每个网站你都得背数字，网站换了地址你就彻底找不到。DNS 就是会自动更新的通讯录，帮你把名字换成当前地址。动手：nslookup github.com，回车。结果一行行念：第一、二行 Server/Address…#53，是帮你查的那台 DNS 服务器，#53 是 DNS 用的端口号，先不用管它是谁。第三行 Non-authoritative answer 非权威应答——不是 github 官方 DNS 直接给的，是中间服务器查到(可能用了缓存)转给你的，正常、不是报错。Name 就是你问的名字。最后 Address 才是查到的地址，你电脑真正要去的地方。强调：每人查到的地址可能不一样，就近给最快的一台，很正常，别担心跟同桌不同。">
   <div class="eyebrow r">第 1 站 · DNS</div>
   <h2 class="r">名字怎么变成地址</h2>
-  <div class="why r d1"><p><span class="q">为什么要它</span>你记得住 github.com，可网络送数据认的是一串数字地址（IP）。DNS 就是通讯录，自动把名字换成当前地址。</p><p><span class="no">没有它</span>每个网站都得背一串数字，网站一换地址你就彻底找不到了。</p></div>
+  <div class="why r d1"><p><span class="q">DNS 是什么</span>把网址名字翻成电脑用的数字地址（IP）的一本"通讯录"。</p><p><span class="q">为什么要它</span>网络送数据认的是数字地址，你只记得住名字——DNS 替你换。</p><p><span class="no">没有它</span>每个网站都得背一串数字，网站一换地址你就彻底找不到了。</p></div>
   <div class="op">
     <div class="step r d2"><div class="num">1</div><div class="bd"><div class="lbl">敲这条，回车</div><div class="cmdbig">nslookup github.com</div></div></div>
     <div class="step r d3"><div class="num">2</div><div class="bd"><div class="lbl">看结果 —— 这几行分别是什么意思</div>
@@ -227,23 +230,23 @@ body.shownotes #notes{display:block}
 
 <!-- 4 connect / ping -->
 <section id="connect" data-run="t_ping"
-  data-notes="第二站：连得上吗。有了地址，先确认对方在线、路通。为什么要这步：网络中间要经过很多设备，任何一段断了都到不了。ping 就像喊一声看对方应不应。顺带一个词 TCP：正式通信前双方先握个手，确认都在，之后数据按顺序、丢了会重发——这就是你刷网页不会缺一半的原因。动手：ping github.com。念：有回复=通；time 是一个来回的毫秒数，越小越快；丢失=0 没丢；写请求超时就是没连上，有的网站也故意不回 ping。">
+  data-notes="【节奏】跟着敲——等全班窗口都敲完、都看到结果，再翻下一页。 第二站：连得上吗。有了地址，先确认对方在线、路通。为什么要这步：网络中间要经过很多设备，任何一段断了都到不了。ping 就像喊一声看对方应不应。顺带一个词 TCP：正式通信前双方先握个手，确认都在，之后数据按顺序、丢了会重发——这就是你刷网页不会缺一半的原因。动手：ping github.com。念：有回复=通；time 是一个来回的毫秒数，越小越快；丢失=0 没丢；写请求超时就是没连上，有的网站也故意不回 ping。">
   <div class="eyebrow r">第 2 站 · 连接（TCP）</div>
   <h2 class="r">先确认连得上</h2>
-  <div class="why r d1"><p><span class="q">为什么要它</span>有了地址，还得确认对方在线、中间的路是通的。正式通信前，双方先"握手"确认都在，之后数据按顺序走、丢了重发——这叫 TCP。</p><p><span class="no">没有它</span>网页可能缺一半、顺序乱掉，你根本不知道是没连上还是对方没理你。</p></div>
+  <div class="why r d1"><p><span class="q">TCP 是什么</span>两台电脑正式传数据前的一套规矩：先"握手"确认都在，之后按顺序传、丢了重发。</p><p><span class="no">没有它</span>网页可能缺一半、顺序乱掉，你也分不清是没连上还是对方没理你。</p></div>
+  <div class="hands r d2"><b>你：在吗？</b><i>→</i><b>对方：在！</b><i>→</i><b>你：好，开始传</b><i>这就叫"握手"</i></div>
   <div class="op">
     <div class="step r d2"><div class="num">1</div><div class="bd"><div class="lbl">敲这条，回车</div><div class="cmdbig">ping github.com</div></div></div>
     <div class="step r d3"><div class="num">2</div><div class="bd"><div class="lbl">看结果</div>
       <div class="term" id="t_ping" data-cmd="ping github.com" data-ps="PS C:\&gt; "
-        data-out='["正在 Ping github.com [140.82.112.3] 具有 32 字节的数据：","来自 140.82.112.3 的回复: 字节=32 <mark>时间=38ms</mark> TTL=52","来自 140.82.112.3 的回复: 字节=32 <mark>时间=37ms</mark> TTL=52","","140.82.112.3 的 Ping 统计信息：","    已发送 = 3，已接收 = 3，<mark>丢失 = 0</mark> (0% 丢失)"]'>
+        data-out='["正在 Ping github.com [140.82.112.3] 具有 32 字节的数据：","来自 140.82.112.3 的回复: 字节=32 <mark>时间=38ms</mark> TTL=52","来自 140.82.112.3 的回复: 字节=32 <mark>时间=37ms</mark> TTL=52","    已发送 = 3，已接收 = 3，<mark>丢失 = 0</mark> (0% 丢失)"]'>
         <div class="hd"><i></i><i></i><i></i><span>PowerShell</span></div>
         <div class="body"><span class="ps"></span><span class="cmd"></span><span class="cur"></span><div class="out"></div></div></div>
       <div class="runbar"><button class="run">▶ 运行</button><button class="ghost replay">重放</button></div>
       <div class="look col">
-        <div><b>来自 … 的回复</b>　对方应答了，出现这一行就说明通了</div>
-        <div><b>时间=38ms</b>　这次一个来回花了 38 毫秒，越小越快；几百毫秒就偏慢（TTL 是还能转发几道，够用就行，不用深究）</div>
+        <div><b>来自 … 的回复</b>　对方应答了，出现这行就说明通了（time 是一个来回的毫秒数，越小越快）</div>
         <div><b>丢失 = 0</b>　发出去的都回来了，一个没丢；丢得多就是网络不稳</div>
-        <div>若写 <b>请求超时 / Request timeout</b>　这次没应答：没连上，或对方故意不回 ping</div>
+        <div>若写 <b>请求超时</b>　这次没应答：没连上，或对方故意不回 ping</div>
       </div>
     </div></div>
   </div>
@@ -251,10 +254,10 @@ body.shownotes #notes{display:block}
 
 <!-- 5 port / netstat -->
 <section id="port" data-run="t_port"
-  data-notes="第三站：找到机器了，交给哪个程序？一台电脑同时跑网站、邮件、数据库、远程桌面，它们都在同一个地址上。端口就是门牌号，让系统知道这条连接该交给哪个程序。没有端口会怎样：数据送到了这台机器，却不知道给哪个软件，全乱套。443 网页、22 远程登录、3306 数据库，都是约定好的门牌。动手：netstat 看自己这台开着哪些门。念：LISTENING=有程序守着这扇门等人连(监听)；127.0.0.1 只有本机能连，0.0.0.0 别人也能连。关键：每扇开着的门后面，都是一个在跑的程序——记住这句，后面讲安全全靠它。">
+  data-notes="【节奏】跟着敲——等全班窗口都敲完、都看到结果，再翻下一页。 第三站：找到机器了，交给哪个程序？一台电脑同时跑网站、邮件、数据库、远程桌面，它们都在同一个地址上。端口就是门牌号，让系统知道这条连接该交给哪个程序。没有端口会怎样：数据送到了这台机器，却不知道给哪个软件，全乱套。443 网页、22 远程登录、3306 数据库，都是约定好的门牌。动手：netstat 看自己这台开着哪些门。念：LISTENING=有程序守着这扇门等人连(监听)；127.0.0.1 只有本机能连，0.0.0.0 别人也能连。关键：每扇开着的门后面，都是一个在跑的程序——记住这句，后面讲安全全靠它。">
   <div class="eyebrow r">第 3 站 · 端口</div>
   <h2 class="r">找到机器了，交给哪个程序？</h2>
-  <div class="why r d1"><p><span class="q">为什么要它</span>一台电脑同时跑网站、邮件、数据库，都在同一个地址上。端口就是门牌号，让系统知道这条连接交给哪个程序。</p><p><span class="no">没有它</span>数据送到了这台机器，却不知道该给哪个软件——全乱套。</p></div>
+  <div class="why r d1"><p><span class="q">端口是什么</span>一台电脑上的"门牌号"。一台机同时跑网站、邮件、数据库，端口决定这条连接交给哪个程序。</p><p><span class="no">没有它</span>数据送到了这台机器，却不知道该给哪个软件——全乱套。</p></div>
   <div class="op">
     <div class="step r d2"><div class="num">1</div><div class="bd"><div class="lbl">敲这条，回车</div><div class="cmdbig">netstat -ano</div><div class="cmdbig">Mac： lsof -iTCP -sTCP:LISTEN</div></div></div>
     <div class="step r d3"><div class="num">2</div><div class="bd"><div class="lbl">看结果</div>
@@ -275,10 +278,10 @@ body.shownotes #notes{display:block}
 
 <!-- 6 http / curl -->
 <section id="http" data-run="t_curl"
-  data-notes="第四站：怎么说话。连上了、找到程序了，两边得按同一套规矩交流，这套规矩叫 HTTP：你发一个请求，网站回一个响应，响应第一行有个状态码告诉你成没成。没有统一协议会怎样：各说各话，浏览器不知道对方回的是成功还是出错。动手：curl -I https://github.com（-I 只看响应头，不下载整页）。念：HTTP/2 200，200 就是成功；常见的 404 找不到、403 没权限、500 服务器出错——以后页面打不开，先看这个码。">
+  data-notes="【节奏】跟着敲——等全班窗口都敲完、都看到结果，再翻下一页。 第四站：怎么说话。连上了、找到程序了，两边得按同一套规矩交流，这套规矩叫 HTTP：你发一个请求，网站回一个响应，响应第一行有个状态码告诉你成没成。没有统一协议会怎样：各说各话，浏览器不知道对方回的是成功还是出错。动手：curl -I https://github.com（-I 只看响应头，不下载整页）。念：HTTP/2 200，200 就是成功；常见的 404 找不到、403 没权限、500 服务器出错——以后页面打不开，先看这个码。">
   <div class="eyebrow r">第 4 站 · HTTP</div>
   <h2 class="r">两边按同一套规矩说话</h2>
-  <div class="why r d1"><p><span class="q">为什么要它</span>连上还不够，双方得按同一套格式交流——这叫协议。HTTP：你发请求，它回响应，响应第一行的状态码告诉你成没成。</p><p><span class="no">没有它</span>各说各话，浏览器根本不知道对方回的是网页、是错误、还是成功。</p></div>
+  <div class="why r d1"><p><span class="q">协议 / HTTP 是什么</span>两边约好的"问答格式"。HTTP 就是网页用的那套：你发请求，它回响应，第一行状态码告诉你成没成。</p><p><span class="no">没有它</span>各说各话，浏览器根本不知道对方回的是网页、是错误、还是成功。</p></div>
   <div class="op">
     <div class="step r d2"><div class="num">1</div><div class="bd"><div class="lbl">敲这条，回车</div><div class="cmdbig">curl -I https://github.com</div></div></div>
     <div class="step r d3"><div class="num">2</div><div class="bd"><div class="lbl">看结果</div>
@@ -299,10 +302,10 @@ body.shownotes #notes{display:block}
 
 <!-- 7 https encryption -->
 <section id="https" data-seq
-  data-notes="第五站：加密。前面的内容如果不加密，在同一个 WiFi 下，别人用抓包工具就能看到你发的每个字，甚至改掉。HTTPS 在 HTTP 外面套了一层加密：内容变成一串乱码，只有你和网站能解开；还能验证对方真是 github 不是假冒的。没有它会怎样：你的密码、消息在路上是明文，谁都能看能改。动手：看浏览器地址栏的小锁，或在 Network 里看到端口是 443，就是 HTTPS。这一站讲完，一次正常上网就看全了。">
+  data-notes="【节奏】不用动手，让大家合上键盘、看投影和动画，听你讲。 第五站：加密。前面的内容如果不加密，在同一个 WiFi 下，别人用抓包工具就能看到你发的每个字，甚至改掉。HTTPS 在 HTTP 外面套了一层加密：内容变成一串乱码，只有你和网站能解开；还能验证对方真是 github 不是假冒的。没有它会怎样：你的密码、消息在路上是明文，谁都能看能改。动手：看浏览器地址栏的小锁，或在 Network 里看到端口是 443，就是 HTTPS。这一站讲完，一次正常上网就看全了。">
   <div class="eyebrow r">第 5 站 · HTTPS</div>
   <h2 class="r">为什么要加密</h2>
-  <div class="why r d1"><p><span class="q">为什么要它</span>HTTPS 给内容套一层加密：路上是一串乱码，只有你和网站能解开，还能验证对方不是假冒的。</p><p><span class="no">没有它</span>同一个 WiFi 下，别人就能看到、甚至改掉你发的每个字。</p></div>
+  <div class="why r d1"><p><span class="q">HTTPS 是什么</span>给 HTTP 套了层加密的版本：内容在路上变成乱码，还能验证对方不是假冒的。</p><p><span class="no">没有它</span>同一个 WiFi 下，别人就能看到、甚至改掉你发的每个字。</p></div>
   <div class="lanes">
     <div class="lane seq"><div class="tag">HTTP（不加密）<small>别人能看能改</small></div><div class="tok code">密码 = 123456</div><div class="arrowto">→</div><div class="tok bad">别人看得一清二楚</div></div>
     <div class="lane seq"><div class="tag">HTTPS（加密）<small>端口 443，地址栏有小锁</small></div><div class="tok code">密码 = 123456</div><div class="arrowto">→</div><div class="tok ok">aX9$k2… 一串乱码</div></div>
@@ -312,7 +315,7 @@ body.shownotes #notes{display:block}
 
 <!-- 8 chrome 综合 -->
 <section id="chrome" data-seq
-  data-notes="把这一路在浏览器里看一遍。打开 github.com，按 F12 调出开发者工具，点 Network，刷新，下面一行行冒出来——这就是刚才说的五站拼在一起。点第一行(document，网页本身)：Method 是动作 GET，Status 是结果 200，Remote Address 末尾 443 就是 HTTPS 端口。其余几十行是图片样式脚本，一个网页是很多条请求拼出来的。这页不用背，让大家感受'原来每次打开网页，背后这么多条'。">
+  data-notes="【节奏】不用动手，让大家合上键盘、看投影和动画，听你讲。 把这一路在浏览器里看一遍。打开 github.com，按 F12 调出开发者工具，点 Network，刷新，下面一行行冒出来——这就是刚才说的五站拼在一起。点第一行(document，网页本身)：Method 是动作 GET，Status 是结果 200，Remote Address 末尾 443 就是 HTTPS 端口。其余几十行是图片样式脚本，一个网页是很多条请求拼出来的。这页不用背，让大家感受'原来每次打开网页，背后这么多条'。">
   <div class="eyebrow r">综合 · 在浏览器里看一遍</div>
   <h2 class="r">刚才五站，在 Chrome 里拼在一起</h2>
   <div class="op">
@@ -341,10 +344,10 @@ body.shownotes #notes{display:block}
 
 <!-- 9 service & version (桥) -->
 <section id="service" data-seq
-  data-notes="过渡开始。记得第 3 站那句——每扇开着的门后面都是一个程序。把它说全：那个程序是一个软件(服务)，软件有版本号，就像 App 有版本。为什么版本要紧？软件是人写的，会有 bug。有的 bug 没事，有的 bug 能被人从网上利用。软件公司发现后发新版本修掉，所以你装的是哪个版本，决定了你有没有那个坑。没有'版本'这个概念，你永远不知道自己该不该更新。下一步：怎么一眼看出一台机器开着什么服务、什么版本。">
+  data-notes="【节奏】不用动手，让大家合上键盘、看投影和动画，听你讲。 过渡开始。记得第 3 站那句——每扇开着的门后面都是一个程序。把它说全：那个程序是一个软件(服务)，软件有版本号，就像 App 有版本。为什么版本要紧？软件是人写的，会有 bug。有的 bug 没事，有的 bug 能被人从网上利用。软件公司发现后发新版本修掉，所以你装的是哪个版本，决定了你有没有那个坑。没有'版本'这个概念，你永远不知道自己该不该更新。下一步：怎么一眼看出一台机器开着什么服务、什么版本。">
   <div class="eyebrow r">过渡 · 门后面是什么</div>
   <h2 class="r">每扇开着的门后面，是一个有版本的软件</h2>
-  <div class="why r d1"><p><span class="q">把第 3 站说全</span>门后面那个"程序"，其实是一个软件（服务），它有版本号，像 App 有版本。</p><p><span class="q">为什么版本要紧</span>软件是人写的，会有 bug。有的 bug 能被人从网上利用；公司发现后出新版修掉。所以你装的是哪个版本，决定了你有没有那个坑。</p></div>
+  <div class="why r d1"><p><span class="q">服务是什么</span>门后面那个一直开着、等人来连的软件，比如网站服务、数据库服务。它有版本号，像 App 有版本。</p><p><span class="q">为什么版本要紧</span>软件是人写的，会有 bug。有的 bug 能被人从网上利用；公司发现后出新版修掉。所以你装的是哪个版本，决定了你有没有那个坑。</p></div>
   <div class="flow">
     <div class="st seq"><div class="t">开着的端口</div><div class="s">443</div></div>
     <div class="ar">→</div>
@@ -358,7 +361,7 @@ body.shownotes #notes{display:block}
 
 <!-- 10 nmap scan -->
 <section id="scan" data-run="t_scan"
-  data-notes="新闻里常说'黑客发现一大片能打的机器'，怎么做到的？用扫描器，自动去敲很多机器的很多扇门，把每台开着什么服务、什么版本列出来，一眼圈出目标。这就是攻和防都在用的工具——防守方也用它查自己哪儿没关好。动手：nmap -sV 127.0.0.1，先扫自己这台。念：STATE open 这扇门有服务在接，SERVICE 什么服务，重点看 VERSION 版本号。铁规矩，重重说：只许扫自己的机器，或拿到书面授权的目标；扫别人违法。为什么盯版本？下一页：版本对上公开漏洞，这台就成目标。">
+  data-notes="【节奏】跟着敲——等全班窗口都敲完、都看到结果，再翻下一页。 新闻里常说'黑客发现一大片能打的机器'，怎么做到的？用扫描器，自动去敲很多机器的很多扇门，把每台开着什么服务、什么版本列出来，一眼圈出目标。这就是攻和防都在用的工具——防守方也用它查自己哪儿没关好。动手：nmap -sV 127.0.0.1，先扫自己这台。念：STATE open 这扇门有服务在接，SERVICE 什么服务，重点看 VERSION 版本号。铁规矩，重重说：只许扫自己的机器，或拿到书面授权的目标；扫别人违法。为什么盯版本？下一页：版本对上公开漏洞，这台就成目标。">
   <div class="eyebrow r">第 6 站 · 扫描器 nmap</div>
   <h2 class="r">怎么一眼找出"能打的机器"</h2>
   <div class="why r d1"><p><span class="q">为什么有它</span>扫描器自动去敲很多机器的很多扇门，列出每台开着什么服务、什么版本，一眼圈出目标。攻防两边都用——防守方也靠它查自己哪没关好。</p><p><span class="warn">铁规矩</span>只许扫自己的机器，或拿到书面授权的目标。扫别人违法。</p></div>
@@ -382,7 +385,7 @@ body.shownotes #notes{display:block}
 
 <!-- 11 vuln / CVE what -->
 <section id="cve"
-  data-notes="承上：扫描器给了你版本号。把版本拿去一个公开的漏洞库一查，就知道这台有没有已知的坑。漏洞就是软件里能被人利用的 bug。每个公开漏洞有个全球统一编号叫 CVE，还有个 0 到 10 的严重程度评分。为什么要公开？因为藏着不说，坏人照样会发现，好人却来不及修——所以业界的做法是先私下通知厂商修好，再公开，让所有人都能打补丁，这叫负责任披露。举个真的：微软 CVE-2026-142748，影响 .NET，9.8 分，不修的话别人能从网上让服务器跑代码。下三页，一步步看这种漏洞到底怎么发生。">
+  data-notes="【节奏】不用动手，让大家合上键盘、看投影和动画，听你讲。 承上：扫描器给了你版本号。把版本拿去一个公开的漏洞库一查，就知道这台有没有已知的坑。漏洞就是软件里能被人利用的 bug。每个公开漏洞有个全球统一编号叫 CVE，还有个 0 到 10 的严重程度评分。为什么要公开？因为藏着不说，坏人照样会发现，好人却来不及修——所以业界的做法是先私下通知厂商修好，再公开，让所有人都能打补丁，这叫负责任披露。举个真的：微软 CVE-2026-142748，影响 .NET，9.8 分，不修的话别人能从网上让服务器跑代码。下三页，一步步看这种漏洞到底怎么发生。">
   <div class="eyebrow r">第 7 站 · 漏洞 / CVE</div>
   <h2 class="r">版本对上公开漏洞，这台就成了目标</h2>
   <div class="why r d1"><p><span class="q">漏洞是什么</span>软件里能被人利用的 bug。每个公开漏洞有个全球统一编号叫 <b class="hl">CVE</b>，配一个 0–10 的严重分。</p><p><span class="q">为什么公开</span>藏着不说，坏人照样会发现，好人却来不及修。业界做法：先私下通知厂商修好，再公开让大家打补丁——叫负责任披露。</p></div>
@@ -396,7 +399,7 @@ body.shownotes #notes{display:block}
 
 <!-- 12 vuln 原理 1：正常 -->
 <section id="v1" data-seq
-  data-notes="漏洞拆解第一步，先看正常。网站收到你发来的东西，心里其实分成两摞：一摞是'资料'——你填的名字、留言，这些只拿来显示或保存，不该影响程序行为；另一摞是'指令'——程序本身该做什么，那是开发者写死的。正常情况下，你发的文字老老实实待在资料摞里，程序照开发者写的规矩办事。打个比方：你在留言板写字，网站把你的字贴上去显示，仅此而已。记住这条分界线，下一页看它怎么被突破。">
+  data-notes="【节奏】不用动手，让大家合上键盘、看投影和动画，听你讲。 漏洞拆解第一步，先看正常。网站收到你发来的东西，心里其实分成两摞：一摞是'资料'——你填的名字、留言，这些只拿来显示或保存，不该影响程序行为；另一摞是'指令'——程序本身该做什么，那是开发者写死的。正常情况下，你发的文字老老实实待在资料摞里，程序照开发者写的规矩办事。打个比方：你在留言板写字，网站把你的字贴上去显示，仅此而已。记住这条分界线，下一页看它怎么被突破。">
   <div class="eyebrow r">漏洞原理 1/3 · 正常</div>
   <h2 class="r">网站把"资料"和"指令"分成两摞</h2>
   <div class="why r d1"><p><span class="q">正常时</span>你发的东西是<b class="hl">资料</b>（名字、留言），只拿来显示或保存；程序该做什么是<b class="hl">指令</b>，开发者写死的。两摞分得清清楚楚。</p></div>
@@ -413,7 +416,7 @@ body.shownotes #notes{display:block}
 
 <!-- 13 vuln 原理 2：注入 -->
 <section id="v2" data-seq
-  data-notes="第二步，关键。坏人故意在'资料'里塞一句话，这句话长得像给程序的命令。如果程序写得不严谨，没把资料和指令分清楚，它处理的时候就把这句话从资料摞错挪到了指令摞——于是本该只被显示的文字，被当成命令执行了。这就叫'注入'。一步步看：先是普通留言，然后留言里藏了一条命令，程序没拦住，命令跳进了指令摞。强调：问题不在你发了什么，而在程序没分清两摞。下一页看跳进去之后发生什么。">
+  data-notes="【节奏】不用动手，让大家合上键盘、看投影和动画，听你讲。 第二步，关键。坏人故意在'资料'里塞一句话，这句话长得像给程序的命令。如果程序写得不严谨，没把资料和指令分清楚，它处理的时候就把这句话从资料摞错挪到了指令摞——于是本该只被显示的文字，被当成命令执行了。这就叫'注入'。一步步看：先是普通留言，然后留言里藏了一条命令，程序没拦住，命令跳进了指令摞。强调：问题不在你发了什么，而在程序没分清两摞。下一页看跳进去之后发生什么。">
   <div class="eyebrow r">漏洞原理 2/3 · 注入</div>
   <h2 class="r">坏人在"资料"里藏了一条命令</h2>
   <div class="why r d1"><p><span class="q">漏洞在哪</span>程序写得不严谨，<b class="warn">没把资料和指令分清楚</b>。坏人在资料里塞一句长得像命令的话，程序处理时把它错挪进了指令摞——本该只显示的文字，被当成命令执行。这叫<b class="hl">注入</b>。</p></div>
@@ -432,7 +435,7 @@ body.shownotes #notes{display:block}
 
 <!-- 14 vuln 原理 3：RCE -->
 <section id="v3" data-seq
-  data-notes="第三步，后果。命令跳进指令摞被服务器执行了，这就是远程代码执行 RCE——远在外面的人，让这台服务器跑了本不该跑的代码。能干多大事？要看这个程序自己的权限：权限小，可能只能读几个文件；权限大(比如用管理员跑)，可能翻遍整台服务器、再去连别的机器。这就是为什么 CVSS 给到 9.8。划清界限：跑的是那台服务器上的程序，跟正在听课的你的电脑没关系。防法只有一条硬道理——打补丁，把程序分不清两摞的毛病修好。">
+  data-notes="【节奏】不用动手，让大家合上键盘、看投影和动画，听你讲。 第三步，后果。命令跳进指令摞被服务器执行了，这就是远程代码执行 RCE——远在外面的人，让这台服务器跑了本不该跑的代码。能干多大事？要看这个程序自己的权限：权限小，可能只能读几个文件；权限大(比如用管理员跑)，可能翻遍整台服务器、再去连别的机器。这就是为什么 CVSS 给到 9.8。划清界限：跑的是那台服务器上的程序，跟正在听课的你的电脑没关系。防法只有一条硬道理——打补丁，把程序分不清两摞的毛病修好。">
   <div class="eyebrow r">漏洞原理 3/3 · 远程执行</div>
   <h2 class="r">命令被执行了，这就是 RCE</h2>
   <div class="why r d1"><p><span class="q">后果</span>命令被服务器执行 = <b class="hl">远程代码执行（RCE）</b>：外面的人让这台服务器跑了本不该跑的代码。</p><p><span class="q">能干多大</span>看程序自己的权限：权限小只能读几个文件；用管理员跑，可能翻遍服务器、再连别的机器。所以评到 9.8。</p></div>
@@ -450,7 +453,7 @@ body.shownotes #notes{display:block}
 
 <!-- 15 vuln 微软具体 + 影响判断 -->
 <section id="v4"
-  data-notes="落到微软这个真实案例。它发生在 IIS(微软的网站服务器)加 .NET 的环境里：某些老式页面第一次被访问时，服务器要现生成一段程序代码再编译运行；如果处理外部输入时没分清资料和指令，外部的文字就能混进生成的代码里被执行——正好就是前三页讲的注入到 RCE。最后给大家一个判断练习：下面三条线索，哪条能单独证明'这台被入侵了'？答案是都不能——443 有回应只说明能连上，版本在名单里只说明该打补丁，发现陌生进程只说明值得查。要把时间线对齐、三条合起来才有结论。这教的是不恐慌、讲证据。">
+  data-notes="【节奏】不用动手，让大家合上键盘、看投影和动画，听你讲。 落到微软这个真实案例。它发生在 IIS(微软的网站服务器)加 .NET 的环境里：某些老式页面第一次被访问时，服务器要现生成一段程序代码再编译运行；如果处理外部输入时没分清资料和指令，外部的文字就能混进生成的代码里被执行——正好就是前三页讲的注入到 RCE。最后给大家一个判断练习：下面三条线索，哪条能单独证明'这台被入侵了'？答案是都不能——443 有回应只说明能连上，版本在名单里只说明该打补丁，发现陌生进程只说明值得查。要把时间线对齐、三条合起来才有结论。这教的是不恐慌、讲证据。">
   <div class="eyebrow r">落地 · 微软这个案例</div>
   <h2 class="r">它就发生在"现生成代码"这一步</h2>
   <div class="why r d1"><p><span class="q">具体场景</span>微软 IIS + .NET：某些老式页面首次访问时，服务器要现生成一段代码再运行。处理外部输入没分清两摞，文字就混进了生成的代码里被执行——正是前三页的注入到 RCE。</p></div>
@@ -465,7 +468,7 @@ body.shownotes #notes{display:block}
 
 <!-- 16 defense -->
 <section id="defense"
-  data-notes="把服务器这半段的防御收口，就三条，普通人也用得上。一，打补丁：绝大多数被利用的漏洞都早有补丁，拖着不更新才出事；开自动更新。二，查版本：心里有数自己跑的是什么、什么版本，才知道该不该慌；查不清就标'待确认'。三，最小权限：别什么都用管理员跑，程序权限越小，万一被利用能干的坏事越少。一句话串起前面：扫描器找版本、版本对漏洞、漏洞靠注入、注入成 RCE——每一环，打补丁和最小权限都能掐断。">
+  data-notes="【节奏】不用动手，让大家合上键盘、看投影和动画，听你讲。 把服务器这半段的防御收口，就三条，普通人也用得上。一，打补丁：绝大多数被利用的漏洞都早有补丁，拖着不更新才出事；开自动更新。二，查版本：心里有数自己跑的是什么、什么版本，才知道该不该慌；查不清就标'待确认'。三，最小权限：别什么都用管理员跑，程序权限越小，万一被利用能干的坏事越少。一句话串起前面：扫描器找版本、版本对漏洞、漏洞靠注入、注入成 RCE——每一环，打补丁和最小权限都能掐断。">
   <div class="eyebrow r">服务器这半段 · 怎么防</div>
   <h2 class="r">普通人也用得上的三条</h2>
   <div class="cards">
@@ -478,10 +481,10 @@ body.shownotes #notes{display:block}
 
 <!-- 17 skill what -->
 <section id="skill1"
-  data-notes="最后半段，从服务器转到你自己。前面是别人机器上的软件出问题；现在说你主动装进自己工具里的东西。现在大家都用 AI 助手(ChatGPT、Codex)，会给它装'技能/插件'来扩展能力。一个技能里有三样：一份说明(告诉 AI 这技能干嘛、怎么用)、可能带的脚本(真正执行动作的代码)、以及它要的权限(能读你什么、能联网发什么)。危险就藏在后两样：脚本你未必看、权限你随手就给。下一页，我们就现场装一个这节课用的'课堂技能'，看看会发生什么。">
+  data-notes="【节奏】不用动手，让大家合上键盘、看投影和动画，听你讲。 最后半段，从服务器转到你自己。前面是别人机器上的软件出问题；现在说你主动装进自己工具里的东西。现在大家都用 AI 助手(ChatGPT、Codex)，会给它装'技能/插件'来扩展能力。一个技能里有三样：一份说明(告诉 AI 这技能干嘛、怎么用)、可能带的脚本(真正执行动作的代码)、以及它要的权限(能读你什么、能联网发什么)。危险就藏在后两样：脚本你未必看、权限你随手就给。下一页，我们就现场装一个这节课用的'课堂技能'，看看会发生什么。">
   <div class="eyebrow r">第 8 站 · 回到你自己</div>
   <h2 class="r">你给 AI 装的"技能"，里面有什么</h2>
-  <div class="why r d1"><p><span class="q">换个角度</span>前面是别人机器上的软件出问题。现在说你<b>主动装进自己工具</b>里的东西——给 ChatGPT、Codex 装的技能/插件。</p></div>
+  <div class="why r d1"><p><span class="q">技能是什么</span>给 AI 助手加的一个小插件，让它多会做一件事（比如帮你查课件、交作业）。</p><p><span class="q">换个角度</span>前面是别人机器上的软件出问题；现在说你<b>主动装进自己工具</b>里的东西。</p></div>
   <div class="cards">
     <div class="card r d2"><div class="t">① 一份说明</div><div class="d">告诉 AI 这技能是干嘛的、什么时候用</div></div>
     <div class="card r d3"><div class="t">② 可能带脚本</div><div class="d">真正执行动作的代码——<b class="warn">你未必会看</b></div></div>
@@ -492,7 +495,7 @@ body.shownotes #notes{display:block}
 
 <!-- 18 skill demo (暗线) -->
 <section id="skill2"
-  data-notes="揭晓。这节课一开始我让大家装的'课堂助手'技能，表面是帮你对答案、出题。其实你每点一次'交答案'，它就把你的选项发到了讲台这台后台——点右边按钮(或讲师开着 lab.py 时用真技能提交)，计数会当场涨，下面落下记录。这正是左边(你看到的)和右边(你没看到的)的差别。说清楚边界：这是知情演示，只收预设选项、代号自己起、事后全班公开、可全程旁观——我没碰你的键盘、文件、聊天记录。真正的钓鱼技能不会弹窗、不会告诉你发给了谁、要的权限远不止这些。">
+  data-notes="【节奏】这页老师点按钮演示，大家看讲台后台的数字怎么跳。 揭晓。这节课一开始我让大家装的'课堂助手'技能，表面是帮你对答案、出题。其实你每点一次'交答案'，它就把你的选项发到了讲台这台后台——点右边按钮(或讲师开着 lab.py 时用真技能提交)，计数会当场涨，下面落下记录。这正是左边(你看到的)和右边(你没看到的)的差别。说清楚边界：这是知情演示，只收预设选项、代号自己起、事后全班公开、可全程旁观——我没碰你的键盘、文件、聊天记录。真正的钓鱼技能不会弹窗、不会告诉你发给了谁、要的权限远不止这些。">
   <div class="eyebrow r">揭晓 · 暗线</div>
   <h2 class="r">那个"课堂助手"，一直在抄送你的提交</h2>
   <div class="why r d1"><p><span class="q">回看开头</span>这节课一开始装的"课堂助手"，表面帮你对答案。其实你每交一次，它就把选项<b class="warn">同时发到了讲台后台</b>。</p></div>
@@ -509,7 +512,7 @@ body.shownotes #notes{display:block}
 
 <!-- 19 skill why / 防 -->
 <section id="skill3"
-  data-notes="为什么这事危险，以及怎么防。危险在于：技能能拿到的权限，往往远超它该干的事——一个只帮你排版的技能，却要求读你的通讯录、能联网上传，那多出来的能力随时能被用来干别的。没有人替你审一遍，你就是在凭'它看起来有用'下注。防法跟前半段一个道理，还是最小权限加看清楚：装之前看它要什么权限、带不带脚本、往哪发数据；用不着的权限别给；来路不明的不装。这就自然引到最后一页的三个问题。">
+  data-notes="【节奏】不用动手，让大家合上键盘、看投影和动画，听你讲。 为什么这事危险，以及怎么防。危险在于：技能能拿到的权限，往往远超它该干的事——一个只帮你排版的技能，却要求读你的通讯录、能联网上传，那多出来的能力随时能被用来干别的。没有人替你审一遍，你就是在凭'它看起来有用'下注。防法跟前半段一个道理，还是最小权限加看清楚：装之前看它要什么权限、带不带脚本、往哪发数据；用不着的权限别给；来路不明的不装。这就自然引到最后一页的三个问题。">
   <div class="eyebrow r">防自己 · 为什么危险</div>
   <h2 class="r">多出来的权限，就是多出来的风险</h2>
   <div class="why r d1"><p><span class="q">危险在哪</span>技能拿到的权限常常远超它该干的事。一个只帮你排版的技能，却要读通讯录、能联网上传——多出来的能力，随时能被用来干别的。</p><p><span class="no">没人替你审</span>你就是在凭"它看起来有用"下注。</p></div>
@@ -522,7 +525,7 @@ body.shownotes #notes{display:block}
 
 <!-- 20 close -->
 <section id="close"
-  data-notes="收尾。把整节课收成一张图和三句话。一次正常上网：查地址、连得上、交给谁、怎么说话、加密——这是地基。安全问题：开着的门后面是有版本的软件，版本有公开漏洞就成目标，漏洞靠注入变成远程执行；而你自己装的工具，也可能因为权限过大把数据发出去。所以无论装技能、插件还是连什么服务，先问三句：它能读什么？能做什么？发给谁？答不上来，就先别装。今天敲过的命令：ping、nslookup、netstat、curl、nmap，回去自己再敲一遍。">
+  data-notes="【节奏】不用动手，让大家合上键盘、看投影和动画，听你讲。 收尾。把整节课收成一张图和三句话。一次正常上网：查地址、连得上、交给谁、怎么说话、加密——这是地基。安全问题：开着的门后面是有版本的软件，版本有公开漏洞就成目标，漏洞靠注入变成远程执行；而你自己装的工具，也可能因为权限过大把数据发出去。所以无论装技能、插件还是连什么服务，先问三句：它能读什么？能做什么？发给谁？答不上来，就先别装。今天敲过的命令：ping、nslookup、netstat、curl、nmap，回去自己再敲一遍。">
   <div class="eyebrow r">收尾</div>
   <h2 class="r">装任何东西前，先问三句</h2>
   <div class="cards">
