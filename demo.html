@@ -133,6 +133,116 @@ function jump(i,j){stop();scene=i;step=j;draw()}
 ;['safe','risk','def'].forEach((id,i)=>$(id).onclick=()=>jump(i,0))
 $('go').onclick=()=>jump(scene,(step+1)%4);$('back').onclick=()=>jump(scene,Math.max(0,step-1));$('reset').onclick=()=>jump(scene,0)
 $('play').onclick=()=>{if(timer)return stop();if(step===3)jump(scene,0);$('play').textContent='暂停';timer=setInterval(()=>{step++;draw();if(step===3)stop()},4800)}
-onkeydown=e=>{const box=$('ms').getBoundingClientRect();if(box.top<innerHeight/2&&box.bottom>innerHeight/2){if(e.key==='ArrowRight')$('go').click();if(e.key==='ArrowLeft')$('back').click()}}
 draw()
-</script></html>
+</script>
+<style>
+body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden;background:#f7f6fb}
+nav{width:94%;justify-content:space-between;padding:7px 0}nav a{font-size:clamp(14px,1.22vw,23px);padding:4px 8px;color:#d4c8ee}nav a.active{color:#96f0e4;font-weight:700}
+main{width:100%;height:100%;margin:0;overflow:auto}
+section{margin:0;border-radius:0;box-shadow:none;background:transparent;min-height:100%;padding:4vh 6vw;display:flex;flex-direction:column;justify-content:center;gap:1.6vh;font-size:clamp(19px,min(2.03vw,3.34vh),42px);line-height:1.5;animation:appear .35s}
+@keyframes appear{from{opacity:0}}
+#types td,#types th{padding:.25em .45em}
+#types details{line-height:1.36}
+section.practicing .practice{font-size:1.04em;padding:.75em 1em}
+section.practicing .practice p{margin:.35em 0}
+section.practicing .practice pre{padding:.3em .6em;margin:.35em 0}
+section.practicing .practice details{margin:.35em 0 0;padding:.4em .75em}
+section.practicing{padding-block:2vh!important;gap:1.6vh!important}
+section[hidden]{display:none}section>*{margin:0;flex-shrink:0;min-width:0}section h2,section h1{font-size:1.85em;line-height:1.25;letter-spacing:-.025em}section h3{margin:0}section small{font-size:.75em}section p{margin:0}section li{margin:.36em 0;padding-left:.35em}li::marker{font-weight:700;color:#6231c3}section code,section pre{font-size:.94em}section pre{padding:.7em 1em}section table{font-size:.84em}td,th{padding:.45em .55em}section button{padding:.38em .8em}section .bar{padding:0}section details{margin:0}section summary{color:#432180}section article,section aside{padding:.62em .9em}section .flow{margin:0}section .flow div{padding:.42em}section #stage{min-height:0;padding:.65em 1em}#stage strong{font-size:1.12em}#stage p{margin:6px 0}#stage span{font-size:.86em}section.dark{background:radial-gradient(ellipse at 7% 107%,#36949a88,transparent 52%),linear-gradient(115deg,#241253,#6431d1)}
+section.dense{font-size:clamp(18px,min(1.78vw,2.96vh),38px);gap:1.25vh;padding-block:2vh}section.dense h2{font-size:1.77em}
+footer{padding:9px 3vw;background:white;display:flex;align-items:center;gap:.65em;border-top:1px solid #e5dff4;font-size:clamp(15px,1.36vw,26px);position:relative}footer button{padding:.34em .82em}footer #task{margin-right:auto;background:#5124b2;color:white}#progress{position:absolute;top:-3px;left:0;height:3px;background:#46bfb6;transition:width .25s}footer button:disabled{opacity:.42}#page{font-variant-numeric:tabular-nums}
+section .practice{background:#fff;color:#211058;border-left:7px solid #58c1cb;box-shadow:0 5px 32px #23114a0c;border-radius:0;padding:1.1em 1.4em;font-size:1.18em;line-height:1.6}section .practice b{color:#5526bc}section .practice p{margin-top:.8em}section .practice a{color:#5b2bc9}section.practicing>:not(.practice):not(small):not(h1):not(h2){display:none}section:not(.practicing) .practice{display:none}section.practicing{gap:4vh}
+section#start h1{font-size:2.3em}section#start p{max-width:42em}
+@media(max-width:850px){nav{justify-content:start}section,section.dense{padding:24px 5vw;font-size:18px}section h2,section#start h1{font-size:1.6em}footer{gap:5px;flex-wrap:wrap}footer button{padding:5px 8px}section .practice{font-size:1em}#page{font-size:14px}#full{display:none}}
+@media(prefers-reduced-motion:reduce){section{animation:none}}
+</style>
+<footer><div id="progress"></div><button id="task">跟着做</button><button id="prevPage">上一页</button><span id="page"></span><button id="nextPage">下一页</button><button id="full">全屏</button></footer>
+<script>
+(()=>{
+const main=document.querySelector('main'),original=[...main.querySelectorAll('section')],items=original.map(x=>[...x.children]),links=[...document.querySelectorAll('nav a')]
+const github='<a href="https://github.com/octocat/Hello-World" target="_blank" rel="noopener">github.com/octocat/Hello-World</a>'
+const pages=[
+[0,'start','',[2,3],'打开 Chrome，输入 '+github+'。按回车，先不要登录。','网页上能找到仓库名 Hello-World。接下来看看 Chrome 是怎么把它取回来的。'],
+[0,'http','浏览器怎么问，网站怎么答？',[4,5,6,7],'在地址栏选中网址，找到 https 和 github.com。','https 说明浏览器用加密连接访问网站。github.com 是要访问的域名。'],
+[1,'dns','',[2,3],'在地址栏找到 github.com，再找 /octocat/Hello-World。','前半段是网站的名字，后半段说明要看哪个仓库。'],
+[1,'lookup','怎样查到 GitHub 的 IP 地址？',[4,5,6],'Windows 打开 PowerShell，Mac 打开终端。输入 <code>nslookup github.com</code> 后回车。找到 Name 一行，读它下面的地址。','上面的 Server 是回答问题的服务器，下面才是查到的地址。不同电脑的结果可能不一样。'],
+[2,'chrome','',[2],'打开 '+github+'。<p>Chrome 右上角三个点，选「更多工具」「开发者工具」。切到 Network，点 All，刷新，再点 Doc。</p>','点 Hello-World 这一行。在 Headers 的 General 里找方法和状态码。'],
+[2,'columns','一行请求里，哪些数字最重要？',[4,5,6],'右键点 Name 这一行表头，勾选 Method、Protocol、Remote Address。读出一行里的方法、状态和端口。','GET 是动作，200 是结果，443 是常用的 HTTPS 端口。走代理时，看到的端口可能不同。'],
+[2,'types','哪些请求拼成了这个网页？',[7],'在 Network 里点 Img，选一张头像，看 Preview。再点 Doc，打开主文档的 Response。','头像和主文档都可以是 GET。Type 能帮你区分取回的是图片还是网页。'],
+[2,'headers','发出去的内容和收到的内容在哪儿？',[8],'点一行请求，依次查看 Headers、Preview 和 Response。只看自己的屏幕，不复制登录信息。','Headers 里是说明，Response 里是回复正文。没有提交内容时，可能看不到 Payload。'],
+[2,'status','怎样读懂状态码？',[9],'刷新仓库页面，点 Status 表头排序。找一个 2 开头的数字。再看有没有 304。','200 表示这次请求成功，304 表示可以沿用已有副本。没有 304 也正常。'],
+[2,'timing','网页慢，慢在哪一步？',[10,11],'点 All，再点 Time 表头，把耗时长的请求排在前面。点一行打开 Timing。','Waiting for server response 是等回复的时间，Content Download 是接收内容的时间。'],
+[3,'methods','',[5,6,7,3],'看投影上的三次操作。自己记下每次发出的内容，猜一猜最后再点 GET，笔记会是什么。','POST 提交的是答案。PUT 改了笔记，再读时应看到“我会看请求了”。'],
+[3,'lab','怎样在 Network 里核对三次请求？',[4,8],'在已打开的 GitHub 页面选 Network，输入 <code>method:GET</code>，刷新后找主文档。再换成 <code>method:POST</code>。','只浏览网页时可能找不到 POST。清空筛选条件，下一步再观察上传。'],
+[4,'upload','',[2,3],'在自己的练习仓库里点 Code、Add file、Upload files。在 Network 清空记录，再选只有 hello 的 hello.txt。没有练习仓库就跟看投影。','先不点提交。记下选文件后出现了哪些请求，不展示 Cookie 或登录信息。'],
+[4,'proof','哪条记录能证明文件传过去了？',[4,5],'先看 Payload 里有没有文件内容，再看 Response。提交后回到练习分支，打开 hello.txt。','看到 hello 才能核对保存的内容。只看到文件名，不能证明文件已经保存。'],
+[5,'port','',[2,3,4],'回到 GitHub 的 Doc 请求，打开 Headers。对照 Request URL 和 Remote Address。','网址通常省略默认端口。远程地址末尾的数字才是这次连接看到的端口。'],
+[5,'listen','有人在监听，就一定能连上吗？',[5,6],'看投影。先访问笔记，再访问不存在的页面，最后停掉服务再刷新。把三次结果写在同一行。','200 取到了笔记。404 是网站说找不到内容。停止监听后，连网站的回复都收不到。'],
+[5,'ports','哪些服务在用这些端口？',[8],'在表中找到 53、443 和 22。再到 GitHub 仓库点绿色 Code，切换 HTTPS 和 SSH。','53 常用于 DNS，443 常用于 HTTPS，22 常用于 SSH。能打开网页不能保证 SSH 也能连上。'],
+[6,'scan','',[2,3,10],'看投影里的 open、closed、filtered。哪一种说明从检查位置看有服务在回应？','open 表示有服务接受连接。它不能证明存在漏洞。'],
+[6,'local','怎么知道本机程序还在不在？',[5,6,7,8,9],'先看讲师启动和关闭服务。自己在终端只查本机监听。<p>Mac 输入 <code>lsof -nP -iTCP:18765 -sTCP:LISTEN</code></p><p>Windows 输入 <code>Get-NetTCPConnection -LocalPort 18765 -State Listen</code></p>','没启动练习服务时，通常查不到记录。若有记录，先看进程号，不要结束陌生程序。'],
+[8,'framework','网站为什么要生成程序代码？',[1,2],'把“显示一行文字”和“执行一条指令”写在纸上。接下来找一找，动画中哪一步把两者混在了一起。','正常情况下，用户输入的文字不能改变程序要执行的动作。'],
+[7,'ms','',[2,3,4,5,6,7],'对照正常处理和出现缺陷两条动画。记下它们在哪一步开始不同，以及哪台电脑可能执行额外动作。','差异出现在生成代码时。可能执行额外动作的是受影响的服务器进程。'],
+[8,'finish','',[3,4,5,6],'把“443 有回应”“版本受影响”“出现陌生进程”分别写在纸上。哪条能单独证明发生了入侵？','都不能。第一条说明能连上，第二条需要核对更新，第三条需要调查原因。']]
+main.replaceChildren()
+const slides=pages.map(([n,id,title,indices,exercise,answer],index)=>{
+ const s=document.createElement('section');s.id=id
+ if(!index||n===7||id==='http')s.classList.add('dark')
+ if('chrome columns types headers status methods upload ports local ms'.split(' ').includes(id))s.classList.add('dense')
+ const tag=document.createElement('small');tag.textContent=n===7||n===8?'08　微软漏洞　 /　CVE-2026-142748':links[n].textContent
+ const h=document.createElement(index?'h2':'h1');h.textContent=title||original[n].querySelector('h1,h2').textContent
+ s.append(tag,h)
+ for(const i of indices){
+ let el=items[n][i]
+ if(n===6&&[6,7].includes(i))s.append(i===6?'Windows PowerShell':'Mac 终端')
+ if(el.tagName==='DETAILS'&&n!==6){el.open=true}
+ s.append(el)
+ }
+ if(id==='types'){const tbl=s.querySelector('table');tbl.rows[0].cells[2].textContent='在网页里哪里会用到'}
+ if(id==='ports'){const table=s.querySelector('table'),second=table.cloneNode(true)
+ while(table.rows.length>6)table.deleteRow(6)
+ for(let j=0;j<5;j++)second.deleteRow(1)
+ const bar=document.createElement('div');bar.className='bar'
+ const slot=s.querySelector('.scroll')
+ ;['网页与邮件','共享与数据库','TCP 和 UDP'].forEach((x,i)=>{const b=document.createElement('button');b.textContent=x;b.onclick=()=>{slot.replaceChildren([table,second,items[n][9]][i]);[...bar.children].forEach(y=>y.classList.toggle('on',y===b))};bar.append(b)})
+ slot.before(bar);bar.firstChild.click()}
+ const panel=document.createElement('div');panel.className='practice';panel.innerHTML='<b>现在跟着做</b><p>'+exercise+'</p><details><summary>核对结果</summary>'+answer+'</details>';panel.querySelectorAll("p:empty").forEach(x=>x.remove());s.append(panel);main.append(s);return s
+})
+$('mode').textContent=live?'本机实操　每点一次，Chrome 都会向本机发出一条请求。':'离线演示　这里显示示例结果。下一页介绍怎样看到真实请求。'
+document.querySelector('#lab details').innerHTML='<summary>讲师准备好 Python 3，保持终端窗口打开</summary><p>把 lab.py 和 demo.html 放在同一个目录。在该目录打开终端，Windows 运行 <code>py lab.py</code>，Mac 运行 <code>python3 lab.py</code>。</p><p>在 Chrome 打开 <a href="http://127.0.0.1:18765/#methods">http://127.0.0.1:18765/#methods</a>。打开 Network，点 Fetch/XHR，清除记录。依次点击三个按钮，查看每行的 Payload 和 Response。</p>'
+document.querySelector('#ms p').textContent='对照同一段文字在服务器里的处理过程。第一步从浏览器发出的请求开始。'
+document.querySelector('#ms > p:last-of-type').textContent='原理示意，展示数据与指令的区别。'
+document.querySelector('#chrome li').insertAdjacentHTML('beforeend','<br>'+github)
+document.querySelectorAll('a').forEach(a=>{if(!a.hash||!a.getAttribute('href').startsWith('#')){a.target='_blank';a.rel='noopener'}})
+links[7].href='#framework'
+let idx=0
+function practice(on){const s=slides[idx];s.classList.toggle('practicing',on);if(on){stop();s.querySelector('.practice details').open=false}main.scrollTop=0;$('task').textContent=on?'返回讲解':'跟着做'}
+function show(num){
+ stop();idx=Math.max(0,Math.min(num,pages.length-1));slides.forEach((s,j)=>s.hidden=j!==idx);practice(false)
+ const id=slides[idx].id;history.replaceState(null,'','#'+id)
+ links.forEach((a,j)=>a.classList.toggle('active',j===Math.min(pages[idx][0],7)))
+ $('page').textContent=(idx+1)+' / '+pages.length;$('progress').style.width=100*(idx+1)/pages.length+'%';$('prevPage').disabled=!idx;$('nextPage').disabled=idx===pages.length-1;main.scrollTop=0
+}
+function locate(){show(slides.findIndex(s=>s.id===location.hash.slice(1)))}
+window.onhashchange=locate
+$('prevPage').onclick=()=>show(idx-1);$('nextPage').onclick=()=>show(idx+1)
+$('task').onclick=()=>practice(!slides[idx].classList.contains('practicing'))
+$('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{const hint=document.createElement('div');hint.textContent='浏览器未允许自动全屏，请按 '+(/Mac/.test(navigator.platform)?'Control + ⌘ + F':'F11');hint.style='position:fixed;bottom:12%;left:10%;padding:18px;background:#23134d;color:white;z-index:10';document.body.append(hint);setTimeout(()=>hint.remove(),6000)}}
+document.onfullscreenchange=()=>{$('full').textContent=document.fullscreenElement?'退出全屏':'全屏'}
+window.onkeydown=e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey)return
+ const k=e.key.toLowerCase()
+ if(k==='arrowright'||k==='pagedown')show(idx+1)
+ else if(k==='arrowleft'||k==='pageup')show(idx-1)
+ else if(k==='p')$('task').click()
+ else if(k==='f')$('full').click()
+ else if(k==='home')show(0)
+ else if(k==='end')show(slides.length-1)
+ else if(k==='escape')practice(false)
+ else return
+ e.preventDefault()
+}
+locate()
+})()
+</script>
+</html>
