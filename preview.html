@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>样页 · 手把手操作演示</title>
+<style>
+:root{
+  --violet:#5B2BC9; --violet2:#7232DF; --deep:#211058; --teal:#58C1CB;
+  --paper:#F7F6FB; --ink:#1B1630; --sub:#5D5873; --mute:#9C97AE; --gold:#F4C46B; --ok:#2BB673;
+  --strip:linear-gradient(90deg,#58C1CB,#5B53D9 30%,#7232DF 60%,#3A1D96);
+  --dark:radial-gradient(1200px 900px at 0% 100%,rgba(88,193,203,.30),transparent 60%),radial-gradient(1400px 1000px at 100% 0%,#7B3FE6 0%,transparent 70%),linear-gradient(135deg,#4A2BB8 0%,#3A1D96 45%,#211058 100%);
+  --zh:"PingFang SC","Microsoft YaHei","Heiti SC",sans-serif;
+  --en:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0d0820;overflow:hidden;font-family:var(--zh)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform:translate(-50%,-50%);transform-origin:50% 50%}
+section{position:absolute;inset:0;display:none;flex-direction:column;justify-content:flex-start;padding:92px 130px 150px;background:var(--paper);color:var(--ink);overflow:hidden}
+section.active{display:flex}
+section::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--strip);z-index:5}
+section.dark{background:var(--dark);color:#fff;justify-content:center}
+.eyebrow{display:flex;align-items:center;gap:14px;font-family:var(--en);font-size:21px;font-weight:700;letter-spacing:.18em;color:var(--violet);margin:0 0 18px}
+.dark .eyebrow{color:var(--gold)}
+.eyebrow i{width:11px;height:11px;border-radius:50%;background:currentColor}
+h1{margin:0 0 24px;font-size:84px;line-height:1.2;font-weight:800}
+h2{margin:0 0 14px;font-size:54px;line-height:1.22;font-weight:800}
+.say{margin:0 0 26px;font-size:30px;line-height:1.6;color:var(--sub);max-width:1560px}
+.dark .say{color:rgba(255,255,255,.82)}
+.hl{color:var(--violet);font-weight:700}.dark .hl{color:var(--gold)}
+.pageno{position:absolute;right:130px;bottom:52px;font-family:var(--en);font-size:20px;letter-spacing:.14em;color:var(--mute);z-index:5}
+.dark .pageno{color:rgba(255,255,255,.55)}
+.r{opacity:0}
+section.active .r{animation:rise .5s cubic-bezier(.2,.7,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.06)}100%{transform:none}}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}
+
+/* step strip */
+.steps{display:flex;gap:16px;margin-top:38px}
+.steps .st{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:24px 28px}
+.steps .st .k{font-family:var(--en);font-size:19px;font-weight:700;letter-spacing:.16em;color:var(--teal);margin-bottom:12px}
+.steps .st .c{font-family:var(--en);font-size:26px;color:#fff;font-weight:700}
+.steps .st .d{font-size:22px;color:rgba(255,255,255,.78);margin-top:10px;line-height:1.5}
+
+/* operational page: three numbered steps */
+.op{display:flex;flex-direction:column;gap:14px;flex:1;min-height:0}
+.step{display:flex;align-items:flex-start;gap:20px}
+.step .num{flex:none;width:52px;height:52px;border-radius:50%;background:var(--violet);color:#fff;font-family:var(--en);font-size:28px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step .bd{flex:1;min-width:0}
+.step .lbl{font-size:30px;font-weight:800;margin:6px 0 10px}
+.step .lbl small{font-weight:400;color:var(--sub);font-size:24px;margin-left:10px}
+.where{display:flex;gap:16px;flex-wrap:wrap}
+.where .os{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid rgba(90,60,200,.14);border-radius:12px;padding:14px 20px;font-size:24px;box-shadow:0 8px 24px rgba(60,40,140,.06)}
+.where .os b{color:var(--violet)}
+.where .os .ic{font-size:30px}
+
+/* command line big */
+.cmdbig{display:flex;align-items:center;gap:18px;background:#1b1138;border-radius:14px;padding:18px 26px;font-family:var(--en);font-size:38px;color:#cdbcff;font-weight:700}
+.cmdbig .tip{font-family:var(--zh);font-size:22px;color:#8f84c8;font-weight:400;margin-left:auto}
+
+/* animated terminal */
+.term{border-radius:16px;overflow:hidden;box-shadow:0 26px 70px rgba(60,40,140,.28);border:1px solid #2a2050;background:#120e26}
+.term .hd{display:flex;align-items:center;gap:10px;padding:14px 20px;background:#241b47}
+.term .hd i{width:14px;height:14px;border-radius:50%;background:#5a5090}
+.term .hd i:nth-child(1){background:#ff5f57}.term .hd i:nth-child(2){background:#febc2e}.term .hd i:nth-child(3){background:#28c840}
+.term .hd span{margin-left:14px;font-family:var(--en);font-size:19px;color:#9b93c9}
+.term .body{padding:22px 28px;font-family:var(--en);font-size:27px;line-height:1.65;color:#d7ffe9;min-height:300px}
+.term .ps{color:#8fe3ff}
+.term .cmd{color:#fff;font-weight:700}
+.term .cur{display:inline-block;width:14px;height:30px;background:#58C1CB;vertical-align:-5px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.term .cur.off{display:none}
+.term .out{margin-top:10px;white-space:pre-wrap;color:#cfe9d8}
+.term .out .ln{opacity:0;transform:translateY(6px)}
+.term .out .ln.show{opacity:1;transform:none;transition:all .18s}
+.term mark{background:#F4C46B;color:#3a2a06;border-radius:5px;padding:1px 7px;font-weight:700}
+.term mark.t2{background:#58C1CB;color:#0a3a3d}
+.term mark.t3{background:#ff8fa3;color:#4a0a1a}
+
+/* look-here annotations */
+.look{display:flex;gap:16px;margin-top:4px}
+.look div{flex:1;border-radius:12px;padding:16px 22px;font-size:24px;line-height:1.5;opacity:0}
+.look div.a{background:#fff6e6;border-left:6px solid var(--gold)}
+.look div.b{background:#e7f8f5;border-left:6px solid var(--teal)}
+.look div.c{background:#ffeef1;border-left:6px solid #ff8fa3}
+.look b{font-family:var(--en)}
+.look.show div{animation:rise .4s both}
+.look.show div:nth-child(2){animation-delay:.15s}
+.look.show div:nth-child(3){animation-delay:.3s}
+
+/* run button inline */
+.runbar{display:flex;gap:14px;align-items:center;margin-top:4px}
+.runbar button{border:0;border-radius:11px;padding:13px 26px;font-size:24px;font-weight:700;cursor:pointer;background:var(--violet);color:#fff}
+.runbar button.ghost{background:#eae4fb;color:var(--violet)}
+.runbar button:hover{filter:brightness(1.08)}
+.runbar .hintr{font-size:22px;color:var(--sub)}
+
+/* footer */
+#bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;align-items:center;gap:14px;padding:13px 24px;background:rgba(14,8,32,.92);color:#fff;font-size:18px}
+#bar button{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:9px;padding:9px 16px;font-size:18px;cursor:pointer}
+#bar button:hover{background:rgba(255,255,255,.28)}
+#bar .ttl{margin-right:auto;font-weight:700}
+#bar .pg{font-family:var(--en);min-width:64px;text-align:center}
+#prog{position:fixed;left:0;top:0;height:4px;background:var(--teal);z-index:41;transition:width .3s}
+#notes{position:fixed;left:0;right:0;bottom:60px;z-index:39;max-height:42vh;overflow:auto;background:rgba(14,8,32,.96);color:#e7e2ff;padding:24px 32px;font-size:23px;line-height:1.75;display:none}
+body.shownotes #notes{display:block}
+#notes b{color:var(--gold)}
+#hint{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:#23134d;color:#fff;padding:16px 26px;border-radius:12px;font-size:20px;z-index:50;display:none}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="stage">
+
+<!-- 0 cover -->
+<section id="cover" class="dark" data-notes="【怎么开场】就说这句：『今天我们不背定义。今天你会在自己电脑上，亲手敲四条命令，每敲一条，你就多懂一点网络是怎么回事。我先在投影上敲一遍给你看，结果会一行一行出来；然后你在自己电脑上跟着敲一遍。』然后翻到下一页，从第一条 ping 开始。先让大家把命令行窗口打开——Windows 开 PowerShell，Mac 开『终端』，下一页我会教在哪儿找。">
+  <div class="eyebrow r"><i></i>AI 时代 · 网络安全兴趣课 · 样页</div>
+  <h1 class="r d1">今天，你会亲手敲 4 条命令</h1>
+  <p class="say r d2">不背定义。每敲一条，你就看懂网络的一小块。<span class="hl">我先敲给你看，你再跟着敲一遍。</span></p>
+  <div class="steps">
+    <div class="st r d1"><div class="k">第 1 步</div><div class="c">ping</div><div class="d">我的电脑，能联系上 GitHub 吗？</div></div>
+    <div class="st r d2"><div class="k">第 2 步</div><div class="c">nslookup</div><div class="d">我只打了个名字，地址是多少？</div></div>
+    <div class="st r d3"><div class="k">第 3 步</div><div class="c">curl</div><div class="d">网站到底回了我一句什么？</div></div>
+    <div class="st r d4"><div class="k">第 4 步</div><div class="c">查端口</div><div class="d">我这台电脑，开着哪几扇门？</div></div>
+  </div>
+</section>
+
+<!-- 1 ping -->
+<section id="ping"
+  data-notes="【逐字稿】『第一件事：我的电脑，到底能不能联系上 GitHub？就像打电话，先确认对方接不接。』——① 先教打开窗口：Windows 点开始菜单，输 powershell，回车；Mac 按 Command+空格，输 终端，回车。等大家窗口都开好。② 『跟我敲：p-i-n-g 空格 github.com，然后回车。』我点运行，命令会自己敲出来。③ 结果出来后指着念：『看这里——每一行 time=38ms，就是一个来回用了 38 毫秒，数字越小越快；最下面 丢失=0，说明一个都没丢，通得很好。如果显示请求超时，就是没联系上。』提醒：ping 不通不一定是坏事，有的网站故意不回 ping。"
+  data-run="t1">
+  <div class="eyebrow r"><i></i>第 1 步 / 共 4 步 · 网络通不通</div>
+  <h2 class="r">我的电脑，能联系上 GitHub 吗？</h2>
+  <p class="say r d1">就像打电话——先确认对方<span class="hl">接不接得通</span>，再谈别的。</p>
+  <div class="op">
+    <div class="step r d1">
+      <div class="num">1</div>
+      <div class="bd"><div class="lbl">先打开命令行窗口 <small>在哪儿打字</small></div>
+        <div class="where">
+          <div class="os"><span class="ic">⊞</span><span>Windows：开始菜单输 <b>powershell</b> → 回车</span></div>
+          <div class="os"><span class="ic"></span><span>Mac：按 ⌘ + 空格 输 <b>终端</b> → 回车</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="step r d2">
+      <div class="num">2</div>
+      <div class="bd"><div class="lbl">敲这一条，按回车</div>
+        <div class="cmdbig">ping github.com<span class="tip">看它通不通</span></div>
+      </div>
+    </div>
+    <div class="step r d3">
+      <div class="num">3</div>
+      <div class="bd"><div class="lbl">屏幕上会这样出来 <small>（我先敲给你看）</small></div>
+        <div class="term" id="t1" data-cmd="ping github.com" data-ps="PS C:\&gt; "
+          data-out='["正在 Ping github.com [140.82.112.3] 具有 32 字节的数据：","来自 140.82.112.3 的回复: 字节=32 <mark class=\"t2\">时间=38ms</mark> TTL=52","来自 140.82.112.3 的回复: 字节=32 <mark class=\"t2\">时间=37ms</mark> TTL=52","来自 140.82.112.3 的回复: 字节=32 <mark class=\"t2\">时间=39ms</mark> TTL=52","","140.82.112.3 的 Ping 统计信息：","    数据包: 已发送 = 3，已接收 = 3，<mark>丢失 = 0</mark> (0% 丢失)"]'>
+          <div class="hd"><i></i><i></i><i></i><span>Windows PowerShell</span></div>
+          <div class="body"><span class="ps"></span><span class="cmd"></span><span class="cur"></span><div class="out"></div></div>
+        </div>
+        <div class="runbar"><button class="run">▶ 运行（回车）</button><button class="ghost replay">重放</button><span class="hintr">也可以按键盘 R 重放</span></div>
+        <div class="look">
+          <div class="a"><b>丢失 = 0</b>：一个包都没丢，通得很好。</div>
+          <div class="b"><b>时间=38ms</b>：一个来回 38 毫秒，数字越小越快。</div>
+          <div class="c">若显示<b>请求超时</b>：这次没联系上（有的网站也会故意不回 ping）。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 nslookup -->
+<section id="dns"
+  data-notes="【逐字稿】『你刚才打的是 github.com 这个名字，可电脑之间送数据，用的是一串数字地址。那电脑怎么把名字换成地址的？靠一本通讯录，叫 DNS。』① 同一个窗口。② 『跟我敲：nslookup 空格 github.com，回车。』③ 结果出来指着念：『Name 这一行，就是你问的名字；下面 Address，就是查到的数字地址——这就是你电脑真正要去的地方。上面那个 Server，是帮你查通讯录的那台服务器，先不用管。』补一句：『每个人查到的地址可能不一样，因为就近给你一台最快的，这很正常。』"
+  data-run="t2">
+  <div class="eyebrow r"><i></i>第 2 步 / 共 4 步 · 名字换地址（DNS）</div>
+  <h2 class="r">我只打了个名字，地址是多少？</h2>
+  <p class="say r d1">你记得住 <span class="hl">github.com</span>，可电脑送数据要的是一串数字。<span class="hl">DNS 就是那本通讯录</span>，拿名字换地址。</p>
+  <div class="op">
+    <div class="step r d1">
+      <div class="num">1</div>
+      <div class="bd"><div class="lbl">还在刚才那个窗口里 <small>不用新开</small></div></div>
+    </div>
+    <div class="step r d2">
+      <div class="num">2</div>
+      <div class="bd"><div class="lbl">敲这一条，按回车</div>
+        <div class="cmdbig">nslookup github.com<span class="tip">把名字翻成地址</span></div>
+      </div>
+    </div>
+    <div class="step r d3">
+      <div class="num">3</div>
+      <div class="bd"><div class="lbl">屏幕上会这样出来</div>
+        <div class="term" id="t2" data-cmd="nslookup github.com" data-ps="PS C:\&gt; "
+          data-out='["服务器:  dns.google","Address:  8.8.8.8","","非权威应答：","<mark class=\"t3\">名称:    github.com</mark>","<mark>Address:  140.82.112.3</mark>"]'>
+          <div class="hd"><i></i><i></i><i></i><span>Windows PowerShell</span></div>
+          <div class="body"><span class="ps"></span><span class="cmd"></span><span class="cur"></span><div class="out"></div></div>
+        </div>
+        <div class="runbar"><button class="run">▶ 运行（回车）</button><button class="ghost replay">重放</button><span class="hintr">也可以按键盘 R 重放</span></div>
+        <div class="look">
+          <div class="c"><b>名称: github.com</b>：你问的名字。</div>
+          <div class="a"><b>Address: 140.82.112.3</b>：查到的地址，你电脑真正要去的地方。</div>
+          <div class="b">每人查到的地址可能不同，就近分配，正常现象。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div><!-- /stage -->
+
+<div id="notes"></div>
+<div id="hint"></div>
+<div id="bar">
+  <span class="ttl">样页 · 手把手操作演示（ping / nslookup）</span>
+  <button id="bnotes">讲稿 N</button>
+  <button id="bprev">← 上一页</button>
+  <span class="pg" id="bpg">1 / 3</span>
+  <button id="bnext">下一页 →</button>
+  <button id="bfull">全屏 F</button>
+</div>
+
+<script>
+const S=[...document.querySelectorAll('#stage>section')],stage=document.getElementById('stage'),body=document.body;
+let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`;}
+addEventListener('resize',fit);fit();
+
+/* ---- animated terminal engine ---- */
+const timers=[];
+function clearTimers(){timers.forEach(clearTimeout);timers.length=0;}
+function after(ms,fn){const t=setTimeout(fn,ms);timers.push(t);return t;}
+function runTerm(term){
+  if(!term)return;
+  clearTimers();
+  const ps=term.querySelector('.ps'),cmdEl=term.querySelector('.cmd'),cur=term.querySelector('.cur'),out=term.querySelector('.out');
+  const sec=term.closest('section');const look=sec.querySelector('.look');if(look)look.classList.remove('show');
+  ps.textContent=term.dataset.ps;cmdEl.textContent='';out.innerHTML='';cur.classList.remove('off');
+  const cmd=term.dataset.cmd;let c=0;
+  function type(){
+    if(c<=cmd.length){cmdEl.textContent=cmd.slice(0,c);c++;after(55+Math.random()*40,type);}
+    else{after(420,printOut);}
+  }
+  function printOut(){
+    cur.classList.add('off');
+    let lines=[];try{lines=JSON.parse(term.dataset.out);}catch(e){lines=[];}
+    lines.forEach((html,k)=>{
+      const d=document.createElement('div');d.className='ln';d.innerHTML=html||'&nbsp;';out.appendChild(d);
+      after(260+k*300,()=>d.classList.add('show'));
+    });
+    after(260+lines.length*300+200,()=>{if(look)look.classList.add('show');});
+  }
+  after(350,type);
+}
+function currentTerm(){const id=S[i].dataset.run;return id?document.getElementById(id):null;}
+
+/* wire run/replay buttons */
+document.querySelectorAll('.term').forEach(t=>{
+  const sec=t.closest('section');
+  sec.querySelectorAll('.run,.replay').forEach(b=>b.onclick=()=>runTerm(t));
+});
+
+function go(n){
+  i=Math.max(0,Math.min(S.length-1,n));
+  S.forEach((s,j)=>s.classList.toggle('active',j===i));
+  document.getElementById('bpg').textContent=(i+1)+' / '+S.length;
+  document.getElementById('prog').style.width=100*(i+1)/S.length+'%';
+  document.getElementById('bprev').disabled=!i;document.getElementById('bnext').disabled=i===S.length-1;
+  document.getElementById('notes').textContent=S[i].dataset.notes||'';
+  history.replaceState(null,'','#'+S[i].id);
+  clearTimers();
+  const t=currentTerm();
+  if(t){/* reset then auto-play shortly after entering */
+    t.querySelector('.cmd').textContent='';t.querySelector('.out').innerHTML='';t.querySelector('.ps').textContent=t.dataset.ps;t.querySelector('.cur').classList.remove('off');
+    const look=S[i].querySelector('.look');if(look)look.classList.remove('show');
+    after(650,()=>runTerm(t));
+  }
+}
+
+function fs(){const h=document.getElementById('hint');
+  if(document.fullscreenElement){document.exitFullscreen();return;}
+  document.documentElement.requestFullscreen().catch(()=>{
+    h.textContent='浏览器未允许全屏，请按 '+(/Mac/i.test(navigator.platform)?'Control + ⌘ + F':'F11');
+    h.style.display='block';setTimeout(()=>h.style.display='none',5000);
+  });
+}
+document.onfullscreenchange=()=>{document.getElementById('bfull').textContent=document.fullscreenElement?'退出 F':'全屏 F';};
+
+document.getElementById('bprev').onclick=()=>go(i-1);
+document.getElementById('bnext').onclick=()=>go(i+1);
+document.getElementById('bfull').onclick=fs;
+document.getElementById('bnotes').onclick=()=>body.classList.toggle('shownotes');
+
+addEventListener('keydown',e=>{
+  if(e.target.tagName==='BUTTON'&&['Enter',' '].includes(e.key))return;
+  const k=e.key.toLowerCase();
+  if(k==='arrowright'||k==='pagedown')go(i+1);
+  else if(k==='arrowleft'||k==='pageup')go(i-1);
+  else if(k==='home')go(0);
+  else if(k==='end')go(S.length-1);
+  else if(k==='f')fs();
+  else if(k==='n')body.classList.toggle('shownotes');
+  else if(k==='r'){const t=currentTerm();if(t)runTerm(t);}
+  else return;
+  e.preventDefault();
+});
+
+function locate(){const h=location.hash.slice(1);const n=S.findIndex(s=>s.id===h);go(n<0?0:n);}
+addEventListener('hashchange',locate);
+locate();
+</script>
+</body>
+</html>
