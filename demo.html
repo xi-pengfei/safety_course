@@ -404,7 +404,11 @@ body.shownotes #notes{display:block}
     <div class="lane seq"><div class="tag">资料<small>你发的文字</small></div><div class="tok code">你好，我叫小明</div></div>
     <div class="lane seq"><div class="tag">指令<small>程序该做的事</small></div><div class="tok ok">把这段文字显示出来</div></div>
   </div>
-  <div class="look"><div>你发的字老实待在<b>资料</b>摞里</div><div>程序照<b>开发者写死</b>的规矩办事</div><div>比如留言板，把你的字贴上去显示而已</div></div>
+  <div class="look col">
+    <div><b>上面「资料」摞</b>　你发的文字（名字、留言）只是素材，程序只拿来显示或保存</div>
+    <div><b>下面「指令」摞</b>　程序该做什么，是开发者提前写死的，你一个外人改不了</div>
+    <div><b>正常时两摞不相干</b>　你写"你好我叫小明"，网站就把这行字显示出来，仅此而已</div>
+  </div>
 </section>
 
 <!-- 13 vuln 原理 2：注入 -->
@@ -418,6 +422,12 @@ body.shownotes #notes{display:block}
     <div class="lane seq"><div class="tag">程序没分清</div><div class="arrowto">↓ 错挪</div></div>
     <div class="lane seq"><div class="tag">指令<small>命令跳进来了</small></div><div class="tok bad">删掉所有文件 ← 被当成命令</div></div>
   </div>
+  <div class="look col">
+    <div><b>第一步</b>　坏人在留言里多写一句、长得像命令的话："你好；顺便删掉所有文件"</div>
+    <div><b>第二步</b>　程序没把资料和指令分清楚，处理时把这句从资料摞<b>错挪</b>进了指令摞</div>
+    <div><b>第三步</b>　本该只被显示的文字，被服务器<b>当成命令执行</b>了——这就叫"注入"</div>
+    <div>记住：错不在你发了什么，错在<b>程序没分清两摞</b></div>
+  </div>
 </section>
 
 <!-- 14 vuln 原理 3：RCE -->
@@ -430,7 +440,12 @@ body.shownotes #notes{display:block}
     <div class="lane seq"><div class="tag">服务器执行了命令</div><div class="tok bad">跑了外部塞进来的代码</div></div>
     <div class="lane seq"><div class="tag">能干到哪</div><div class="tok">看程序权限 · 权限越大越危险</div></div>
   </div>
-  <div class="look"><div>跑的是<b>服务器</b>上的程序，跟你听课的电脑无关</div><div>防法只有一条：<b>打补丁</b>，把"分不清两摞"修好</div></div>
+  <div class="look col">
+    <div><b>远程代码执行（RCE）</b>　远在外面的人，让这台服务器跑了本不该跑的代码</div>
+    <div><b>能干多大，看权限</b>　权限小只能读几个文件；用管理员跑，可能翻遍整台机、再去连别的机器</div>
+    <div><b>划清界限</b>　跑的是那台服务器上的程序，跟正在听课的你的电脑没关系</div>
+    <div><b>防法只有一条</b>　打补丁，把程序"分不清两摞"的毛病修好</div>
+  </div>
 </section>
 
 <!-- 15 vuln 微软具体 + 影响判断 -->
