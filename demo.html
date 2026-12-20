@@ -39,7 +39,7 @@ section.active .r{animation:rise .4s ease both}
 .extcard{position:absolute;inset:64px 110px 116px;background:#fff;border:2px solid var(--violet);border-radius:18px;padding:34px 46px;z-index:30;display:none;flex-direction:column;overflow:auto;box-shadow:0 24px 70px rgba(27,22,48,.2)}
 .extcard.on{display:flex}
 .extcard h4{font-size:31px;margin:0 0 20px;color:var(--violet);font-weight:800}
-.extcard .row{font-size:26px;line-height:1.52;margin:0 0 15px;color:var(--sub)}
+.extcard .row{font-size:24px;line-height:1.5;margin:0 0 13px;color:var(--sub)}
 .extcard .row:last-child{margin:0}
 .extcard .row b{color:var(--ink)}
 .extcard .k{display:inline-block;min-width:120px;font-weight:800;color:var(--violet)}
@@ -241,7 +241,7 @@ body.shownotes #notes{display:block}
       </div>
     </div></div>
   </div>
-<div class="extcard"><h4>拓展 · DNS 是怎么来的</h4><div class="row"><span class="k">以前</span>全网共用一个 HOSTS.TXT 文件，机器名和地址都手写在里面，每台机下载同一份。</div><div class="row"><span class="k">出问题</span>网络一大就不行了：名字会重名、更新要等、维护那台机一挂全网找不着路。</div><div class="row"><span class="k">怎么来的</span>1983 年发明 DNS，改成一层层分工、就近查询，没有单一中心。</div><div class="row"><span class="k">相关</span>你电脑里现在还留着一个 hosts 文件，能手动把某个名字指到某地址——改它就能本地改写一个域名的去向，这既是调试手段也是攻击手法。</div></div>
+<div class="extcard"><h4>拓展 · DNS 的来历，和它闯过的祸</h4><div class="row"><span class="k">以前</span>1970–80 年代初，整个网络共用一个 HOSTS.TXT 文件，所有机器名和地址手写在里面，由斯坦福一个研究所集中维护，大家定期下载同一份。</div><div class="row"><span class="k">撑不住了</span>网络一大就不行：重名、更新慢、所有人挤去同一台机下载，又慢又是单点。1983 年 Paul Mockapetris 提出 DNS，拆成一层层、分散到全世界、就近查询。</div><div class="row"><span class="k">轶事</span>2008 年研究员 Dan Kaminsky 发现 DNS 一个致命缺陷（缓存投毒）能劫持整个域名的流量。他没声张，秘密召集各大厂商同一天发补丁——成了"负责任披露"的教科书案例。</div><div class="row"><span class="k">大事件</span>2016 年有人用海量被控的摄像头、路由器（Mirai 僵尸网络）打瘫一家 DNS 服务商 Dyn，Twitter、Netflix、GitHub、Reddit 半个美国的网站挂了几小时——没碰这些网站本身，只打了"查地址"这一环。</div><div class="row"><span class="k">今天</span>你电脑里还留着那个 hosts 文件（HOSTS.TXT 的后代），能手动把名字指到某地址；改它能调试，也是一种本地劫持手法。</div></div>
 </section>
 
 <!-- 4 connect / ping -->
@@ -267,7 +267,7 @@ body.shownotes #notes{display:block}
       </div>
     </div></div>
   </div>
-<div class="extcard"><h4>拓展 · TCP 和它的兄弟 UDP</h4><div class="row"><span class="k">为什么有</span>1974 年先有 TCP，想让数据可靠送到；后来发现有些场景用不上这份"可靠"的开销，1980 年从里面拆出了 UDP。</div><div class="row"><span class="k">TCP</span>先握手、按顺序、丢了重发——网页、下载、邮件用它，错一个字节都不行。</div><div class="row"><span class="k">UDP</span>发了就不管、不握手、可能丢可能乱序，但快、省——视频通话、直播、网游、连 DNS 查询都用它，丢一帧无所谓，卡一下才难受。</div><div class="row"><span class="k">一句话</span>要"稳"用 TCP，要"快"用 UDP；这是同一个需求的两种取舍。</div></div>
+<div class="extcard"><h4>拓展 · TCP、UDP，和互联网的"生日"</h4><div class="row"><span class="k">由来</span>1974 年 Vint Cerf 和 Bob Kahn 设计了 TCP，想让数据可靠跨网送达，这套东西成了互联网的基石，两人也被称作"互联网之父"。</div><div class="row"><span class="k">生日</span>1983 年 1 月 1 日，全网整体切换到 TCP/IP，这天常被当作现代互联网的起点，当时还搞了个"flag day"硬切过去。</div><div class="row"><span class="k">分家</span>1980 年从里面拆出了 UDP——有些场景根本不需要"可靠、按序、重发"的开销，那些开销反而拖慢速度。</div><div class="row"><span class="k">区别·场景</span>TCP 先握手、按顺序、丢了重发，网页/下载/邮件用它，错一字节都不行；UDP 发了不管、不握手，可能丢可能乱，但快、省，视频通话、直播、网游、DNS 查询用它，丢一帧无所谓，卡一下才难受。</div><div class="row"><span class="k">轶事</span>1986 年互联网第一次"拥塞崩溃"，速度莫名暴跌上千倍。Van Jacobson 给 TCP 加了"拥塞控制"才救回来——今天你网差时自动降速、不至于彻底堵死，就是那套机制。</div><div class="row"><span class="k">攻击面</span>最老的拒绝服务攻击之一"SYN 洪水"，就是只发握手第一步、不完成，把服务器的等待队列塞满。</div></div>
 </section>
 
 <!-- 5 port / netstat -->
@@ -292,7 +292,7 @@ body.shownotes #notes{display:block}
       </div>
     </div></div>
   </div>
-<div class="extcard"><h4>拓展 · 端口是怎么来的</h4><div class="row"><span class="k">以前</span>早期一台机器基本只对外跑一个服务，不用区分给谁。</div><div class="row"><span class="k">为什么有</span>一台机要同时跑网站、邮件、数据库，得有办法分清数据交给哪个程序——于是有了 0–65535 的端口号。</div><div class="row"><span class="k">约定</span>0–1023 是"知名端口"，全球统一分配：80 网页、443 加密网页、22 远程登录、25 邮件、3306 数据库。</div><div class="row"><span class="k">所以</span>扫端口≈看这台机对外开了哪些服务，后面讲安全就从这儿入手。</div></div>
+<div class="extcard"><h4>拓展 · 端口号，和它背后的大事故</h4><div class="row"><span class="k">为什么有</span>一台机要同时跑网站、邮件、数据库，数据到了得分清交给谁——于是有了 0–65535 的端口号，相当于门牌。</div><div class="row"><span class="k">谁定的</span>早期这些"知名端口"由一个人 Jon Postel 手工登记分配（80 网页、443 加密网页、22 远程登录、25 邮件、3306 数据库），他被戏称为"互联网的神"。</div><div class="row"><span class="k">大事件</span>2017 年 WannaCry 勒索病毒横扫全球十几万台电脑，连英国医院都瘫了——它顺着 Windows 的 445 端口（文件共享）传播，很多机器只要开着这扇门没打补丁就中招。</div><div class="row"><span class="k">另一扇常被打的门</span>3389（远程桌面 RDP）常年是勒索团伙的入口，很多公司图方便把它直接开到公网，等于把钥匙插在门上。</div><div class="row"><span class="k">所以</span>扫端口≈看这台机对外开了哪些门；安全第一步往往就是"把不该开的门关掉"。</div></div>
 </section>
 
 <!-- 6 http / curl -->
@@ -317,7 +317,7 @@ body.shownotes #notes{display:block}
       </div>
     </div></div>
   </div>
-<div class="extcard"><h4>拓展 · curl 跟前面几条命令有什么不一样</h4><div class="row"><span class="k">前面几条</span>nslookup 查地址、ping 测通不通、netstat 看自己开了哪些门——都是"探路、看状态"，没真正跟网站说话。</div><div class="row"><span class="k">curl 不同</span>curl 是真·发一次请求：不开浏览器，直接按 HTTP 的规矩问网站要东西，再把它的回应原样抓回来。</div><div class="row"><span class="k">场景</span>测一个接口通不通、看响应头和状态码、不开浏览器下载文件、调试 API、写脚本自动请求——都用它。</div><div class="row"><span class="k">延伸</span>浏览器其实也是在替你发这种请求，只是帮你把结果画成了页面；curl 让你看见没被美化的原始回应。</div></div>
+<div class="extcard"><h4>拓展 · curl 和前面命令的区别，以及它有多普及</h4><div class="row"><span class="k">前面几条</span>nslookup 查地址、ping 测通不通、netstat 看自己开了哪些门——都是"探路、看状态"，没真正跟网站说话。</div><div class="row"><span class="k">curl 不同</span>curl 是真·发一次请求：不开浏览器，直接按 HTTP 的规矩问网站要东西，再把原始回应抓回来。</div><div class="row"><span class="k">场景</span>测接口通不通、看响应头和状态码、下载文件、调试 API、写脚本自动请求，全靠它。</div><div class="row"><span class="k">轶事</span>curl 由瑞典人 Daniel Stenberg 从 1996 年开始写，起初只是他想自动抓汇率，改了几次名才叫 curl；三十年了他至今还在维护。</div><div class="row"><span class="k">有多普及</span>curl 的代码跑在几十亿台设备里——汽车、电视、手机、PS5、每台 Mac 都内置；你今天多半已经间接用过它。</div><div class="row"><span class="k">延伸</span>浏览器其实也在替你发这种请求，只是把结果画成了页面；curl 让你看见没被美化的原始回应。</div></div>
 </section>
 
 <!-- 7 https encryption -->
@@ -331,7 +331,7 @@ body.shownotes #notes{display:block}
     <div class="lane seq"><div class="tag">HTTPS（加密）<small>端口 443，地址栏有小锁</small></div><div class="tok code">密码 = 123456</div><div class="arrowto">→</div><div class="tok ok">aX9$k2… 一串乱码</div></div>
   </div>
   <div class="look"><div>看地址栏的 <b>小锁</b> 就是 HTTPS</div><div>Network 里端口 <b>443</b> 也是 HTTPS</div><div>加密保护路上，<b>收件网站仍能看到</b>你给它的内容</div></div>
-<div class="extcard"><h4>拓展 · HTTPS 为什么会出现</h4><div class="row"><span class="k">以前</span>HTTP 全程明文，密码、信用卡在网上"裸奔"，同一个 WiFi 下谁都能抓、能改。</div><div class="row"><span class="k">怎么来的</span>1994 年网景做网上购物需要安全，发明了 SSL；后来演进成今天的 TLS。HTTPS 就是 HTTP 外面套一层 TLS。</div><div class="row"><span class="k">现在</span>几乎全站 HTTPS；2015 年起证书能免费申请，普及才真正铺开。</div></div>
+<div class="extcard"><h4>拓展 · 加密这层皮怎么来的，又出过什么大篓子</h4><div class="row"><span class="k">以前</span>早期 HTTP 全程明文，密码、信用卡在网上"裸奔"，同一个 WiFi 下谁都能抓、能改。</div><div class="row"><span class="k">由来</span>1994 年网景公司为了做网上购物发明了 SSL；2.0、3.0 一路打补丁，1999 年标准化成今天的 TLS。HTTPS 就是 HTTP 外面套一层 TLS。</div><div class="row"><span class="k">大事件</span>2014 年的"心脏滴血"（Heartbleed）——加密库 OpenSSL 的一个 bug，能让攻击者悄悄读走服务器内存里的密码和密钥，大量网站受影响，是第一个有自己名字和 logo、上了电视新闻的漏洞。</div><div class="row"><span class="k">转折点</span>2013 年斯诺登曝光大规模监听后，全行业才下决心"全站加密"；2015 年 Let's Encrypt 让证书免费自动申请，HTTPS 才真正铺满全网。</div><div class="row"><span class="k">今天</span>地址栏那把小锁就代表这一层；没有锁、或证书报警的站，别输密码。</div></div>
 </section>
 
 <!-- 8 chrome 综合 -->
@@ -378,7 +378,7 @@ body.shownotes #notes{display:block}
     <div class="ar">→</div>
     <div class="st seq"><div class="t">版本可能有坑</div><div class="s">已知漏洞</div></div>
   </div>
-<div class="extcard"><h4>拓展 · 版本号为什么这么要紧</h4><div class="row"><span class="k">版本怎么读</span>常写成 大.中.小（如 1.18.0）：大改动、加功能、修 bug，各占一位。</div><div class="row"><span class="k">认版本</span>漏洞是"认版本"的：同一个软件 1.18.0 有坑、1.18.1 修好了，差一个小号天差地别。</div><div class="row"><span class="k">所以</span>打补丁＝升到修好的版本；查版本＝先搞清楚自己到底跑的哪个。</div></div>
+<div class="extcard"><h4>拓展 · 版本号为什么是安全的命根子</h4><div class="row"><span class="k">怎么读</span>版本常写成 大.中.小（如 1.18.0），分别代表大改动、加功能、修 bug。</div><div class="row"><span class="k">认版本</span>漏洞是"认版本"的——同一个软件，1.18.0 有坑、1.18.1 修好了，差一个小号天差地别。</div><div class="row"><span class="k">反面教材</span>2017 年 Equifax 泄露近一半美国人的身份信息，根因只是一个该升级的组件（Apache Struts）拖了几个月没打补丁，而补丁早就出了。</div><div class="row"><span class="k">所以</span>打补丁＝升到修好的版本；查版本＝先搞清楚自己到底跑的哪个；"在用却不知道版本"本身就是风险。</div></div>
 </section>
 
 <!-- 10 nmap scan -->
@@ -417,7 +417,7 @@ body.shownotes #notes{display:block}
     <div class="lane static"><div class="tag">严重程度</div><div class="tok bad">9.8 / 10</div></div>
     <div class="lane static"><div class="tag">怎么防</div><div class="tok ok">查自己版本 → 打补丁</div></div>
   </div>
-<div class="extcard"><h4>拓展 · CVE 是怎么来的</h4><div class="row"><span class="k">以前</span>同一个漏洞，各家厂商各起各的名，沟通对不上号，修补一团乱。</div><div class="row"><span class="k">怎么来的</span>1999 年 MITRE 牵头，给每个公开漏洞一个全球唯一编号（CVE-年份-序号），从此大家说的是同一件事。</div><div class="row"><span class="k">配套</span>CVSS 把严重程度打成 0–10 分；9 分以上通常意味着"能被人从网上直接利用"，要尽快修。</div></div>
+<div class="extcard"><h4>拓展 · 全球漏洞都用一个编号，这事怎么来的</h4><div class="row"><span class="k">以前</span>同一个漏洞，各家厂商各起各的名，你说的和我说的是不是一回事都对不上，修补一团乱。</div><div class="row"><span class="k">由来</span>1999 年 MITRE 牵头建了 CVE，给每个公开漏洞一个全球唯一编号（CVE-年份-序号），从此大家说的是同一件事；第一条就叫 CVE-1999-0001。</div><div class="row"><span class="k">配套</span>CVSS 把严重程度打成 0–10 分，9 分以上通常意味着"能从网上直接利用"。你听过的大漏洞都有 CVE 号：心脏滴血 CVE-2014-0160、Log4Shell CVE-2021-44228。</div><div class="row"><span class="k">0day 是什么</span>厂商还没出补丁、甚至还不知道的漏洞叫"零日"——你有"零天"时间去防，所以最值钱也最危险。</div><div class="row"><span class="k">披露规矩</span>谷歌的 Project Zero 定下"通知厂商后给 90 天修，到期不修就公开"，逼着大厂别拖。</div></div>
 </section>
 
 <!-- 12 vuln 原理 1：正常 -->
@@ -454,7 +454,7 @@ body.shownotes #notes{display:block}
     <div><b>第三步</b>　本该只被显示的文字，被服务器<b>当成命令执行</b>了——这就叫"注入"</div>
     <div>记住：错不在你发了什么，错在<b>程序没分清两摞</b></div>
   </div>
-<div class="extcard"><h4>拓展 · 注入：最老也最常见的一类</h4><div class="row"><span class="k">本质</span>把"用户填的数据"错当成"要执行的代码/命令"。</div><div class="row"><span class="k">老资格</span>SQL 注入 1998 年前后就被公开讨论，二十多年过去，至今常年排在 Web 漏洞榜前列。</div><div class="row"><span class="k">一家子</span>SQL 注入、命令注入、还有你现在用 AI 会碰到的"提示词注入"，根子是同一个——两摞没分开。</div><div class="row"><span class="k">防</span>别拿用户输入去拼命令，从机制上把数据和指令彻底隔开。</div></div>
+<div class="extcard"><h4>拓展 · 注入：二十多年屹立不倒的头号漏洞</h4><div class="row"><span class="k">本质</span>把"用户填的数据"错当成"要执行的代码/命令"。</div><div class="row"><span class="k">老资格</span>SQL 注入最早由化名 Rain Forest Puppy 的研究员在 1998 年的黑客杂志 Phrack 上公开；二十多年过去，它和兄弟们至今常年排在 Web 漏洞榜（OWASP Top 10）最前面。</div><div class="row"><span class="k">名梗</span>著名漫画 xkcd 里，一位妈妈给孩子起名叫 "Robert'); DROP TABLE Students;--"，结果学校数据库被这名字一句话清空——"小鲍比表"成了程序员都懂的梗。</div><div class="row"><span class="k">大事件</span>2011 年 Sony Pictures 被一句 SQL 注入拖走上百万用户的账号密码；很多大规模"拖库"事件根子都在这。</div><div class="row"><span class="k">一家子</span>SQL 注入、命令注入、还有你现在用 AI 会碰到的"提示词注入"，根子都是同一个——数据和指令没分开。</div><div class="row"><span class="k">防</span>别拿用户输入去拼命令，从机制上把两摞彻底隔开。</div></div>
 </section>
 
 <!-- 14 vuln 原理 3：RCE -->
@@ -473,7 +473,7 @@ body.shownotes #notes{display:block}
     <div><b>划清界限</b>　跑的是那台服务器上的程序，跟正在听课的你的电脑没关系</div>
     <div><b>防法只有一条</b>　打补丁，把程序"分不清两摞"的毛病修好</div>
   </div>
-<div class="extcard"><h4>拓展 · RCE 为什么算"天塌了"</h4><div class="row"><span class="k">有多重</span>它意味着对方能在你的服务器上跑任意代码，基本等于拿到了控制权。</div><div class="row"><span class="k">真事</span>2017 年 Equifax 因一个 RCE 泄露近一半美国人的信息；2021 年 Log4Shell 让全球无数服务器一夜之间暴露。</div><div class="row"><span class="k">为什么顶格</span>从"只能看点数据"直接跳到"想干什么干什么"，中间没有台阶，所以评分顶到最高一档。</div></div>
+<div class="extcard"><h4>拓展 · 远程执行：每次都上头条的那一类</h4><div class="row"><span class="k">有多重</span>RCE 意味着对方能在你的服务器上跑任意代码，基本等于拿到控制权，所以评分常年顶格。</div><div class="row"><span class="k">祖师爷</span>1988 年的"莫里斯蠕虫"是互联网第一个大规模蠕虫，一个研究生写的程序利用 RCE 缺陷自我复制，几小时搞瘫了当时约十分之一的联网机器，作者也成了美国第一个因此获罪的人。</div><div class="row"><span class="k">疯狂传播</span>2003 年的 SQL Slammer 蠕虫利用一个 RCE，几分钟内感染全球大部分脆弱机器，是史上传播最快的蠕虫之一。</div><div class="row"><span class="k">近的两次</span>2017 年 WannaCry 靠一个叫"永恒之蓝"的 RCE 顺着 445 端口横扫全球；2021 年的 Log4Shell（Log4j）被称为"让半个互联网着火"，一行字就能让服务器跑你的代码。</div><div class="row"><span class="k">为什么顶格</span>从"只能看点数据"直接跳到"想干什么干什么"，中间没有台阶。</div></div>
 </section>
 
 <!-- 15 vuln 微软具体 + 影响判断 -->
