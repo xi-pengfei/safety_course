@@ -220,7 +220,7 @@ body.shownotes #notes{display:block}
       <div class="runbar"><button class="run">▶ 运行</button><button class="ghost replay">重放</button></div>
       <div class="look col">
         <div><b>Server / Address …#53</b>　帮你查的那台 DNS 服务器；#53 是 DNS 服务用的端口号，先不管它是谁</div>
-        <div><b>Non-authoritative answer</b>　非权威应答：不是 github 官方 DNS 直接给的，是中间服务器查到（可能用了缓存）转给你——正常，不是报错</div>
+        <div><b>Non-authoritative answer</b>　非权威应答：不是 github 官方 DNS 直接给的，是中间服务器查到（可能用了缓存，即存过的旧副本）转给你——正常，不是报错</div>
         <div><b>Name: github.com</b>　你问的名字</div>
         <div><b>Address: 20.205.243.166</b>　查到的地址，电脑真正去这儿。每人可能不同（就近分配），你跟同桌不一样也对</div>
       </div>
@@ -320,7 +320,7 @@ body.shownotes #notes{display:block}
   <div class="eyebrow r">综合 · 在浏览器里看一遍</div>
   <h2 class="r">刚才五站，在 Chrome 里拼在一起</h2>
   <div class="op">
-    <div class="step r d1"><div class="num">1</div><div class="bd"><div class="lbl">打开 github.com，按 F12 → 点 Network → 刷新 → 点第一行</div></div></div>
+    <div class="step r d1"><div class="num">1</div><div class="bd"><div class="lbl">打开 github.com，按 F12（打开开发者工具）→ 点 Network → 刷新 → 点第一行</div></div></div>
     <div class="step r d2"><div class="num">2</div><div class="bd"><div class="lbl">看结果</div>
       <div class="dt">
         <div class="addr"><span>←&nbsp;→</span><span class="u">🔒 https://github.com</span><span>⟳</span></div>
@@ -348,7 +348,7 @@ body.shownotes #notes{display:block}
   data-notes="【节奏】不用动手，让大家合上键盘、看投影和动画，听你讲。 过渡开始。记得第 3 站那句——每扇开着的门后面都是一个程序。把它说全：那个程序是一个软件(服务)，软件有版本号，就像 App 有版本。为什么版本要紧？软件是人写的，会有 bug。有的 bug 没事，有的 bug 能被人从网上利用。软件公司发现后发新版本修掉，所以你装的是哪个版本，决定了你有没有那个坑。没有'版本'这个概念，你永远不知道自己该不该更新。下一步：怎么一眼看出一台机器开着什么服务、什么版本。">
   <div class="eyebrow r">过渡 · 门后面是什么</div>
   <h2 class="r">每扇开着的门后面，是一个有版本的软件</h2>
-  <div class="why r d1"><p><span class="q">服务是什么</span>门后面那个一直开着、等人来连的软件，比如网站服务、数据库服务。它有版本号，像 App 有版本。</p><p><span class="q">为什么版本要紧</span>软件是人写的，会有 bug。有的 bug 能被人从网上利用；公司发现后出新版修掉。所以你装的是哪个版本，决定了你有没有那个坑。</p></div>
+  <div class="why r d1"><p><span class="q">服务是什么</span>门后面那个一直开着、等人来连的软件，比如网站服务、数据库服务。它有版本号，像 App 有版本。</p><p><span class="q">为什么版本要紧</span>软件是人写的，会有 bug（程序里的错儿）。有的 bug 能被人从网上利用；公司发现后出新版修掉。所以你装的是哪个版本，决定了你有没有那个坑。</p></div>
   <div class="flow">
     <div class="st seq"><div class="t">开着的端口</div><div class="s">443</div></div>
     <div class="ar">→</div>
@@ -377,7 +377,7 @@ body.shownotes #notes{display:block}
       <div class="look col">
         <div><b>PORT 22/tcp</b>　端口号和用的协议（tcp）</div>
         <div><b>STATE open</b>　这扇门有服务在接；closed 是明确拒绝，filtered 是被挡住看不清</div>
-        <div><b>SERVICE ssh / http / mysql</b>　门后面是什么服务</div>
+        <div><b>SERVICE</b>　门后面是什么服务：ssh 远程登录、http 网页、mysql 数据库</div>
         <div><b>VERSION OpenSSH 8.9 / nginx 1.18.0</b>　具体软件和版本号——拿它去查有没有已知漏洞，下一页说</div>
       </div>
     </div></div>
@@ -392,7 +392,7 @@ body.shownotes #notes{display:block}
   <div class="why r d1"><p><span class="q">漏洞是什么</span>软件里能被人利用的 bug。每个公开漏洞有个全球统一编号叫 <b class="hl">CVE</b>，配一个 0–10 的严重分。</p><p><span class="q">为什么公开</span>藏着不说，坏人照样会发现，好人却来不及修。业界做法：先私下通知厂商修好，再公开让大家打补丁——叫负责任披露。</p></div>
   <div class="lanes">
     <div class="lane static"><div class="tag">编号</div><div class="tok code">CVE-2026-142748</div></div>
-    <div class="lane static"><div class="tag">影响</div><div class="tok">微软 .NET · 可被远程利用</div></div>
+    <div class="lane static"><div class="tag">影响</div><div class="tok">微软 .NET（做网站的一套软件）· 可被远程利用</div></div>
     <div class="lane static"><div class="tag">严重程度</div><div class="tok bad">9.8 / 10</div></div>
     <div class="lane static"><div class="tag">怎么防</div><div class="tok ok">查自己版本 → 打补丁</div></div>
   </div>
@@ -457,7 +457,7 @@ body.shownotes #notes{display:block}
   data-notes="【节奏】不用动手，让大家合上键盘、看投影和动画，听你讲。 落到微软这个真实案例。它发生在 IIS(微软的网站服务器)加 .NET 的环境里：某些老式页面第一次被访问时，服务器要现生成一段程序代码再编译运行；如果处理外部输入时没分清资料和指令，外部的文字就能混进生成的代码里被执行——正好就是前三页讲的注入到 RCE。最后给大家一个判断练习：下面三条线索，哪条能单独证明'这台被入侵了'？答案是都不能——443 有回应只说明能连上，版本在名单里只说明该打补丁，发现陌生进程只说明值得查。要把时间线对齐、三条合起来才有结论。这教的是不恐慌、讲证据。">
   <div class="eyebrow r">落地 · 微软这个案例</div>
   <h2 class="r">它就发生在"现生成代码"这一步</h2>
-  <div class="why r d1"><p><span class="q">具体场景</span>微软 IIS + .NET：某些老式页面首次访问时，服务器要现生成一段代码再运行。处理外部输入没分清两摞，文字就混进了生成的代码里被执行——正是前三页的注入到 RCE。</p></div>
+  <div class="why r d1"><p><span class="q">具体场景</span>微软 IIS + .NET（IIS 是微软跑网站的服务器、.NET 是用来做网站的一套工具）：某些老式页面首次访问时，服务器要现生成一段代码再运行。处理外部输入没分清两摞，文字就混进了生成的代码里被执行——正是前三页的注入到 RCE。</p></div>
   <div class="say r d2" style="margin-top:4px"><b>判断练习：</b>下面哪条能<b>单独</b>证明"这台被入侵了"？</div>
   <div class="cards">
     <div class="card r d2"><div class="t">443 有回应</div><div class="d">只说明<b class="hl">能连上</b>，连上不等于被控制</div></div>
