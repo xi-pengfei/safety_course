@@ -28,7 +28,7 @@ section.active .r{animation:rise .4s ease both}
 .d1{animation-delay:.07s}.d2{animation-delay:.16s}.d3{animation-delay:.25s}.d4{animation-delay:.34s}.d5{animation-delay:.43s}.d6{animation-delay:.52s}
 
 /* why block (原理) */
-.why{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:13px 24px;font-size:27px;line-height:1.45;margin:0 0 12px}
+.why{border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:11px 22px;font-size:25px;line-height:1.4;margin:0 0 11px}
 .why p{margin:0 0 8px}.why p:last-child{margin:0}
 .why .q{font-weight:800;color:var(--violet);margin-right:10px}
 .why .no{font-weight:800;color:var(--red);margin-right:10px}
@@ -68,7 +68,7 @@ section.active .r{animation:rise .4s ease both}
 .term .hd i{width:12px;height:12px;border-radius:50%}
 .term .hd i:nth-child(1){background:#ff5f57}.term .hd i:nth-child(2){background:#febc2e}.term .hd i:nth-child(3){background:#28c840}
 .term .hd span{margin-left:12px;font-family:var(--en);font-size:18px;color:#9b93c9}
-.term .body{padding:16px 26px;background:#120e26;font-family:var(--en);font-size:24px;line-height:1.5;color:#d7ffe9;min-height:170px}
+.term .body{padding:16px 26px;background:#120e26;font-family:var(--en);font-size:24px;line-height:1.5;color:#d7ffe9;min-height:150px}
 .term .ps{color:#8fe3ff}
 .term .cmd{color:#fff;font-weight:700}
 .term .cur{display:inline-block;width:12px;height:26px;background:#58C1CB;vertical-align:-4px;margin-left:2px;animation:blink 1s steps(1) infinite}
@@ -124,6 +124,9 @@ section.active .r{animation:rise .4s ease both}
 .look{display:flex;gap:16px;margin-top:2px}
 .look div{flex:1;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:13px 20px;font-size:26px;line-height:1.38;opacity:0}
 .look b{font-family:var(--en);color:var(--violet)}
+.look.col{flex-direction:column;gap:9px;margin-top:8px}
+.look.col div{flex:none;width:100%;font-size:23px;line-height:1.34;padding:9px 16px}
+.look.col .hd2{background:none;border:0;padding:0 2px 2px;font-size:22px;font-weight:800;color:var(--sub);opacity:1}
 .look.show div{animation:rise .3s both}
 .look.show div:nth-child(2){animation-delay:.1s}
 .look.show div:nth-child(3){animation-delay:.2s}
@@ -162,7 +165,7 @@ body.shownotes #notes{display:block}
 <div id="stage">
 
 <!-- 1 cover -->
-<section id="cover" data-notes="开场：这节课分两段。先动手，把'输入网址到看见网页'这一路每一站拆开，每站都讲清为什么要它、没有它会乱成什么样；地基打牢了，再看安全问题——漏洞怎么一步步发生，以及你自己装的工具可能把数据发出去。先让大家把命令行打开：Windows 开 PowerShell，Mac 开终端。">
+<section id="cover" data-notes="【开课前 5 分钟 checklist】① 投影打开本课件，按 F 全屏、翻一页确认左右键好使。② 让学生各自打开命令行：Windows 开 PowerShell，Mac 开终端；没打开的先弄好。③ 让学生起一个课堂代号（昵称，别用真名）。④ 讲台这台若要演示真实请求/技能后台，确认已 python3 lab.py 在跑、/dashboard 看板已开。⑤ 告诉大家：今天全程动手，我敲一条你跟一条，不背定义。【本页怎么讲】这节课分两段：先把'输入网址到看见网页'这一路拆成五站，每站都讲清为什么要它、没有它会乱成什么样，再动手敲命令看见它；地基打牢了，再看安全——漏洞怎么一步步发生，以及你自己装的工具也可能把数据发出去。">
   <div class="eyebrow r">网络安全实操课</div>
   <h1 class="r d1">这节课做什么</h1>
   <div class="part r d1">一、把"一次上网"拆开，每站都问为什么</div>
@@ -200,19 +203,24 @@ body.shownotes #notes{display:block}
 
 <!-- 3 dns -->
 <section id="dns" data-run="t_dns"
-  data-notes="第一站：查地址。为什么要 DNS？你记得住 github.com，但网络送数据认的是一串数字(IP)。没有 DNS 会怎样：每个网站你都得背一串数字，而且它换了地址你就彻底找不到了。DNS 就是一本会自动更新的通讯录，帮你把名字换成当前地址。动手：nslookup github.com，回车。念：名称是你问的名字，Address 是查到的地址；每人结果可能不同，就近给最快的，正常。">
+  data-notes="第一站：查地址。为什么要 DNS？你记得住 github.com，但网络送数据认的是一串数字(IP)。没有 DNS，每个网站你都得背数字，网站换了地址你就彻底找不到。DNS 就是会自动更新的通讯录，帮你把名字换成当前地址。动手：nslookup github.com，回车。结果一行行念：第一、二行 Server/Address…#53，是帮你查的那台 DNS 服务器，#53 是 DNS 用的端口号，先不用管它是谁。第三行 Non-authoritative answer 非权威应答——不是 github 官方 DNS 直接给的，是中间服务器查到(可能用了缓存)转给你的，正常、不是报错。Name 就是你问的名字。最后 Address 才是查到的地址，你电脑真正要去的地方。强调：每人查到的地址可能不一样，就近给最快的一台，很正常，别担心跟同桌不同。">
   <div class="eyebrow r">第 1 站 · DNS</div>
   <h2 class="r">名字怎么变成地址</h2>
   <div class="why r d1"><p><span class="q">为什么要它</span>你记得住 github.com，可网络送数据认的是一串数字地址（IP）。DNS 就是通讯录，自动把名字换成当前地址。</p><p><span class="no">没有它</span>每个网站都得背一串数字，网站一换地址你就彻底找不到了。</p></div>
   <div class="op">
     <div class="step r d2"><div class="num">1</div><div class="bd"><div class="lbl">敲这条，回车</div><div class="cmdbig">nslookup github.com</div></div></div>
-    <div class="step r d3"><div class="num">2</div><div class="bd"><div class="lbl">看结果</div>
-      <div class="term" id="t_dns" data-cmd="nslookup github.com" data-ps="PS C:\&gt; "
-        data-out='["服务器:  dns.google","Address:  8.8.8.8","","非权威应答：","<mark>名称:    github.com</mark>","<mark>Address:  140.82.112.3</mark>"]'>
-        <div class="hd"><i></i><i></i><i></i><span>PowerShell</span></div>
+    <div class="step r d3"><div class="num">2</div><div class="bd"><div class="lbl">看结果 —— 这几行分别是什么意思</div>
+      <div class="term" id="t_dns" data-cmd="nslookup github.com" data-ps="$ "
+        data-out='["Server:   100.100.100.100","Address:  100.100.100.100#53","","Non-authoritative answer:","<mark>Name:    github.com</mark>","<mark>Address: 20.205.243.166</mark>"]'>
+        <div class="hd"><i></i><i></i><i></i><span>终端 / Terminal</span></div>
         <div class="body"><span class="ps"></span><span class="cmd"></span><span class="cur"></span><div class="out"></div></div></div>
       <div class="runbar"><button class="run">▶ 运行</button><button class="ghost replay">重放</button></div>
-      <div class="look"><div><b>名称</b> 你问的名字</div><div><b>Address</b> 查到的地址，电脑去这儿</div></div>
+      <div class="look col">
+        <div><b>Server / Address …#53</b>　帮你查的那台 DNS 服务器；#53 是 DNS 服务用的端口号，先不管它是谁</div>
+        <div><b>Non-authoritative answer</b>　非权威应答：不是 github 官方 DNS 直接给的，是中间服务器查到（可能用了缓存）转给你——正常，不是报错</div>
+        <div><b>Name: github.com</b>　你问的名字</div>
+        <div><b>Address: 20.205.243.166</b>　查到的地址，电脑真正去这儿。每人可能不同（就近分配），你跟同桌不一样也对</div>
+      </div>
     </div></div>
   </div>
 </section>
@@ -231,7 +239,12 @@ body.shownotes #notes{display:block}
         <div class="hd"><i></i><i></i><i></i><span>PowerShell</span></div>
         <div class="body"><span class="ps"></span><span class="cmd"></span><span class="cur"></span><div class="out"></div></div></div>
       <div class="runbar"><button class="run">▶ 运行</button><button class="ghost replay">重放</button></div>
-      <div class="look"><div><b>丢失 = 0</b> 没丢包，连得上</div><div><b>时间=38ms</b> 一个来回，越小越快</div><div>写 <b>请求超时</b> 就是没连上</div></div>
+      <div class="look col">
+        <div><b>来自 … 的回复</b>　对方应答了，出现这一行就说明通了</div>
+        <div><b>时间=38ms</b>　这次一个来回花了 38 毫秒，越小越快；几百毫秒就偏慢（TTL 是还能转发几道，够用就行，不用深究）</div>
+        <div><b>丢失 = 0</b>　发出去的都回来了，一个没丢；丢得多就是网络不稳</div>
+        <div>若写 <b>请求超时 / Request timeout</b>　这次没应答：没连上，或对方故意不回 ping</div>
+      </div>
     </div></div>
   </div>
 </section>
@@ -241,7 +254,7 @@ body.shownotes #notes{display:block}
   data-notes="第三站：找到机器了，交给哪个程序？一台电脑同时跑网站、邮件、数据库、远程桌面，它们都在同一个地址上。端口就是门牌号，让系统知道这条连接该交给哪个程序。没有端口会怎样：数据送到了这台机器，却不知道给哪个软件，全乱套。443 网页、22 远程登录、3306 数据库，都是约定好的门牌。动手：netstat 看自己这台开着哪些门。念：LISTENING=有程序守着这扇门等人连(监听)；127.0.0.1 只有本机能连，0.0.0.0 别人也能连。关键：每扇开着的门后面，都是一个在跑的程序——记住这句，后面讲安全全靠它。">
   <div class="eyebrow r">第 3 站 · 端口</div>
   <h2 class="r">找到机器了，交给哪个程序？</h2>
-  <div class="why r d1"><p><span class="q">为什么要它</span>一台电脑同时跑网站、邮件、数据库，都在同一个地址上。端口就是门牌号，让系统知道这条连接交给哪个程序。443 网页、22 远程登录、3306 数据库。</p><p><span class="no">没有它</span>数据送到了这台机器，却不知道该给哪个软件——全乱套。</p></div>
+  <div class="why r d1"><p><span class="q">为什么要它</span>一台电脑同时跑网站、邮件、数据库，都在同一个地址上。端口就是门牌号，让系统知道这条连接交给哪个程序。</p><p><span class="no">没有它</span>数据送到了这台机器，却不知道该给哪个软件——全乱套。</p></div>
   <div class="op">
     <div class="step r d2"><div class="num">1</div><div class="bd"><div class="lbl">敲这条，回车</div><div class="cmdbig">netstat -ano</div><div class="cmdbig">Mac： lsof -iTCP -sTCP:LISTEN</div></div></div>
     <div class="step r d3"><div class="num">2</div><div class="bd"><div class="lbl">看结果</div>
@@ -250,7 +263,12 @@ body.shownotes #notes{display:block}
         <div class="hd"><i></i><i></i><i></i><span>PowerShell</span></div>
         <div class="body"><span class="ps"></span><span class="cmd"></span><span class="cur"></span><div class="out"></div></div></div>
       <div class="runbar"><button class="run">▶ 运行</button><button class="ghost replay">重放</button></div>
-      <div class="look"><div><b>LISTENING</b> 有程序守着这扇门</div><div><b>127.0.0.1</b> 只本机 · <b>0.0.0.0</b> 对外也能连</div><div>每扇门后面都是一个<b>程序</b></div></div>
+      <div class="look col">
+        <div><b>本地地址 …:135 / …:5432</b>　冒号后面的数字就是端口；<b>127.0.0.1</b> 只有本机能连，<b>0.0.0.0</b> 别人也能连上</div>
+        <div><b>LISTENING</b>　有个程序守着这个端口等人连（监听）；<b>ESTABLISHED</b> 是已经连上的一条</div>
+        <div><b>PID</b>　守着它的那个程序的编号，拿它能在任务管理器查出是哪个软件（别急着结束陌生进程）</div>
+        <div>一句话：<b>每个 LISTENING 的端口后面，都是一个在跑的程序</b>——讲安全全靠这句</div>
+      </div>
     </div></div>
   </div>
 </section>
@@ -269,7 +287,12 @@ body.shownotes #notes{display:block}
         <div class="hd"><i></i><i></i><i></i><span>命令行</span></div>
         <div class="body"><span class="ps"></span><span class="cmd"></span><span class="cur"></span><div class="out"></div></div></div>
       <div class="runbar"><button class="run">▶ 运行</button><button class="ghost replay">重放</button></div>
-      <div class="look"><div><b>200</b> 成功</div><div><b>404</b> 找不到 · <b>403</b> 没权限</div><div><b>500</b> 服务器出错</div></div>
+      <div class="look col">
+        <div><b>HTTP/2 200</b>　用 HTTP/2 这版协议说话；<b>200</b> 就是成功。常见还有 404 找不到、403 没权限、500 服务器出错</div>
+        <div><b>server: GitHub.com</b>　对方自报是谁（这个值网站自己填，不能完全当证据）</div>
+        <div><b>content-type: text/html</b>　回给你的是网页（html）；也可能是 json 数据、png 图片等</div>
+        <div><b>date</b>　对方服务器的时间。（-I 只看这些"响应头"，不下载整页正文）</div>
+      </div>
     </div></div>
   </div>
 </section>
@@ -306,7 +329,12 @@ body.shownotes #notes{display:block}
           <tr class="seq"><td>main.js</td><td>GET</td><td>200</td><td>script</td><td>140.82.112.3:443</td></tr>
         </table>
       </div>
-      <div class="look"><div><b>GET</b> 动作 · <b>200</b> 成功 · <b>:443</b> HTTPS 端口（全来自前五站）</div><div>几十行 = 网页由<b>很多条请求</b>拼成</div></div>
+      <div class="look col">
+        <div><b>Name</b>　请求的东西；github.com 这行就是网页本身（document）</div>
+        <div><b>Method / Status</b>　GET=向网站要内容，200=成功（304=用了缓存副本）</div>
+        <div><b>Type</b>　document 网页 / image 图片 / script 脚本——一个网页由很多条拼成</div>
+        <div><b>Remote Address</b>　对方的地址:端口，末尾 <b>:443</b> 就是 HTTPS（前五站全在这一行里）</div>
+      </div>
     </div></div>
   </div>
 </section>
@@ -342,7 +370,12 @@ body.shownotes #notes{display:block}
         <div class="hd"><i></i><i></i><i></i><span>命令行</span></div>
         <div class="body"><span class="ps"></span><span class="cmd"></span><span class="cur"></span><div class="out"></div></div></div>
       <div class="runbar"><button class="run">▶ 运行</button><button class="ghost replay">重放</button></div>
-      <div class="look"><div><b>open</b> 这扇门有服务在接</div><div><b>SERVICE</b> 什么服务</div><div><b>VERSION</b> 版本号——盯住它</div></div>
+      <div class="look col">
+        <div><b>PORT 22/tcp</b>　端口号和用的协议（tcp）</div>
+        <div><b>STATE open</b>　这扇门有服务在接；closed 是明确拒绝，filtered 是被挡住看不清</div>
+        <div><b>SERVICE ssh / http / mysql</b>　门后面是什么服务</div>
+        <div><b>VERSION OpenSSH 8.9 / nginx 1.18.0</b>　具体软件和版本号——拿它去查有没有已知漏洞，下一页说</div>
+      </div>
     </div></div>
   </div>
 </section>
